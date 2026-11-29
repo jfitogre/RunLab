@@ -7,7 +7,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="RunLab Pro">
     <meta name="theme-color" content="#0b0f17">
-    <title>RunLab Pro v3.0 — Strava, .FIT & Entrenador IA</title>
+    <title>RunLab Pro v3.1 — Intervals.icu, .FIT & Entrenador IA</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,7 +21,7 @@
             theme: {
                 extend: {
                     fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
-                    colors: { obsidian: '#0b0f17', panel: '#131b2b', panelLight: '#1e293b' }
+                    colors: { obsidian: '#0b0f17', panel: '#131a26', panelLight: '#1e293b' }
                 }
             }
         };
@@ -49,7 +49,7 @@
             z-index: 50;
             background-color: #0b0f17;
             border-bottom: 1px solid #1e293b;
-            padding-top: max(env(safe-area-inset-top), 50px);
+            padding-top: max(env(safe-area-inset-top), 48px);
         }
     </style>
 </head>
@@ -59,29 +59,29 @@
     <header class="app-header px-3 pb-2.5 w-full">
         <div class="max-w-5xl mx-auto flex items-center justify-between gap-2 w-full">
             <div class="flex items-center gap-2 min-w-0">
-                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-cyan-500 flex items-center justify-center shadow-md shrink-0">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-sky-400 flex items-center justify-center shadow-md shrink-0">
                     <i class="ph-bold ph-person-simple-run text-slate-950 text-base"></i>
                 </div>
                 <div class="min-w-0">
                     <div class="flex items-center gap-1.5">
                         <h1 class="font-extrabold text-sm tracking-tight text-white truncate">RunLab <span class="text-emerald-400">Pro</span></h1>
-                        <span class="px-1.5 py-0.5 text-[10px] font-mono font-extrabold rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/50 shrink-0">v3.0</span>
+                        <span class="px-1.5 py-0.5 text-[10px] font-mono font-extrabold rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/50 shrink-0">v3.1</span>
                     </div>
                     <button onclick="switchTab('settings')" class="flex items-center gap-1 text-[10px] text-slate-400 hover:text-slate-200 font-mono truncate">
-                        <i class="ph-fill ph-heart text-rose-400 text-[10px]"></i>
+                        <i class="ph-fill ph-heart text-red-400 text-[10px]"></i>
                         <span id="header-z2-pill">Z2: 134-147 ppm</span>
                         <span class="text-slate-600">•</span>
-                        <span id="header-strava-dot" class="text-slate-400">Strava: Off</span>
+                        <span id="header-icu-dot" class="text-slate-400">ICU: Off</span>
                     </button>
                 </div>
             </div>
 
             <div class="flex items-center gap-1.5 shrink-0">
-                <button onclick="syncStravaActivities()" id="header-strava-btn" class="inline-flex items-center gap-1 bg-[#FC4C02] hover:bg-[#e34402] active:scale-95 text-white font-bold text-[11px] px-2.5 py-2 rounded-lg shadow-md transition">
-                    <i class="ph-bold ph-arrows-clockwise text-sm" id="header-strava-icon"></i>
-                    <span>Strava</span>
+                <button onclick="syncIntervalsIcu()" id="header-icu-btn" class="inline-flex items-center gap-1 bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 font-extrabold text-[11px] px-2.5 py-2 rounded-lg shadow-md transition">
+                    <i class="ph-bold ph-arrows-clockwise text-sm" id="header-icu-icon"></i>
+                    <span>Sync Intervals</span>
                 </button>
-                <label for="fitFileInput" class="cursor-pointer inline-flex items-center gap-1 bg-slate-800 hover:bg-slate-700 active:scale-95 text-emerald-300 border border-emerald-500/40 font-bold text-[11px] px-2.5 py-2 rounded-lg transition">
+                <label for="fitFileInput" class="cursor-pointer inline-flex items-center gap-1 bg-slate-800 hover:bg-slate-700 active:scale-95 text-sky-300 border border-sky-500/40 font-bold text-[11px] px-2.5 py-2 rounded-lg transition">
                     <i class="ph-bold ph-upload-simple text-sm"></i>
                     <span>.FIT</span>
                 </label>
@@ -91,11 +91,11 @@
     </header>
 
     <!-- 42-DAY ROLLING INTENSITY ALERT BANNER -->
-    <div id="vam-expired-banner" class="hidden bg-rose-950/90 border-b border-rose-500/40 px-3 py-2 w-full">
+    <div id="vam-expired-banner" class="hidden bg-red-950/90 border-b border-red-500/40 px-3 py-2 w-full">
         <div class="max-w-5xl mx-auto flex items-center gap-2 w-full">
-            <i class="ph-fill ph-warning-octagon text-rose-400 text-base shrink-0"></i>
-            <p class="text-[11px] font-semibold text-rose-200 leading-tight">
-                Datos de intensidad caducados. Se recomienda test VAM de 5 min. <span class="text-rose-300/80 font-normal">(Sin pico VAM en los últimos 42 días; Z4 y Z5 anuladas).</span>
+            <i class="ph-fill ph-warning-octagon text-red-400 text-base shrink-0"></i>
+            <p class="text-[11px] font-semibold text-red-200 leading-tight">
+                Datos de intensidad caducados. Se recomienda test VAM de 5 min. <span class="text-red-300/80 font-normal">(Sin pico VAM en los últimos 42 días; Z4 y Z5 anuladas).</span>
             </p>
         </div>
     </div>
@@ -103,7 +103,7 @@
     <!-- MAIN CONTENT -->
     <main class="flex-1 max-w-5xl w-full mx-auto px-3 pt-3 pb-safe overflow-x-hidden">
 
-        <!-- GLOBAL SYNCED WEEK SELECTOR BAR (VISIBLE ON ANALÍTICA, VFC/FATIGA & REPORTE IA) -->
+        <!-- GLOBAL SYNCED CALENDAR WEEK SELECTOR BAR -->
         <div id="global-week-bar" class="mb-3 bg-panel border border-slate-800 rounded-xl p-2 flex items-center justify-between gap-2 w-full">
             <button onclick="shiftSelectedWeek(-1)" class="w-9 h-9 rounded-lg bg-slate-900 hover:bg-slate-800 active:scale-95 border border-slate-700 flex items-center justify-center text-slate-200 transition shrink-0" aria-label="Semana anterior">
                 <i class="ph-bold ph-caret-left text-base"></i>
@@ -123,15 +123,15 @@
             </div>
         </div>
 
-        <!-- SYNC PROGRESS STATUS -->
-        <div id="sync-status-bar" class="hidden mb-3 bg-slate-950/90 border border-cyan-500/40 rounded-xl px-3 py-2 text-[11px] font-mono text-cyan-300 flex items-center justify-between gap-2">
-            <span id="sync-status-text" class="truncate">Sincronizando...</span>
+        <!-- SYNC PROGRESS BAR -->
+        <div id="sync-status-bar" class="hidden mb-3 bg-slate-950/90 border border-sky-500/40 rounded-xl px-3 py-2 text-[11px] font-mono text-sky-300 flex items-center justify-between gap-2">
+            <span id="sync-status-text" class="truncate">Sincronizando con Intervals.icu...</span>
             <span id="sync-status-counter" class="font-bold text-emerald-400 shrink-0">--</span>
         </div>
 
-        <!-- TAB 1: ANALÍTICA / STRAVA -->
+        <!-- TAB 1: ANALÍTICA .FIT / ICU -->
         <section id="tab-dashboard" class="space-y-3 w-full">
-            <!-- 2x2 KPI GRID FOR SELECTED CALENDAR WEEK -->
+            <!-- 2x2 KPI GRID -->
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-2 w-full">
                 <!-- KPI 1: CARRERA -->
                 <div class="bg-panel border border-emerald-500/30 rounded-xl p-2.5 min-w-0">
@@ -150,17 +150,17 @@
                 </div>
 
                 <!-- KPI 2: FUERZA / OTROS -->
-                <div class="bg-panel border border-cyan-500/30 rounded-xl p-2.5 min-w-0">
-                    <div class="flex items-center justify-between text-cyan-300 text-[10px] font-semibold uppercase mb-0.5">
+                <div class="bg-panel border border-sky-500/30 rounded-xl p-2.5 min-w-0">
+                    <div class="flex items-center justify-between text-sky-300 text-[10px] font-semibold uppercase mb-0.5">
                         <span class="truncate">Fuerza / Otros</span>
-                        <i class="ph-duotone ph-barbell text-cyan-400 text-sm shrink-0"></i>
+                        <i class="ph-duotone ph-barbell text-sky-400 text-sm shrink-0"></i>
                     </div>
                     <div class="flex items-baseline gap-1">
                         <span id="kpi-other-sessions" class="mono-metric text-xl font-bold text-white">0</span>
                         <span class="text-[11px] text-slate-400 font-mono">ses.</span>
                     </div>
                     <div class="mt-1 flex items-center justify-between text-[10px] gap-1">
-                        <span id="kpi-other-time" class="mono-metric text-cyan-300 truncate">0h 00m</span>
+                        <span id="kpi-other-time" class="mono-metric text-sky-300 truncate">0h 00m</span>
                         <span id="kpi-other-breakdown" class="text-slate-400 font-mono truncate">0F • 0O</span>
                     </div>
                 </div>
@@ -201,8 +201,8 @@
             <div class="bg-panel border border-slate-800 rounded-xl p-3 w-full">
                 <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-800">
                     <h3 class="text-xs font-bold text-white flex items-center gap-1.5 truncate">
-                        <i class="ph-fill ph-speedometer text-cyan-400 text-sm"></i>
-                        Zonas (Basal <span id="zone-header-basal" class="font-mono text-emerald-400">57</span> / Máx <span id="zone-header-max" class="font-mono text-rose-400">185</span>)
+                        <i class="ph-fill ph-speedometer text-sky-400 text-sm"></i>
+                        Zonas (Basal <span id="zone-header-basal" class="font-mono text-emerald-400">57</span> / Máx <span id="zone-header-max" class="font-mono text-red-400">185</span>)
                     </h3>
                     <div id="vam-validity-badge" class="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">VAM</div>
                 </div>
@@ -221,12 +221,12 @@
                         </div>
                         <span id="card-z4-pace" class="mono-metric text-sm font-bold text-amber-300">--:--</span>
                     </div>
-                    <div class="bg-slate-900/90 border border-rose-500/30 rounded-lg p-2 flex items-center justify-between">
+                    <div class="bg-slate-900/90 border border-red-500/30 rounded-lg p-2 flex items-center justify-between">
                         <div>
-                            <span class="text-[10px] font-bold uppercase text-rose-400 block">Z5 • VO2máx (90-100% VAM)</span>
-                            <span id="card-vam-speed" class="mono-metric text-xs text-cyan-300">-- km/h</span>
+                            <span class="text-[10px] font-bold uppercase text-red-400 block">Z5 • VO2máx (90-100% VAM)</span>
+                            <span id="card-vam-speed" class="mono-metric text-xs text-sky-300">-- km/h</span>
                         </div>
-                        <span id="card-z5-pace" class="mono-metric text-sm font-bold text-rose-300">--:--</span>
+                        <span id="card-z5-pace" class="mono-metric text-sm font-bold text-red-300">--:--</span>
                     </div>
                 </div>
             </div>
@@ -264,17 +264,17 @@
                         </div>
                         <div class="bg-slate-950/70 p-2 rounded-lg border border-slate-800/80 min-w-0">
                             <p class="text-[9px] text-slate-400 uppercase truncate">FC Media / Máx</p>
-                            <p id="detail-hr" class="mono-metric text-xs font-bold text-rose-400 mt-0.5">-- / -- ppm</p>
+                            <p id="detail-hr" class="mono-metric text-xs font-bold text-red-400 mt-0.5">-- / -- ppm</p>
                             <p id="detail-trimp" class="text-[9px] text-amber-300 font-mono truncate">TRIMP: -- pts</p>
                         </div>
                         <div class="bg-slate-950/70 p-2 rounded-lg border border-slate-800/80 min-w-0">
                             <p class="text-[9px] text-slate-400 uppercase truncate">Pico 5 Min (VAM)</p>
-                            <p id="detail-peak5m" class="mono-metric text-xs font-bold text-cyan-400 mt-0.5">--:-- /km</p>
+                            <p id="detail-peak5m" class="mono-metric text-xs font-bold text-sky-400 mt-0.5">--:-- /km</p>
                             <p id="detail-peak5m-hr" class="text-[9px] text-slate-400 font-mono truncate">--</p>
                         </div>
                         <div class="bg-slate-950/70 p-2 rounded-lg border border-slate-800/80 min-w-0">
                             <p class="text-[9px] text-slate-400 uppercase truncate">Caída Cadencia</p>
-                            <p id="detail-cadence-drift" class="mono-metric text-xs font-bold text-white mt-0.5">--%</p>
+                            <p id="detail-cadence-drift" class="mono-metric text-xs font-bold text-white mt-0.5">-- spm</p>
                             <p id="detail-cadence-status" class="text-[9px] text-slate-400 font-mono truncate">Sin fatiga</p>
                         </div>
                     </div>
@@ -282,139 +282,139 @@
             </div>
         </section>
 
-        <!-- TAB 2: VFC / FATIGA (BIOMARCADORES SEMANALES) -->
+        <!-- TAB 2: WELLNESS AUTONÓMICO (100% AUTOMATED FROM INTERVALS.ICU) -->
         <section id="tab-weekly" class="hidden space-y-3.5 w-full">
             <!-- AUTONOMIC STATUS CARD -->
             <div class="bg-panel border border-slate-800 rounded-xl p-3.5 space-y-3">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-slate-800">
                     <div>
-                        <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">Método Plews / Buchheit</span>
-                        <h2 class="text-sm sm:text-base font-bold text-white mt-1">Estado Autonómico y Asimilación</h2>
+                        <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30">Intervals.icu Wellness + Plews/Buchheit</span>
+                        <h2 class="text-sm sm:text-base font-bold text-white mt-1">Wellness Autonómico (<span id="wellness-week-label" class="text-emerald-400 font-mono">2026-W48</span>)</h2>
                     </div>
                     <div id="autonomic-semaphore-badge" class="self-start sm:self-auto px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 flex items-center gap-1.5 shrink-0">
                         <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                        <span>Asimilación Óptima</span>
+                        <span>Sin datos</span>
                     </div>
                 </div>
 
-                <div id="autonomic-diagnosis-box" class="bg-slate-900/90 border border-emerald-500/30 rounded-xl p-3 text-xs text-slate-200 leading-relaxed">
-                    Introduce los biomarcadores de la semana seleccionada para evaluar tu estado autonómico.
+                <div id="autonomic-diagnosis-box" class="bg-slate-900/90 border border-slate-800 rounded-xl p-3 text-xs text-slate-200 leading-relaxed">
+                    Pulsa <strong>Sync Intervals</strong> para importar automáticamente VFC, FC en Reposo, Peso, Sueño y Fitness/Fatiga (CTL/ATL/TSB).
                 </div>
 
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                    <div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-2.5">
-                        <span class="text-[10px] text-slate-400 uppercase font-semibold block">Punto Medio VFC</span>
+                <!-- 6 AUTOMATED WELLNESS CARDS -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                    <!-- VFC -->
+                    <div class="bg-slate-950/80 border border-sky-500/30 rounded-xl p-2.5">
+                        <span class="text-[10px] text-sky-300 uppercase font-semibold block">VFC Semanal</span>
                         <div class="flex items-baseline justify-between mt-1">
                             <p id="auto-kpi-hrv-val" class="mono-metric text-lg font-bold text-white">-- ms</p>
-                            <span id="auto-kpi-hrv-delta" class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300">Base</span>
+                            <span id="auto-kpi-hrv-delta" class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">Base</span>
                         </div>
-                        <p id="auto-kpi-hrv-base" class="text-[10px] text-slate-400 font-mono mt-0.5">Base 4 sem: -- ms</p>
+                        <p id="auto-kpi-hrv-range" class="text-[10px] text-slate-400 font-mono mt-0.5 truncate">Rango: -- • Base 4s: --</p>
                     </div>
 
-                    <div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-2.5">
-                        <span class="text-[10px] text-slate-400 uppercase font-semibold block">Recup. Cardíaca</span>
+                    <!-- FC REPOSO -->
+                    <div class="bg-slate-950/80 border border-red-500/30 rounded-xl p-2.5">
+                        <span class="text-[10px] text-red-300 uppercase font-semibold block">FC Reposo Semanal</span>
                         <div class="flex items-baseline justify-between mt-1">
-                            <p id="auto-kpi-hrr-val" class="mono-metric text-lg font-bold text-emerald-400">-- LPM</p>
-                            <span class="text-[10px] font-mono text-slate-400">Post-entreno</span>
+                            <p id="auto-kpi-rhr-val" class="mono-metric text-lg font-bold text-white">-- ppm</p>
+                            <span id="auto-kpi-rhr-delta" class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">+0</span>
                         </div>
-                        <p id="auto-kpi-hrr-desc" class="text-[10px] text-slate-400 font-mono mt-0.5">Reactivación vagal</p>
+                        <p id="auto-kpi-rhr-basal" class="text-[10px] text-slate-400 font-mono mt-0.5">Vs Basal: 57 ppm</p>
                     </div>
 
-                    <div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-2.5">
-                        <span class="text-[10px] text-slate-400 uppercase font-semibold block">Ratio (TRIMP / VFC)</span>
+                    <!-- PESO -->
+                    <div class="bg-slate-950/80 border border-emerald-500/30 rounded-xl p-2.5">
+                        <span class="text-[10px] text-emerald-300 uppercase font-semibold block">Peso Medio</span>
+                        <div class="flex items-baseline justify-between mt-1">
+                            <p id="auto-kpi-weight-val" class="mono-metric text-lg font-bold text-white">-- kg</p>
+                            <span class="text-[10px] font-mono text-slate-400">ICU</span>
+                        </div>
+                        <p class="text-[10px] text-slate-400 font-mono mt-0.5">Media semanal</p>
+                    </div>
+
+                    <!-- CTL / ATL / TSB -->
+                    <div class="bg-slate-950/80 border border-amber-500/30 rounded-xl p-2.5">
+                        <span class="text-[10px] text-amber-300 uppercase font-semibold block">CTL / ATL / Forma</span>
+                        <div class="flex items-baseline justify-between mt-1">
+                            <p id="auto-kpi-tsb-val" class="mono-metric text-lg font-bold text-amber-400">--</p>
+                            <span class="text-[10px] font-mono text-slate-400">TSB</span>
+                        </div>
+                        <p id="auto-kpi-ctl-atl" class="text-[10px] text-slate-400 font-mono mt-0.5 truncate">CTL: -- • ATL: --</p>
+                    </div>
+
+                    <!-- SUEÑO -->
+                    <div class="bg-slate-950/80 border border-indigo-500/30 rounded-xl p-2.5">
+                        <span class="text-[10px] text-indigo-300 uppercase font-semibold block">Sueño Medio</span>
+                        <div class="flex items-baseline justify-between mt-1">
+                            <p id="auto-kpi-sleep-val" class="mono-metric text-lg font-bold text-white">-- h</p>
+                            <span class="text-[10px] font-mono text-slate-400">/noche</span>
+                        </div>
+                        <p class="text-[10px] text-slate-400 font-mono mt-0.5">Recuperación nocturna</p>
+                    </div>
+
+                    <!-- RATIO TRIMP/VFC -->
+                    <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-2.5">
+                        <span class="text-[10px] text-slate-300 uppercase font-semibold block">Coste (TRIMP/VFC)</span>
                         <div class="flex items-baseline justify-between mt-1">
                             <p id="auto-kpi-trimp-hrv" class="mono-metric text-lg font-bold text-amber-400">--</p>
-                            <span class="text-[10px] font-mono text-slate-400">pts / ms</span>
+                            <span id="auto-kpi-physio-effort" class="text-[10px] font-mono text-emerald-400 font-bold">0/10</span>
                         </div>
-                        <p id="auto-kpi-trimp-hrv-desc" class="text-[10px] text-slate-400 font-mono mt-0.5">Coste interno total</p>
-                    </div>
-
-                    <div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-2.5">
-                        <span class="text-[10px] text-slate-400 uppercase font-semibold block">Esfuerzo Fisio</span>
-                        <div class="flex items-baseline justify-between mt-1">
-                            <p id="auto-kpi-physio-effort" class="mono-metric text-lg font-bold text-emerald-400">-- / 10</p>
-                            <span id="auto-kpi-trimp-density" class="text-[10px] font-mono text-slate-400">--/min</span>
-                        </div>
-                        <p id="auto-kpi-physio-label" class="text-[10px] text-slate-400 font-mono mt-0.5">Automático</p>
+                        <p class="text-[10px] text-slate-400 font-mono mt-0.5">Ratio y Esfuerzo Fisio</p>
                     </div>
                 </div>
             </div>
 
-            <!-- WEEKLY BIOMARKERS FORM (NO MANUAL STRENGTH NOTES) -->
-            <div class="bg-panel border border-slate-800 rounded-xl p-3.5">
-                <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-800">
-                    <div>
-                        <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">Registro Semanal</span>
-                        <h2 class="text-sm sm:text-base font-bold text-white mt-1">Biomarcadores de <span id="weekly-form-week-label" class="text-emerald-400 font-mono">2026-W48</span></h2>
-                    </div>
-                </div>
-
-                <form id="weekly-form" onsubmit="saveWeeklyManualData(event)" class="space-y-3 mt-3">
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                        <div class="bg-slate-900/80 border border-cyan-500/30 rounded-xl p-3">
-                            <div class="flex items-center justify-between gap-1">
-                                <label for="input-weekly-hrv" class="block text-xs font-bold uppercase text-cyan-300">VFC Promedio Diario (ms)</label>
-                                <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300">Ej: 38-71</span>
-                            </div>
-                            <p class="text-[10px] text-slate-400 mb-2">Intervalo de Apple Salud o número único.</p>
-                            <input id="input-weekly-hrv" type="text" placeholder="38-71" required oninput="updateWeeklyFormLiveIndicators()" class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-lg px-3 py-2 text-sm font-mono font-bold text-white">
-                            <div class="mt-2 bg-slate-950/90 border border-slate-800 rounded-lg p-2 flex items-center justify-between gap-1 text-[10px] font-mono">
-                                <span id="hrv-parsed-mid" class="text-emerald-400 font-bold">Medio: -- ms</span>
-                                <span id="hrv-parsed-amp" class="text-cyan-300">Rango: -- ms</span>
-                            </div>
+            <!-- COLLAPSIBLE OPTIONAL MANUAL OVERRIDE -->
+            <details class="bg-panel border border-slate-800 rounded-xl p-3.5 group">
+                <summary class="cursor-pointer list-none flex items-center justify-between text-xs font-bold text-slate-300 hover:text-white">
+                    <span class="flex items-center gap-2"><i class="ph-bold ph-pencil-simple text-sky-400"></i> Edición manual rápida (opcional / offline)</span>
+                    <i class="ph-bold ph-caret-down text-slate-400 group-open:rotate-180 transition"></i>
+                </summary>
+                <form onsubmit="saveManualWellnessOverride(event)" class="mt-3 pt-3 border-t border-slate-800 space-y-2.5">
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase text-sky-300 mb-1">VFC Media (ms)</label>
+                            <input id="man-hrv" type="number" step="0.1" placeholder="55.0" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-xs font-mono text-white">
                         </div>
-
-                        <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3">
-                            <label for="input-weekly-rhr" class="block text-xs font-bold uppercase text-rose-300">FC Reposo Semanal (ppm)</label>
-                            <p class="text-[10px] text-slate-400 mb-2">Vs FC Basal (<span id="weekly-basal-ref" class="font-mono text-emerald-400">57</span> ppm).</p>
-                            <div class="flex items-center gap-2">
-                                <input id="input-weekly-rhr" type="number" min="30" max="120" step="1" required oninput="updateWeeklyFormLiveIndicators()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm font-mono font-bold text-white">
-                                <span id="rhr-delta-badge" class="shrink-0 text-[10px] font-mono px-2 py-2 rounded-lg bg-slate-800 text-slate-300">+0 ppm</span>
-                            </div>
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase text-red-300 mb-1">FC Reposo (ppm)</label>
+                            <input id="man-rhr" type="number" step="1" placeholder="57" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-xs font-mono text-white">
                         </div>
-
-                        <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3">
-                            <label for="input-weekly-hrr" class="block text-xs font-bold uppercase text-emerald-300">Recuperación Cardíaca (LPM)</label>
-                            <p class="text-[10px] text-slate-400 mb-2">Media semanal post-entrenamiento.</p>
-                            <div class="flex items-center gap-2">
-                                <input id="input-weekly-hrr" type="number" min="1" max="120" step="1" placeholder="28" required oninput="updateWeeklyFormLiveIndicators()" class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-400 rounded-lg px-3 py-2 text-sm font-mono font-bold text-white">
-                                <span id="hrr-status-badge" class="shrink-0 text-[10px] font-mono px-2 py-2 rounded-lg bg-slate-800 text-emerald-300">LPM</span>
-                            </div>
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase text-emerald-300 mb-1">Peso (kg)</label>
+                            <input id="man-weight" type="number" step="0.1" placeholder="77.3" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-xs font-mono text-white">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase text-indigo-300 mb-1">Sueño (horas)</label>
+                            <input id="man-sleep" type="number" step="0.1" placeholder="7.4" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-xs font-mono text-white">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase text-amber-300 mb-1">Fitness (CTL)</label>
+                            <input id="man-ctl" type="number" step="0.1" placeholder="32" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-xs font-mono text-white">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase text-amber-300 mb-1">Fatiga (ATL)</label>
+                            <input id="man-atl" type="number" step="0.1" placeholder="35" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-xs font-mono text-white">
                         </div>
                     </div>
-
-                    <div class="grid grid-cols-2 gap-3">
-                        <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3">
-                            <div class="flex items-center justify-between mb-1">
-                                <label for="input-weekly-weight" class="block text-xs font-bold uppercase text-slate-200">Peso Corporal (kg)</label>
-                                <span id="weight-strava-badge" class="hidden text-[9px] font-mono px-1.5 py-0.5 rounded bg-[#FC4C02]/20 text-orange-300">Strava</span>
-                            </div>
-                            <input id="input-weekly-weight" type="number" min="35" max="180" step="0.1" required class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm font-mono text-white">
-                        </div>
-                        <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3">
-                            <label for="input-weekly-waist" class="block text-xs font-bold uppercase text-slate-200 mb-1">Perímetro Cintura (cm)</label>
-                            <input id="input-weekly-waist" type="number" min="50" max="160" step="0.1" required class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm font-mono text-white">
-                        </div>
-                    </div>
-
-                    <button type="submit" class="w-full flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 font-bold text-xs py-3 px-4 rounded-xl shadow-md transition">
-                        <i class="ph-bold ph-floppy-disk text-base"></i>
-                        <span>Guardar Semana en Historial Autonómico</span>
+                    <button type="submit" class="w-full bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-500/40 font-bold text-xs py-2.5 rounded-xl transition">
+                        Guardar ajuste manual para esta semana
                     </button>
                 </form>
-            </div>
+            </details>
 
             <!-- SAVED WEEKS HISTORY -->
             <div class="bg-panel border border-slate-800 rounded-xl p-3.5">
                 <div class="flex items-center justify-between pb-2 border-b border-slate-800 gap-2">
                     <div>
                         <h3 class="text-xs font-bold text-white">Historial de Semanas Guardadas</h3>
-                        <p class="text-[10px] text-slate-400">Toca <strong>✏️</strong> para editar o <strong>🗑️</strong> para borrar.</p>
+                        <p class="text-[10px] text-slate-400">Toca una semana para verla o <strong>🗑️</strong> para borrarla.</p>
                     </div>
                     <div class="flex items-center gap-1.5 shrink-0">
                         <span id="weekly-history-count" class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">0 sem.</span>
-                        <button type="button" onclick="clearAllWeeklyHistory()" class="text-[10px] font-mono font-semibold px-2 py-1 rounded bg-rose-950/70 hover:bg-rose-900 text-rose-300 border border-rose-500/30 transition">
-                            Vaciar historial
+                        <button type="button" onclick="clearAllWeeklyHistory()" class="text-[10px] font-mono font-semibold px-2 py-1 rounded bg-red-950/70 hover:bg-red-900 text-red-300 border border-red-500/30 transition">
+                            Vaciar
                         </button>
                     </div>
                 </div>
@@ -422,7 +422,7 @@
             </div>
         </section>
 
-        <!-- TAB 3: GRÁFICAS / TENDENCIA (8 MOBILE-NATIVE SVG CHARTS) -->
+        <!-- TAB 3: GRÁFICAS DE TENDENCIA (7 MOBILE-NATIVE SVG CHARTS) -->
         <section id="tab-trends" class="hidden space-y-3.5 w-full">
             <div class="bg-panel border border-emerald-500/30 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                 <div>
@@ -430,9 +430,9 @@
                         <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Panel Personal Longitudinal</span>
                         <span id="trends-weeks-count-pill" class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">0 sem.</span>
                     </div>
-                    <h2 class="text-sm sm:text-base font-bold text-white mt-1">8 Gráficas de Tendencia y Regresión Lineal</h2>
+                    <h2 class="text-sm sm:text-base font-bold text-white mt-1">7 Gráficas de Tendencia y Regresión Lineal</h2>
                 </div>
-                <button onclick="toggleTrendsDemoMode()" id="btn-toggle-trends-demo" class="self-start sm:self-center shrink-0 inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 active:scale-95 text-cyan-300 border border-cyan-500/40 font-bold text-[11px] px-3 py-2 rounded-xl transition">
+                <button onclick="toggleTrendsDemoMode()" class="self-start sm:self-center shrink-0 inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 active:scale-95 text-sky-300 border border-sky-500/40 font-bold text-[11px] px-3 py-2 rounded-xl transition">
                     <i class="ph-bold ph-magic-wand text-sm"></i>
                     <span id="btn-toggle-trends-demo-text">Ver Demo 6 Sem</span>
                 </button>
@@ -450,8 +450,8 @@
             <!-- 2. VFC -->
             <div class="bg-panel border border-slate-800 rounded-xl p-3.5 w-full">
                 <div class="flex items-center justify-between gap-1.5 pb-2 border-b border-slate-800 flex-wrap">
-                    <h3 class="text-xs font-bold text-white flex items-center gap-1.5"><i class="ph-bold ph-heartbeat text-cyan-400"></i> 2. Punto Medio VFC + Rango + Banda ±5% (ms)</h3>
-                    <span id="hrv-trend-slope-badge" class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-cyan-300">--</span>
+                    <h3 class="text-xs font-bold text-white flex items-center gap-1.5"><i class="ph-bold ph-heartbeat text-sky-400"></i> 2. VFC Semanal + Banda Base ±5% (ms)</h3>
+                    <span id="hrv-trend-slope-badge" class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-sky-300">--</span>
                 </div>
                 <div id="svg-chart-hrv" class="w-full pt-2"></div>
             </div>
@@ -459,67 +459,58 @@
             <!-- 3. FC REPOSO -->
             <div class="bg-panel border border-slate-800 rounded-xl p-3.5 w-full">
                 <div class="flex items-center justify-between gap-1.5 pb-2 border-b border-slate-800 flex-wrap">
-                    <h3 class="text-xs font-bold text-white flex items-center gap-1.5"><i class="ph-bold ph-heart text-rose-400"></i> 3. FC Reposo Semanal vs FC Basal (ppm)</h3>
-                    <span id="rhr-trend-slope-badge" class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-rose-300">--</span>
+                    <h3 class="text-xs font-bold text-white flex items-center gap-1.5"><i class="ph-bold ph-heart text-red-400"></i> 3. FC en Reposo Semanal vs Basal (ppm)</h3>
+                    <span id="rhr-trend-slope-badge" class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-red-300">--</span>
                 </div>
                 <div id="svg-chart-rhr" class="w-full pt-2"></div>
             </div>
 
-            <!-- 4. RECUPERACIÓN CARDÍACA -->
+            <!-- 4. CTL / ATL / TSB -->
             <div class="bg-panel border border-slate-800 rounded-xl p-3.5 w-full">
                 <div class="flex items-center justify-between gap-1.5 pb-2 border-b border-slate-800 flex-wrap">
-                    <h3 class="text-xs font-bold text-white flex items-center gap-1.5"><i class="ph-bold ph-arrow-fat-lines-down text-emerald-400"></i> 4. Recuperación Cardíaca Media (LPM)</h3>
-                    <span id="hrr-trend-slope-badge" class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-emerald-300">--</span>
+                    <h3 class="text-xs font-bold text-white flex items-center gap-1.5"><i class="ph-bold ph-chart-bar text-amber-400"></i> 4. Fitness (CTL), Fatiga (ATL) y Forma (TSB)</h3>
+                    <span id="pmc-trend-badge" class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-amber-300">--</span>
                 </div>
-                <div id="svg-chart-hrr" class="w-full pt-2"></div>
+                <div id="svg-chart-pmc" class="w-full pt-2"></div>
             </div>
 
-            <!-- 5. RATIO TRIMP/VFC -->
+            <!-- 5. PESO CORPORAL -->
             <div class="bg-panel border border-slate-800 rounded-xl p-3.5 w-full">
                 <div class="flex items-center justify-between gap-1.5 pb-2 border-b border-slate-800 flex-wrap">
-                    <h3 class="text-xs font-bold text-white flex items-center gap-1.5"><i class="ph-bold ph-scales text-amber-400"></i> 5. Ratio Coste Autonómico (TRIMP Total / VFC)</h3>
-                    <span id="ratio-trend-slope-badge" class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-amber-300">--</span>
-                </div>
-                <div id="svg-chart-ratio" class="w-full pt-2"></div>
-            </div>
-
-            <!-- 6. ESFUERZO FISIOLÓGICO Y TRIMP -->
-            <div class="bg-panel border border-slate-800 rounded-xl p-3.5 w-full">
-                <div class="flex items-center justify-between gap-1.5 pb-2 border-b border-slate-800 flex-wrap">
-                    <h3 class="text-xs font-bold text-white flex items-center gap-1.5"><i class="ph-bold ph-fire text-orange-400"></i> 6. Esfuerzo Fisiológico (1-10) y TRIMP Total</h3>
-                    <span id="effort-trend-slope-badge" class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-orange-300">--</span>
-                </div>
-                <div id="svg-chart-effort" class="w-full pt-2"></div>
-            </div>
-
-            <!-- 7. PESO CORPORAL -->
-            <div class="bg-panel border border-slate-800 rounded-xl p-3.5 w-full">
-                <div class="flex items-center justify-between gap-1.5 pb-2 border-b border-slate-800 flex-wrap">
-                    <h3 class="text-xs font-bold text-white flex items-center gap-1.5"><i class="ph-bold ph-scales text-emerald-400"></i> 7. Peso Corporal Medio (kg)</h3>
+                    <h3 class="text-xs font-bold text-white flex items-center gap-1.5"><i class="ph-bold ph-scales text-emerald-400"></i> 5. Peso Corporal Medio (kg)</h3>
                     <span id="weight-trend-slope-badge" class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-emerald-300">--</span>
                 </div>
                 <div id="svg-chart-weight" class="w-full pt-2"></div>
             </div>
 
-            <!-- 8. PERÍMETRO DE CINTURA -->
+            <!-- 6. SUEÑO MEDIO -->
             <div class="bg-panel border border-slate-800 rounded-xl p-3.5 w-full">
                 <div class="flex items-center justify-between gap-1.5 pb-2 border-b border-slate-800 flex-wrap">
-                    <h3 class="text-xs font-bold text-white flex items-center gap-1.5"><i class="ph-bold ph-ruler text-cyan-400"></i> 8. Perímetro de Cintura (cm)</h3>
-                    <span id="waist-trend-slope-badge" class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-cyan-300">--</span>
+                    <h3 class="text-xs font-bold text-white flex items-center gap-1.5"><i class="ph-bold ph-moon-stars text-indigo-400"></i> 6. Sueño Medio Semanal (horas)</h3>
+                    <span id="sleep-trend-slope-badge" class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-indigo-300">--</span>
                 </div>
-                <div id="svg-chart-waist" class="w-full pt-2"></div>
+                <div id="svg-chart-sleep" class="w-full pt-2"></div>
+            </div>
+
+            <!-- 7. TRIMP (CARRERA VS FUERZA) & COSTE AUTONÓMICO -->
+            <div class="bg-panel border border-slate-800 rounded-xl p-3.5 w-full">
+                <div class="flex items-center justify-between gap-1.5 pb-2 border-b border-slate-800 flex-wrap">
+                    <h3 class="text-xs font-bold text-white flex items-center gap-1.5"><i class="ph-bold ph-fire text-amber-400"></i> 7. TRIMP (Carrera vs Fuerza) & Coste (TRIMP/VFC)</h3>
+                    <span id="trimp-cost-badge" class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-amber-300">--</span>
+                </div>
+                <div id="svg-chart-trimp" class="w-full pt-2"></div>
             </div>
         </section>
 
-        <!-- TAB 4: REPORTE / IA -->
+        <!-- TAB 4: REPORTE IA -->
         <section id="tab-aireport" class="hidden space-y-4 w-full">
             <div class="bg-panel border border-slate-800 rounded-xl p-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3 border-b border-slate-800">
                     <div>
-                        <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300">Prompt Entrenador IA</span>
+                        <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-sky-500/15 text-sky-300">Prompt Entrenador IA</span>
                         <h2 class="text-base font-bold text-white mt-1">Reporte Semanal (<span id="report-week-title" class="text-emerald-400 font-mono">2026-W48</span>)</h2>
                     </div>
-                    <button onclick="generateAndCopyAIReport(true)" class="w-full sm:w-auto flex items-center justify-center gap-1.5 bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 font-extrabold text-xs px-4 py-2.5 rounded-xl shadow-md active:scale-95 transition">
+                    <button onclick="generateAndCopyAIReport(true)" class="w-full sm:w-auto flex items-center justify-center gap-1.5 bg-gradient-to-r from-emerald-500 to-sky-400 text-slate-950 font-extrabold text-xs px-4 py-2.5 rounded-xl shadow-md active:scale-95 transition">
                         <i class="ph-bold ph-copy text-base"></i>
                         <span>Copiar Reporte para IA</span>
                     </button>
@@ -532,66 +523,66 @@
                     </div>
                     <div class="bg-slate-900/90 border border-slate-800 rounded-lg p-2.5">
                         <p class="text-[10px] text-slate-400">Fuerza / Otros</p>
-                        <p id="report-preview-strength" class="mono-metric text-xs font-bold text-cyan-300 mt-0.5">0F • 0O</p>
+                        <p id="report-preview-strength" class="mono-metric text-xs font-bold text-sky-300 mt-0.5">0F • 0O</p>
                     </div>
                     <div class="bg-slate-900/90 border border-slate-800 rounded-lg p-2.5">
-                        <p class="text-[10px] text-slate-400">TRIMP Total & VFC</p>
-                        <p id="report-preview-trimp" class="mono-metric text-xs font-bold text-amber-300 mt-0.5">0 pts | -- ms</p>
+                        <p class="text-[10px] text-slate-400">TRIMP & Forma (TSB)</p>
+                        <p id="report-preview-trimp" class="mono-metric text-xs font-bold text-amber-300 mt-0.5">0 pts | TSB --</p>
                     </div>
                 </div>
 
-                <textarea id="ai-report-textarea" readonly rows="20" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 font-mono text-[11px] text-slate-200 leading-relaxed focus:outline-none"></textarea>
+                <textarea id="ai-report-textarea" readonly rows="22" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 font-mono text-[11px] text-slate-200 leading-relaxed focus:outline-none"></textarea>
             </div>
         </section>
 
-        <!-- TAB 5: AJUSTES / v3.0 -->
+        <!-- TAB 5: AJUSTES v3.1 -->
         <section id="tab-settings" class="hidden space-y-4 w-full">
-            <!-- STRAVA API v3 CARD -->
-            <div class="bg-panel border border-[#FC4C02]/40 rounded-xl p-4 space-y-3">
+            <!-- INTERVALS.ICU API v1 CARD -->
+            <div class="bg-panel border border-emerald-500/40 rounded-xl p-4 space-y-3">
                 <div class="flex items-center justify-between pb-2.5 border-b border-slate-800">
                     <div>
-                        <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[#FC4C02]/20 text-orange-300 border border-[#FC4C02]/40">API Personal Gratuita</span>
-                        <h2 class="text-base font-bold text-white mt-1">Conexión Strava API v3</h2>
+                        <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">API Personal 100% Gratuita</span>
+                        <h2 class="text-base font-bold text-white mt-1">Conexión Intervals.icu API v1</h2>
                     </div>
-                    <span id="strava-status-badge" class="px-2 py-1 text-[10px] font-mono font-bold rounded-lg bg-slate-800 text-slate-300">Desconectado</span>
+                    <span id="icu-status-badge" class="px-2 py-1 text-[10px] font-mono font-bold rounded-lg bg-slate-800 text-slate-300">Desconectado</span>
                 </div>
 
                 <!-- 3-STEP INLINE GUIDE -->
                 <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 text-[11px] text-slate-300 space-y-1.5">
-                    <p class="font-bold text-orange-300">Configuración rápida (1 sola vez):</p>
-                    <p>1. Entra en <a href="https://www.strava.com/settings/api" target="_blank" rel="noopener" class="text-cyan-400 underline">strava.com/settings/api</a> y crea tu app personal.</p>
-                    <p>2. En <strong>Authorization Callback Domain</strong> pega exactamente: <code id="strava-callback-domain" class="px-1.5 py-0.5 rounded bg-slate-800 text-emerald-300 font-mono select-all">jfitogre.github.io</code></p>
-                    <p>3. Copia tu <strong>Client ID</strong> y <strong>Client Secret</strong> abajo (se guardan solo en tu dispositivo).</p>
+                    <p class="font-bold text-emerald-300">Configuración rápida (1 sola vez):</p>
+                    <p>1. Entra en <a href="https://intervals.icu/settings" target="_blank" rel="noopener" class="text-sky-400 underline">intervals.icu/settings</a> → baja hasta <strong>Developer Settings</strong>.</p>
+                    <p>2. Copia tu <strong>API Key</strong> personal y tu <strong>Athlete ID</strong> (o deja <code class="px-1 py-0.5 rounded bg-slate-800 text-emerald-300 font-mono">0</code> para detección automática).</p>
+                    <p>3. Pégalos aquí abajo y pulsa <strong>Probar Conexión</strong> o <strong>Sincronizar Ahora</strong>.</p>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <div>
-                        <label for="strava-client-id" class="block text-[11px] font-bold uppercase text-slate-300 mb-1">Client ID</label>
-                        <input id="strava-client-id" type="text" placeholder="Ej: 123456" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs font-mono text-white">
+                        <label for="icu-athlete-id" class="block text-[11px] font-bold uppercase text-slate-300 mb-1">Athlete ID (o "0")</label>
+                        <input id="icu-athlete-id" type="text" placeholder="0 (auto) o i123456" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs font-mono text-white">
                     </div>
                     <div>
-                        <label for="strava-client-secret" class="block text-[11px] font-bold uppercase text-slate-300 mb-1">Client Secret</label>
-                        <input id="strava-client-secret" type="password" placeholder="Tu Client Secret" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs font-mono text-white">
+                        <label for="icu-api-key" class="block text-[11px] font-bold uppercase text-slate-300 mb-1">Personal API Key</label>
+                        <input id="icu-api-key" type="password" placeholder="Tu API Key de Intervals.icu" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs font-mono text-white">
                     </div>
                 </div>
 
-                <div id="strava-athlete-info" class="hidden bg-emerald-950/40 border border-emerald-500/30 rounded-lg p-2.5 text-xs font-mono text-emerald-300 flex items-center justify-between gap-2">
-                    <span id="strava-athlete-name">Atleta conectado</span>
-                    <span id="strava-athlete-weight-label" class="text-cyan-300">-- kg</span>
+                <div id="icu-athlete-info" class="hidden bg-emerald-950/40 border border-emerald-500/30 rounded-lg p-2.5 text-xs font-mono text-emerald-300 flex items-center justify-between gap-2">
+                    <span id="icu-athlete-name">Atleta conectado</span>
+                    <span id="icu-last-sync" class="text-sky-300 text-[10px]">--</span>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                    <button onclick="connectToStrava()" class="flex items-center justify-center gap-1.5 bg-[#FC4C02] hover:bg-[#e34402] active:scale-95 text-white font-bold text-xs py-2.5 px-3 rounded-xl shadow-md transition">
+                    <button onclick="testIntervalsConnection()" class="flex items-center justify-center gap-1.5 bg-sky-500 hover:bg-sky-400 active:scale-95 text-slate-950 font-bold text-xs py-2.5 px-3 rounded-xl shadow-md transition">
                         <i class="ph-bold ph-plugs-connected text-sm"></i>
-                        <span>Conectar con Strava</span>
+                        <span>Probar Conexión</span>
                     </button>
-                    <button onclick="syncStravaActivities()" class="flex items-center justify-center gap-1.5 bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 font-bold text-xs py-2.5 px-3 rounded-xl transition">
+                    <button onclick="syncIntervalsIcu()" class="flex items-center justify-center gap-1.5 bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 font-bold text-xs py-2.5 px-3 rounded-xl transition">
                         <i class="ph-bold ph-arrows-clockwise text-sm"></i>
                         <span>Sincronizar Ahora</span>
                     </button>
-                    <button onclick="disconnectStrava()" class="flex items-center justify-center gap-1.5 bg-slate-800 hover:bg-slate-700 active:scale-95 text-rose-300 border border-slate-700 font-semibold text-xs py-2.5 px-3 rounded-xl transition">
+                    <button onclick="disconnectIntervals()" class="flex items-center justify-center gap-1.5 bg-slate-800 hover:bg-slate-700 active:scale-95 text-red-300 border border-slate-700 font-semibold text-xs py-2.5 px-3 rounded-xl transition">
                         <i class="ph-bold ph-plugs text-sm"></i>
-                        <span>Desconectar</span>
+                        <span>Borrar Clave</span>
                     </button>
                 </div>
             </div>
@@ -603,13 +594,13 @@
                         <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">Fisiología Dinámica</span>
                         <h2 class="text-base font-bold text-white mt-1">Variables del Atleta</h2>
                     </div>
-                    <span class="px-2 py-1 text-xs font-mono font-bold rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">v3.0</span>
+                    <span class="px-2 py-1 text-xs font-mono font-bold rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">v3.1</span>
                 </div>
 
                 <form onsubmit="saveAthleteSettings(event)" class="mt-3.5 space-y-3.5">
                     <div class="grid grid-cols-2 gap-3">
                         <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3">
-                            <label for="setting-fc-max" class="block text-xs font-bold uppercase text-rose-400 mb-1">FC Máxima (ppm)</label>
+                            <label for="setting-fc-max" class="block text-xs font-bold uppercase text-red-400 mb-1">FC Máxima (ppm)</label>
                             <input id="setting-fc-max" type="number" min="120" max="230" step="1" required oninput="previewKarvonenSettings()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-lg font-mono font-bold text-white">
                         </div>
                         <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3">
@@ -638,15 +629,15 @@
                 <div class="bg-panel border border-slate-800 rounded-xl p-4 flex flex-col justify-between">
                     <div>
                         <h3 class="text-sm font-bold text-white">Backup Local (.JSON)</h3>
-                        <p class="text-[11px] text-slate-400 mt-1">Exporta o restaura actividades, ajustes e historial semanal.</p>
+                        <p class="text-[11px] text-slate-400 mt-1">Exporta o restaura actividades, ajustes e historial de wellness.</p>
                     </div>
                     <div class="grid grid-cols-2 gap-2 mt-3">
-                        <button onclick="exportDatabaseBackup()" class="flex items-center justify-center gap-1.5 bg-cyan-500 hover:bg-cyan-400 active:scale-95 text-slate-950 font-bold text-xs py-2.5 px-3 rounded-lg transition">
+                        <button onclick="exportDatabaseBackup()" class="flex items-center justify-center gap-1.5 bg-sky-500 hover:bg-sky-400 active:scale-95 text-slate-950 font-bold text-xs py-2.5 px-3 rounded-lg transition">
                             <i class="ph-bold ph-download-simple"></i>
                             <span>Exportar</span>
                         </button>
                         <label for="backup-json-input" class="cursor-pointer flex items-center justify-center gap-1.5 bg-slate-800 hover:bg-slate-700 active:scale-95 text-white border border-slate-600 font-semibold text-xs py-2.5 px-3 rounded-lg transition">
-                            <i class="ph-bold ph-upload-simple text-cyan-400"></i>
+                            <i class="ph-bold ph-upload-simple text-sky-400"></i>
                             <span>Importar</span>
                         </label>
                         <input id="backup-json-input" type="file" accept=".json,application/json" class="hidden" onchange="importDatabaseBackup(event)">
@@ -663,8 +654,8 @@
                             <i class="ph-bold ph-arrows-clockwise"></i>
                             <span>Forzar Act.</span>
                         </button>
-                        <button onclick="openResetDatabaseModal()" class="flex items-center justify-center gap-1.5 bg-rose-950/60 hover:bg-rose-900/70 active:scale-95 text-rose-200 border border-rose-500/40 font-semibold text-xs py-2.5 px-3 rounded-lg transition">
-                            <i class="ph-bold ph-trash text-rose-400"></i>
+                        <button onclick="openResetDatabaseModal()" class="flex items-center justify-center gap-1.5 bg-red-950/60 hover:bg-red-900/70 active:scale-95 text-red-200 border border-red-500/40 font-semibold text-xs py-2.5 px-3 rounded-lg transition">
+                            <i class="ph-bold ph-trash text-red-400"></i>
                             <span>Vaciar DB</span>
                         </button>
                     </div>
@@ -691,16 +682,16 @@
     <!-- TOAST CONTAINER -->
     <div id="toast-container" class="fixed top-16 right-3 left-3 sm:left-auto sm:w-80 z-50 pointer-events-none flex flex-col gap-1.5"></div>
 
-    <!-- BOTTOM NAVIGATION BAR (5 COMPACT 2-LINE TABS) -->
+    <!-- BOTTOM NAVIGATION BAR (5 WELL-SPACED 2-LINE TABS) -->
     <nav class="fixed bottom-0 inset-x-0 z-40 bg-obsidian/95 backdrop-blur-xl border-t border-slate-800/90 bottom-nav-safe w-full">
         <div class="max-w-lg mx-auto grid grid-cols-5 gap-1 px-1.5 pt-1.5">
             <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-emerald-400 bg-emerald-500/10 font-semibold transition min-w-0">
                 <i class="ph-fill ph-chart-polar text-base"></i>
-                <span class="text-[10px] leading-tight text-center mt-0.5">Analítica<br>Strava</span>
+                <span class="text-[10px] leading-tight text-center mt-0.5">Analítica<br>.FIT / ICU</span>
             </button>
             <button onclick="switchTab('weekly')" id="nav-weekly" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-400 hover:text-slate-200 font-medium transition min-w-0">
                 <i class="ph-bold ph-heartbeat text-base"></i>
-                <span class="text-[10px] leading-tight text-center mt-0.5">VFC /<br>Fatiga</span>
+                <span class="text-[10px] leading-tight text-center mt-0.5">Wellness<br>Autonómico</span>
             </button>
             <button onclick="switchTab('trends')" id="nav-trends" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-400 hover:text-slate-200 font-medium transition min-w-0">
                 <i class="ph-bold ph-trend-up text-base"></i>
@@ -712,29 +703,29 @@
             </button>
             <button onclick="switchTab('settings')" id="nav-settings" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-400 hover:text-slate-200 font-medium transition min-w-0">
                 <i class="ph-bold ph-sliders-horizontal text-base"></i>
-                <span class="text-[10px] leading-tight text-center mt-0.5">Ajustes<br>v3.0</span>
+                <span class="text-[10px] leading-tight text-center mt-0.5">Ajustes<br>v3.1</span>
             </button>
         </div>
     </nav>
 
     <script>
         /* ==========================================================================
-           RUNLAB PRO v3.0 — CORE STATE, STORAGE & ISO CALENDAR WEEK UTILITIES
+           RUNLAB PRO v3.1 — CORE STATE, STORAGE & ISO CALENDAR WEEK ENGINE
            ========================================================================== */
-        const APP_VERSION = '3.0';
+        const APP_VERSION = '3.1';
         const STORAGE_KEYS = {
-            ATHLETE: 'runlab_athlete_v3',
-            STRAVA: 'runlab_strava_v3',
-            WEEKLY_HISTORY: 'runlab_weekly_history_v3',
-            LEGACY_SETTINGS: ['runlab_settings_v27', 'runlab_settings_v26', 'runlab_settings_v25'],
-            LEGACY_WEEKLY: ['runlab_weekly_history_v27', 'runlab_weekly_history_v25']
+            ATHLETE: 'runlab_athlete_v31',
+            ICU: 'runlab_icu_v31',
+            WEEKLY_HISTORY: 'runlab_weekly_history_v31',
+            LEGACY_ATHLETE: ['runlab_athlete_v3', 'runlab_settings_v27']
         };
         const IDB_CONFIG = { NAME: 'RunLabProDB', VERSION: 1, STORE_WORKOUTS: 'workouts' };
 
         let appState = {
             athlete: { maxHr: 185, restingHr: 57 },
-            strava: { clientId: '', clientSecret: '', accessToken: '', refreshToken: '', expiresAt: 0, athleteName: '', athleteWeight: null },
-            weeklyHistory: [], // Array of { weekKey, hrvRaw, hrvMid, hrvMin, hrvMax, hrvSpread, weeklyRestingHr, hrRecoveryLpm, weightKg, waistCm }
+            icu: { athleteId: '0', apiKey: '', athleteName: '', lastSync: '' },
+            // Weekly wellness history: { weekKey, hrvAvg, hrvMin, hrvMax, restingHr, weightKg, sleepHours, ctl, atl, tsb, source }
+            weeklyHistory: [],
             workouts: [],
             selectedWeekKey: '',
             categoryFilter: 'all',
@@ -748,13 +739,13 @@
         function setupPWA() {
             try {
                 const manifest = {
-                    name: "RunLab Pro v3.0",
-                    short_name: "RunLab v3",
+                    name: "RunLab Pro v3.1",
+                    short_name: "RunLab v3.1",
                     start_url: "./index.html",
                     display: "standalone",
                     background_color: "#0b0f17",
                     theme_color: "#0b0f17",
-                    icons: [{ src: "https://placehold.co/192x192/10b981/0b0f17.png?text=RL3", sizes: "192x192", type: "image/png" }]
+                    icons: [{ src: "https://placehold.co/192x192/10b981/0b0f17.png?text=RL31", sizes: "192x192", type: "image/png" }]
                 };
                 const link = document.createElement('link');
                 link.rel = 'manifest';
@@ -792,7 +783,7 @@
             appState.selectedWeekKey = getISOWeekKey(monday);
             appState.selectedWorkoutId = null;
             updateWeekSelectorUI();
-            loadWeeklyFormForSelectedWeek();
+            populateManualOverrideFields();
             refreshAllViews();
         }
 
@@ -800,7 +791,7 @@
             appState.selectedWeekKey = getISOWeekKey(new Date());
             appState.selectedWorkoutId = null;
             updateWeekSelectorUI();
-            loadWeeklyFormForSelectedWeek();
+            populateManualOverrideFields();
             refreshAllViews();
         }
 
@@ -815,7 +806,7 @@
             const isCurrent = wk === currentWk;
             document.getElementById('global-week-current-badge').classList.toggle('hidden', !isCurrent);
             document.getElementById('btn-go-current-week').classList.toggle('hidden', isCurrent);
-            document.getElementById('weekly-form-week-label').textContent = wk;
+            document.getElementById('wellness-week-label').textContent = wk;
             document.getElementById('report-week-title').textContent = wk;
         }
 
@@ -891,9 +882,9 @@
         }
 
         function classifySportType(sportType) {
-            const s = String(sportType || 'Run').toLowerCase();
-            if (['run', 'trailrun', 'virtualrun', 'treadmill'].includes(s)) return 'run';
-            if (['weighttraining', 'workout', 'crossfit', 'highintensityintervaltraining', 'strength'].includes(s)) return 'strength';
+            const s = String(sportType || 'Run').toLowerCase().replace(/[^a-z]/g, '');
+            if (['run', 'trailrun', 'virtualrun', 'treadmill', 'running'].includes(s)) return 'run';
+            if (['weighttraining', 'workout', 'crossfit', 'strength', 'strengthtraining', 'highintensityintervaltraining'].includes(s)) return 'strength';
             return 'other';
         }
 
@@ -948,16 +939,17 @@
             }
 
             const trimp = computeBanisterTrimp(durationSec, avgHr, maxHr, restingHr);
-            let z2PaceSec = null, z2Seconds = 0, vamPaceSec = null, cadenceDropPct = 0;
+            let z2PaceSec = null, z2Seconds = 0, vamPaceSec = null, cadenceDropSpm = 0, neuromuscularAlert = false;
 
             if (isRun && recs.length > 5) {
                 const startT = recs[0].t, endT = recs[recs.length - 1].t;
                 const spanSec = Math.max(1, endT - startT);
+                // Discard first 10 min (600s) and last 10 min (600s) if session > 25 min
                 const trimSec = spanSec > 1500 ? 600 : spanSec * 0.15;
                 const coreStart = startT + trimSec, coreEnd = endT - trimSec;
 
                 let z2SpeedSum = 0, z2SecAcc = 0;
-                const coreCads = [];
+                const allCads = [];
 
                 for (let i = 0; i < recs.length; i++) {
                     const r = recs[i];
@@ -967,8 +959,8 @@
                             z2SpeedSum += r.speed * dt;
                             z2SecAcc += dt;
                         }
-                        if (r.speed > 1.5 && r.cad > 120) coreCads.push(r.cad);
                     }
+                    if (r.speed > 1.5 && r.cad > 120) allCads.push(r.cad);
                 }
                 z2Seconds = Math.round(z2SecAcc);
                 if (z2Seconds >= 20) z2PaceSec = Math.round(1000 / (z2SpeedSum / z2SecAcc));
@@ -1000,14 +992,15 @@
                     vamPaceSec = Math.round(1000 / best5mSpd);
                 }
 
-                // Cadence Drop % (runs > 30 min: final 25% vs middle 50%)
-                if (durationSec >= 1800 && coreCads.length >= 20) {
-                    const n = coreCads.length;
-                    const midSlice = coreCads.slice(Math.floor(n * 0.25), Math.floor(n * 0.75));
-                    const endSlice = coreCads.slice(Math.floor(n * 0.75));
-                    const midAvg = midSlice.reduce((a, b) => a + b, 0) / midSlice.length;
-                    const endAvg = endSlice.reduce((a, b) => a + b, 0) / endSlice.length;
-                    if (midAvg > 0) cadenceDropPct = Number((((endAvg - midAvg) / midAvg) * 100).toFixed(1));
+                // Neuromuscular Fatigue Detection: cadence drop > 4 spm in final quarter of long runs (>45 min)
+                if (durationSec >= 2700 && allCads.length >= 24) {
+                    const n = allCads.length;
+                    const baseSlice = allCads.slice(Math.floor(n * 0.15), Math.floor(n * 0.75));
+                    const finalQuarter = allCads.slice(Math.floor(n * 0.75));
+                    const baseAvg = baseSlice.reduce((a, b) => a + b, 0) / baseSlice.length;
+                    const finalAvg = finalQuarter.reduce((a, b) => a + b, 0) / finalQuarter.length;
+                    cadenceDropSpm = Number((finalAvg - baseAvg).toFixed(1));
+                    neuromuscularAlert = cadenceDropSpm <= -4.0;
                 }
             }
 
@@ -1020,7 +1013,8 @@
                 z2PaceSec,
                 z2Seconds,
                 vamPaceSec,
-                cadenceDropPct
+                cadenceDropSpm,
+                neuromuscularAlert
             };
         }
 
@@ -1052,211 +1046,172 @@
         }
 
         /* ==========================================================================
-           STRAVA API v3 INTEGRATION (CLIENT-SIDE OAUTH2 + STREAMS)
+           INTERVALS.ICU API v1 INTEGRATION (BASIC AUTH + ACTIVITIES + WELLNESS)
            ========================================================================== */
-        function loadStravaConfig() {
+        function loadIcuConfig() {
             try {
-                const raw = localStorage.getItem(STORAGE_KEYS.STRAVA);
-                if (raw) appState.strava = { ...appState.strava, ...JSON.parse(raw) };
+                const raw = localStorage.getItem(STORAGE_KEYS.ICU);
+                if (raw) appState.icu = { ...appState.icu, ...JSON.parse(raw) };
             } catch (e) {}
-            document.getElementById('strava-client-id').value = appState.strava.clientId || '';
-            document.getElementById('strava-client-secret').value = appState.strava.clientSecret || '';
-            document.getElementById('strava-callback-domain').textContent = window.location.hostname || 'localhost';
-            updateStravaStatusUI();
+            document.getElementById('icu-athlete-id').value = appState.icu.athleteId || '0';
+            document.getElementById('icu-api-key').value = appState.icu.apiKey || '';
+            updateIcuStatusUI();
         }
 
-        function saveStravaConfig() {
-            localStorage.setItem(STORAGE_KEYS.STRAVA, JSON.stringify(appState.strava));
-            updateStravaStatusUI();
+        function saveIcuConfig() {
+            localStorage.setItem(STORAGE_KEYS.ICU, JSON.stringify(appState.icu));
+            updateIcuStatusUI();
         }
 
-        function updateStravaStatusUI() {
-            const connected = Boolean(appState.strava.accessToken && appState.strava.refreshToken);
-            const badge = document.getElementById('strava-status-badge');
-            const headerDot = document.getElementById('header-strava-dot');
-            const infoBox = document.getElementById('strava-athlete-info');
+        function updateIcuStatusUI() {
+            const configured = Boolean(appState.icu.apiKey);
+            const badge = document.getElementById('icu-status-badge');
+            const headerDot = document.getElementById('header-icu-dot');
+            const infoBox = document.getElementById('icu-athlete-info');
 
-            if (connected) {
-                badge.textContent = 'Conectado';
+            if (configured) {
+                badge.textContent = 'Configurado';
                 badge.className = 'px-2 py-1 text-[10px] font-mono font-bold rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
-                headerDot.textContent = 'Strava: OK';
+                headerDot.textContent = 'ICU: OK';
                 headerDot.className = 'text-emerald-400';
                 infoBox.classList.remove('hidden');
-                document.getElementById('strava-athlete-name').textContent = appState.strava.athleteName || 'Atleta Strava';
-                document.getElementById('strava-athlete-weight-label').textContent = appState.strava.athleteWeight ? `${appState.strava.athleteWeight} kg` : 'Sin peso en perfil';
+                document.getElementById('icu-athlete-name').textContent = appState.icu.athleteName || `Atleta ${appState.icu.athleteId || '0'}`;
+                document.getElementById('icu-last-sync').textContent = appState.icu.lastSync ? `Sync: ${appState.icu.lastSync}` : 'Listo para sincronizar';
             } else {
                 badge.textContent = 'Desconectado';
                 badge.className = 'px-2 py-1 text-[10px] font-mono font-bold rounded-lg bg-slate-800 text-slate-300';
-                headerDot.textContent = 'Strava: Off';
+                headerDot.textContent = 'ICU: Off';
                 headerDot.className = 'text-slate-400';
                 infoBox.classList.add('hidden');
             }
         }
 
-        function connectToStrava() {
-            const clientId = document.getElementById('strava-client-id').value.trim();
-            const clientSecret = document.getElementById('strava-client-secret').value.trim();
-            if (!clientId || !clientSecret) {
-                showToast('Introduce tu Client ID y Client Secret de Strava primero.', 'error');
-                return;
-            }
-            appState.strava.clientId = clientId;
-            appState.strava.clientSecret = clientSecret;
-            saveStravaConfig();
-
-            const redirectUri = encodeURIComponent(window.location.origin + window.location.pathname);
-            const url = `https://www.strava.com/oauth/authorize?client_id=${encodeURIComponent(clientId)}&response_type=code&redirect_uri=${redirectUri}&approval_prompt=auto&scope=read,profile:read_all,activity:read_all`;
-            window.location.href = url;
+        function getIcuHeaders(apiKey) {
+            return { 'Authorization': 'Basic ' + btoa('API_KEY:' + apiKey) };
         }
 
-        function disconnectStrava() {
-            appState.strava.accessToken = '';
-            appState.strava.refreshToken = '';
-            appState.strava.expiresAt = 0;
-            appState.strava.athleteName = '';
-            saveStravaConfig();
-            showToast('Cuenta de Strava desconectada.', 'info');
+        function readIcuInputs() {
+            const athleteId = (document.getElementById('icu-athlete-id').value || '0').trim() || '0';
+            const apiKey = (document.getElementById('icu-api-key').value || '').trim();
+            if (apiKey) {
+                appState.icu.athleteId = athleteId;
+                appState.icu.apiKey = apiKey;
+                saveIcuConfig();
+            }
+            return { athleteId: appState.icu.athleteId || '0', apiKey: appState.icu.apiKey || '' };
         }
 
-        async function handleStravaOAuthCallback() {
-            const params = new URLSearchParams(window.location.search);
-            const code = params.get('code');
-            if (!code) return;
-
-            window.history.replaceState({}, document.title, window.location.pathname);
-            if (!appState.strava.clientId || !appState.strava.clientSecret) {
-                showToast('Faltan Client ID/Secret para completar la conexión con Strava.', 'error');
-                return;
-            }
-
-            showSyncStatus('Intercambiando token con Strava...', 'OAuth2');
+        async function testIntervalsConnection() {
+            const { athleteId, apiKey } = readIcuInputs();
+            if (!apiKey) { showToast('Introduce tu API Key de Intervals.icu primero.', 'error'); return; }
+            showSyncStatus('Probando conexión con Intervals.icu...', 'API v1');
             try {
-                const res = await fetch('https://www.strava.com/oauth/token', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        client_id: appState.strava.clientId,
-                        client_secret: appState.strava.clientSecret,
-                        code,
-                        grant_type: 'authorization_code'
-                    })
-                });
+                const res = await fetch(`https://intervals.icu/api/v1/athlete/${encodeURIComponent(athleteId)}`, { headers: getIcuHeaders(apiKey) });
+                if (!res.ok) throw new Error(`HTTP ${res.status} — Revisa tu API Key o Athlete ID.`);
                 const data = await res.json();
-                if (!res.ok || !data.access_token) throw new Error(data.message || 'Error OAuth2 Strava');
-
-                appState.strava.accessToken = data.access_token;
-                appState.strava.refreshToken = data.refresh_token;
-                appState.strava.expiresAt = data.expires_at;
-                if (data.athlete) {
-                    appState.strava.athleteName = `${data.athlete.firstname || ''} ${data.athlete.lastname || ''}`.trim();
-                    if (data.athlete.weight) appState.strava.athleteWeight = Number(data.athlete.weight);
-                }
-                saveStravaConfig();
-                showToast('Strava conectado correctamente. Sincronizando actividades...', 'success');
-                await syncStravaActivities();
+                appState.icu.athleteId = data.id || athleteId;
+                appState.icu.athleteName = data.name || data.id || 'Atleta Intervals.icu';
+                document.getElementById('icu-athlete-id').value = appState.icu.athleteId;
+                saveIcuConfig();
+                hideSyncStatus();
+                showToast(`Conectado como ${appState.icu.athleteName}.`, 'success');
             } catch (err) {
                 hideSyncStatus();
-                showToast(`Error al conectar Strava: ${err.message}`, 'error');
+                showToast(`Error Intervals.icu: ${err.message}`, 'error');
             }
         }
 
-        async function ensureValidStravaToken() {
-            if (!appState.strava.accessToken || !appState.strava.refreshToken) {
-                throw new Error('Conecta tu cuenta de Strava en Ajustes v3.0.');
-            }
-            const nowSec = Math.floor(Date.now() / 1000);
-            if (appState.strava.expiresAt && appState.strava.expiresAt > nowSec + 120) {
-                return appState.strava.accessToken;
-            }
-            const res = await fetch('https://www.strava.com/oauth/token', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    client_id: appState.strava.clientId,
-                    client_secret: appState.strava.clientSecret,
-                    refresh_token: appState.strava.refreshToken,
-                    grant_type: 'refresh_token'
-                })
-            });
-            const data = await res.json();
-            if (!res.ok || !data.access_token) throw new Error('No se pudo renovar el token de Strava.');
-            appState.strava.accessToken = data.access_token;
-            appState.strava.refreshToken = data.refresh_token;
-            appState.strava.expiresAt = data.expires_at;
-            saveStravaConfig();
-            return data.access_token;
+        function disconnectIntervals() {
+            appState.icu = { athleteId: '0', apiKey: '', athleteName: '', lastSync: '' };
+            document.getElementById('icu-athlete-id').value = '0';
+            document.getElementById('icu-api-key').value = '';
+            saveIcuConfig();
+            showToast('Credenciales de Intervals.icu eliminadas.', 'info');
         }
 
-        async function syncStravaActivities() {
-            const icon = document.getElementById('header-strava-icon');
+        function extractStreamArray(streamsData, typeName) {
+            if (!streamsData) return [];
+            if (Array.isArray(streamsData)) {
+                const found = streamsData.find(s => s && s.type === typeName);
+                return found ? (found.data || []) : [];
+            }
+            if (typeof streamsData === 'object') {
+                const entry = streamsData[typeName];
+                if (Array.isArray(entry)) return entry;
+                if (entry && Array.isArray(entry.data)) return entry.data;
+            }
+            return [];
+        }
+
+        async function syncIntervalsIcu() {
+            const { athleteId, apiKey } = readIcuInputs();
+            if (!apiKey) {
+                switchTab('settings');
+                showToast('Introduce tu API Key de Intervals.icu en Ajustes v3.1.', 'info');
+                return;
+            }
+            const icon = document.getElementById('header-icu-icon');
+            icon.classList.add('animate-spin');
+
             try {
-                if (!appState.strava.accessToken) {
-                    switchTab('settings');
-                    showToast('Configura y conecta Strava en Ajustes v3.0.', 'info');
-                    return;
-                }
-                icon.classList.add('animate-spin');
-                showSyncStatus('Conectando con Strava API v3...', '1/3');
-                const token = await ensureValidStravaToken();
-                const headers = { Authorization: `Bearer ${token}` };
+                const headers = getIcuHeaders(apiKey);
+                const now = new Date();
+                const oldestDate = new Date(now.getTime() - 45 * 86400000);
+                const fmtYMD = d => d.toISOString().slice(0, 10);
+                const oldest = fmtYMD(oldestDate), newest = fmtYMD(now);
 
-                // 1. Fetch Athlete Profile (weight)
-                const athRes = await fetch('https://www.strava.com/api/v3/athlete', { headers });
-                if (athRes.ok) {
-                    const ath = await athRes.json();
-                    appState.strava.athleteName = `${ath.firstname || ''} ${ath.lastname || ''}`.trim();
-                    if (ath.weight && ath.weight > 30) {
-                        appState.strava.athleteWeight = Number(ath.weight);
-                    }
-                    saveStravaConfig();
-                }
-
-                // 2. Fetch Recent Activities (last 40)
-                showSyncStatus('Descargando actividades recientes...', '2/3');
-                const actRes = await fetch('https://www.strava.com/api/v3/athlete/activities?per_page=40', { headers });
-                if (!actRes.ok) throw new Error(`HTTP ${actRes.status} al leer actividades`);
+                // 1. Fetch Activities (last 45 days)
+                showSyncStatus('Descargando actividades (45 días)...', '1/3');
+                const actRes = await fetch(`https://intervals.icu/api/v1/athlete/${encodeURIComponent(athleteId)}/activities?oldest=${oldest}&newest=${newest}`, { headers });
+                if (!actRes.ok) throw new Error(`Error actividades (HTTP ${actRes.status})`);
                 const activities = await actRes.json();
 
-                const existingIds = new Set(appState.workouts.map(w => w.id));
-                const newActs = activities.filter(a => !existingIds.has(`strava_${a.id}`));
+                const existingMap = new Map(appState.workouts.map(w => [w.id, w]));
+                let importedCount = 0;
 
-                let imported = 0;
-                for (let i = 0; i < newActs.length; i++) {
-                    const a = newActs[i];
-                    showSyncStatus(`Procesando: ${a.name}`, `${i + 1}/${newActs.length}`);
-                    const sportType = a.sport_type || a.type || 'Workout';
+                for (let i = 0; i < activities.length; i++) {
+                    const a = activities[i];
+                    if (!a || !a.id) continue;
+                    const id = `icu_${a.id}`;
+                    const existing = existingMap.get(id);
+                    const sportType = a.type || 'Workout';
                     const category = classifySportType(sportType);
-                    let records = [];
+                    let records = existing?.records || [];
 
-                    // Fetch streams gently to respect rate limits
-                    try {
-                        const stRes = await fetch(`https://www.strava.com/api/v3/activities/${a.id}/streams?keys=time,latlng,distance,velocity_smooth,heartrate,cadence&key_by_type=true`, { headers });
-                        if (stRes.ok) {
-                            const st = await stRes.json();
-                            const times = st.time?.data || [];
-                            const latlng = st.latlng?.data || [];
-                            const hrs = st.heartrate?.data || [];
-                            const vels = st.velocity_smooth?.data || [];
-                            const cads = st.cadence?.data || [];
-                            const step = times.length > 2500 ? Math.ceil(times.length / 2000) : 1;
-                            for (let k = 0; k < times.length; k += step) {
-                                const rawCad = cads[k] || 0;
-                                records.push({
-                                    t: times[k],
-                                    lat: latlng[k] ? latlng[k][0] : undefined,
-                                    lng: latlng[k] ? latlng[k][1] : undefined,
-                                    hr: hrs[k] || 0,
-                                    speed: vels[k] || 0,
-                                    cad: rawCad > 0 && rawCad < 115 ? rawCad * 2 : rawCad
-                                });
+                    // Fetch streams for running activities if not cached
+                    if (category === 'run' && records.length < 5) {
+                        showSyncStatus(`Streams: ${a.name || sportType}`, `${i + 1}/${activities.length}`);
+                        try {
+                            const stRes = await fetch(`https://intervals.icu/api/v1/activity/${encodeURIComponent(a.id)}/streams.json?types=time,heartrate,velocity_smooth,cadence,distance,latlng`, { headers });
+                            if (stRes.ok) {
+                                const st = await stRes.json();
+                                const times = extractStreamArray(st, 'time');
+                                const hrs = extractStreamArray(st, 'heartrate');
+                                const vels = extractStreamArray(st, 'velocity_smooth');
+                                const cads = extractStreamArray(st, 'cadence');
+                                const latlng = extractStreamArray(st, 'latlng');
+                                const step = times.length > 2500 ? Math.ceil(times.length / 2000) : 1;
+                                records = [];
+                                for (let k = 0; k < times.length; k += step) {
+                                    const rawCad = cads[k] || 0;
+                                    const pt = latlng[k];
+                                    records.push({
+                                        t: times[k],
+                                        lat: Array.isArray(pt) ? pt[0] : (pt?.lat ?? undefined),
+                                        lng: Array.isArray(pt) ? pt[1] : (pt?.lng ?? undefined),
+                                        hr: hrs[k] || 0,
+                                        speed: vels[k] || 0,
+                                        cad: rawCad > 0 && rawCad < 115 ? rawCad * 2 : rawCad
+                                    });
+                                }
                             }
-                        }
-                    } catch (e) {}
+                        } catch (e) {}
+                    }
 
-                    const dateISO = a.start_date || new Date().toISOString();
+                    const dateISO = a.start_date_local || a.start_date || new Date().toISOString();
                     let workout = {
-                        id: `strava_${a.id}`,
-                        source: 'strava',
+                        id,
+                        source: 'intervals',
                         date: dateISO,
                         weekKey: getISOWeekKey(dateISO),
                         name: a.name || sportType,
@@ -1271,22 +1226,93 @@
                     };
                     workout = analyzeWorkoutRecords(workout);
                     await saveWorkoutToIDB(workout);
-                    appState.workouts.push(workout);
-                    imported++;
-                    await new Promise(r => setTimeout(r, 140));
+                    if (!existing) {
+                        appState.workouts.push(workout);
+                        importedCount++;
+                    } else {
+                        const idx = appState.workouts.findIndex(w => w.id === id);
+                        if (idx >= 0) appState.workouts[idx] = workout;
+                    }
+                }
+
+                // 2. Fetch Wellness (last 45 days)
+                showSyncStatus('Descargando Wellness (VFC, FC, Peso, Sueño, CTL)...', '2/3');
+                const wellRes = await fetch(`https://intervals.icu/api/v1/athlete/${encodeURIComponent(athleteId)}/wellness?oldest=${oldest}&newest=${newest}`, { headers });
+                if (wellRes.ok) {
+                    const wellDays = await wellRes.json();
+                    aggregateWellnessByWeek(wellDays);
                 }
 
                 appState.workouts.sort((a, b) => new Date(b.date) - new Date(a.date));
-                loadWeeklyFormForSelectedWeek();
+                appState.icu.lastSync = new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+                saveIcuConfig();
+                populateManualOverrideFields();
                 refreshAllViews();
                 hideSyncStatus();
-                showToast(imported > 0 ? `Strava sincronizado: ${imported} actividades nuevas.` : 'Strava al día. Sin actividades nuevas.', 'success');
+                showToast(`Intervals.icu sincronizado (${importedCount} act. nuevas + Wellness).`, 'success');
             } catch (err) {
                 hideSyncStatus();
-                showToast(`Strava: ${err.message}`, 'error');
+                showToast(`Error Sync Intervals: ${err.message}`, 'error');
             } finally {
                 icon.classList.remove('animate-spin');
             }
+        }
+
+        function aggregateWellnessByWeek(wellDays) {
+            if (!Array.isArray(wellDays)) return;
+            const byWeek = {};
+            wellDays.forEach(d => {
+                if (!d || !d.id) return;
+                const wk = getISOWeekKey(d.id + 'T12:00:00Z');
+                if (!byWeek[wk]) byWeek[wk] = [];
+                byWeek[wk].push(d);
+            });
+
+            Object.entries(byWeek).forEach(([wk, days]) => {
+                days.sort((a, b) => a.id.localeCompare(b.id));
+                const hrvVals = days.map(d => d.hrv || d.hrvSDNN).filter(v => typeof v === 'number' && v > 5);
+                const rhrVals = days.map(d => d.restingHR).filter(v => typeof v === 'number' && v > 25);
+                const weightVals = days.map(d => d.weight).filter(v => typeof v === 'number' && v > 30);
+                const sleepVals = days.map(d => d.sleepSecs).filter(v => typeof v === 'number' && v > 1800);
+
+                // Latest CTL & ATL of that week
+                let ctl = null, atl = null;
+                for (let i = days.length - 1; i >= 0; i--) {
+                    if (ctl === null && typeof days[i].ctl === 'number') ctl = Number(days[i].ctl.toFixed(1));
+                    if (atl === null && typeof days[i].atl === 'number') atl = Number(days[i].atl.toFixed(1));
+                    if (ctl !== null && atl !== null) break;
+                }
+                const tsb = (ctl !== null && atl !== null) ? Number((ctl - atl).toFixed(1)) : null;
+
+                const avg = arr => arr.length ? Number((arr.reduce((a, b) => a + b, 0) / arr.length).toFixed(1)) : null;
+                const hrvAvg = avg(hrvVals);
+                const hrvMin = hrvVals.length ? Number(Math.min(...hrvVals).toFixed(0)) : null;
+                const hrvMax = hrvVals.length ? Number(Math.max(...hrvVals).toFixed(0)) : null;
+                const restingHr = rhrVals.length ? Math.round(rhrVals.reduce((a, b) => a + b, 0) / rhrVals.length) : null;
+                const weightKg = avg(weightVals);
+                const sleepHours = sleepVals.length ? Number((sleepVals.reduce((a, b) => a + b, 0) / sleepVals.length / 3600).toFixed(1)) : null;
+
+                if (hrvAvg === null && restingHr === null && weightKg === null && ctl === null && sleepHours === null) return;
+
+                const existingIdx = appState.weeklyHistory.findIndex(x => x.weekKey === wk);
+                const prev = existingIdx >= 0 ? appState.weeklyHistory[existingIdx] : {};
+                const entry = {
+                    weekKey: wk,
+                    hrvAvg: hrvAvg ?? prev.hrvAvg ?? null,
+                    hrvMin: hrvMin ?? prev.hrvMin ?? null,
+                    hrvMax: hrvMax ?? prev.hrvMax ?? null,
+                    restingHr: restingHr ?? prev.restingHr ?? null,
+                    weightKg: weightKg ?? prev.weightKg ?? null,
+                    sleepHours: sleepHours ?? prev.sleepHours ?? null,
+                    ctl: ctl ?? prev.ctl ?? null,
+                    atl: atl ?? prev.atl ?? null,
+                    tsb: tsb ?? prev.tsb ?? null,
+                    source: 'intervals'
+                };
+                if (existingIdx >= 0) appState.weeklyHistory[existingIdx] = entry;
+                else appState.weeklyHistory.push(entry);
+            });
+            saveWeeklyHistoryStorage();
         }
 
         function showSyncStatus(text, counter) {
@@ -1294,12 +1320,10 @@
             document.getElementById('sync-status-text').textContent = text;
             document.getElementById('sync-status-counter').textContent = counter;
         }
-        function hideSyncStatus() {
-            document.getElementById('sync-status-bar').classList.add('hidden');
-        }
+        function hideSyncStatus() { document.getElementById('sync-status-bar').classList.add('hidden'); }
 
         /* ==========================================================================
-           BINARY .FIT PARSER (FALLBACK FOR WORKOUTDOORS)
+           BINARY .FIT PARSER (OFFLINE FALLBACK FOR WORKOUTDOORS)
            ========================================================================== */
         function parseFitBinaryNative(arrayBuffer) {
             const view = new DataView(arrayBuffer);
@@ -1443,51 +1467,13 @@
         }
 
         /* ==========================================================================
-           WEEKLY BIOMARKERS & AUTONOMIC DIAGNOSTICS (PLEWS / BUCHHEIT)
+           WEEKLY WELLNESS HISTORY & AUTONOMIC DIAGNOSTICS (PLEWS / BUCHHEIT)
            ========================================================================== */
-        function parseHrvInterval(raw) {
-            const str = String(raw || '').trim().replace(/,/g, '.');
-            const m = str.match(/(\d+(?:\.\d+)?)\s*[-–—/a]\s*(\d+(?:\.\d+)?)/i);
-            if (m) {
-                const a = parseFloat(m[1]), b = parseFloat(m[2]);
-                const min = Math.min(a, b), max = Math.max(a, b);
-                return { hrvRaw: `${min}-${max}`, hrvMin: min, hrvMax: max, hrvMid: Number(((min + max) / 2).toFixed(1)), hrvSpread: Number((max - min).toFixed(1)) };
-            }
-            const single = parseFloat(str);
-            if (!isNaN(single) && single > 5) {
-                return { hrvRaw: `${single}`, hrvMin: single, hrvMax: single, hrvMid: Number(single.toFixed(1)), hrvSpread: 0 };
-            }
-            return { hrvRaw: '', hrvMin: 0, hrvMax: 0, hrvMid: 0, hrvSpread: 0 };
-        }
-
         function loadWeeklyHistory() {
             try {
-                let raw = localStorage.getItem(STORAGE_KEYS.WEEKLY_HISTORY);
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    appState.weeklyHistory = Array.isArray(parsed) ? parsed : [];
-                } else {
-                    // Migrate from v2.7 object format if present
-                    for (const k of STORAGE_KEYS.LEGACY_WEEKLY) {
-                        const leg = localStorage.getItem(k);
-                        if (leg) {
-                            const obj = JSON.parse(leg);
-                            appState.weeklyHistory = Object.entries(obj).map(([wk, v]) => {
-                                const h = parseHrvInterval(v.hrvInterval || v.hrv || '55');
-                                return {
-                                    weekKey: wk,
-                                    hrvRaw: h.hrvRaw, hrvMid: h.hrvMid, hrvMin: h.hrvMin, hrvMax: h.hrvMax, hrvSpread: h.hrvSpread,
-                                    weeklyRestingHr: Number(v.weeklyRhr || appState.athlete.restingHr),
-                                    hrRecoveryLpm: Number(v.hrr || 28),
-                                    weightKg: Number(v.weight || 77.0),
-                                    waistCm: Number(v.waist || 86.0)
-                                };
-                            });
-                            localStorage.setItem(STORAGE_KEYS.WEEKLY_HISTORY, JSON.stringify(appState.weeklyHistory));
-                            break;
-                        }
-                    }
-                }
+                const raw = localStorage.getItem(STORAGE_KEYS.WEEKLY_HISTORY);
+                appState.weeklyHistory = raw ? JSON.parse(raw) : [];
+                if (!Array.isArray(appState.weeklyHistory)) appState.weeklyHistory = [];
                 appState.weeklyHistory.sort((a, b) => a.weekKey.localeCompare(b.weekKey));
             } catch (e) { appState.weeklyHistory = []; }
         }
@@ -1501,110 +1487,70 @@
             return appState.weeklyHistory.find(x => x.weekKey === weekKey) || null;
         }
 
-        function loadWeeklyFormForSelectedWeek() {
-            const wk = appState.selectedWeekKey;
-            const saved = getWeeklyLog(wk);
-            const stravaWeightBadge = document.getElementById('weight-strava-badge');
-
-            if (saved) {
-                document.getElementById('input-weekly-hrv').value = saved.hrvRaw || '';
-                document.getElementById('input-weekly-rhr').value = saved.weeklyRestingHr || appState.athlete.restingHr;
-                document.getElementById('input-weekly-hrr').value = saved.hrRecoveryLpm || 28;
-                document.getElementById('input-weekly-weight').value = saved.weightKg || appState.strava.athleteWeight || '';
-                document.getElementById('input-weekly-waist').value = saved.waistCm || '';
-                stravaWeightBadge.classList.add('hidden');
-            } else {
-                document.getElementById('input-weekly-hrv').value = '';
-                document.getElementById('input-weekly-rhr').value = appState.athlete.restingHr;
-                document.getElementById('input-weekly-hrr').value = '';
-                if (appState.strava.athleteWeight) {
-                    document.getElementById('input-weekly-weight').value = appState.strava.athleteWeight;
-                    stravaWeightBadge.classList.remove('hidden');
-                } else {
-                    const last = appState.weeklyHistory[appState.weeklyHistory.length - 1];
-                    document.getElementById('input-weekly-weight').value = last?.weightKg || '';
-                    stravaWeightBadge.classList.add('hidden');
-                }
-                const last = appState.weeklyHistory[appState.weeklyHistory.length - 1];
-                document.getElementById('input-weekly-waist').value = last?.waistCm || '';
-            }
-            updateWeeklyFormLiveIndicators();
+        function populateManualOverrideFields() {
+            const log = getWeeklyLog(appState.selectedWeekKey);
+            document.getElementById('man-hrv').value = log?.hrvAvg ?? '';
+            document.getElementById('man-rhr').value = log?.restingHr ?? '';
+            document.getElementById('man-weight').value = log?.weightKg ?? '';
+            document.getElementById('man-sleep').value = log?.sleepHours ?? '';
+            document.getElementById('man-ctl').value = log?.ctl ?? '';
+            document.getElementById('man-atl').value = log?.atl ?? '';
         }
 
-        function updateWeeklyFormLiveIndicators() {
-            const basal = appState.athlete.restingHr;
-            document.getElementById('weekly-basal-ref').textContent = basal;
-            const h = parseHrvInterval(document.getElementById('input-weekly-hrv').value);
-            document.getElementById('hrv-parsed-mid').textContent = h.hrvMid ? `Medio: ${h.hrvMid} ms` : 'Medio: -- ms';
-            document.getElementById('hrv-parsed-amp').textContent = h.hrvMid ? `Rango: ${h.hrvSpread} ms` : 'Rango: -- ms';
-
-            const rhr = Number(document.getElementById('input-weekly-rhr').value || basal);
-            const diff = rhr - basal;
-            document.getElementById('rhr-delta-badge').textContent = `${diff >= 0 ? '+' : ''}${diff} ppm`;
-
-            const hrr = document.getElementById('input-weekly-hrr').value;
-            document.getElementById('hrr-status-badge').textContent = hrr ? `${hrr} LPM` : 'LPM';
-        }
-
-        function saveWeeklyManualData(event) {
+        function saveManualWellnessOverride(event) {
             event.preventDefault();
             const wk = appState.selectedWeekKey;
-            const h = parseHrvInterval(document.getElementById('input-weekly-hrv').value);
-            if (!h.hrvMid) { showToast('Introduce un valor o intervalo de VFC válido (ej. 38-71).', 'error'); return; }
-
+            const prev = getWeeklyLog(wk) || { weekKey: wk };
+            const numOrNull = id => { const v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : null; };
+            const ctl = numOrNull('man-ctl'), atl = numOrNull('man-atl');
             const entry = {
                 weekKey: wk,
-                hrvRaw: h.hrvRaw,
-                hrvMid: h.hrvMid,
-                hrvMin: h.hrvMin,
-                hrvMax: h.hrvMax,
-                hrvSpread: h.hrvSpread,
-                weeklyRestingHr: Number(document.getElementById('input-weekly-rhr').value),
-                hrRecoveryLpm: Number(document.getElementById('input-weekly-hrr').value),
-                weightKg: Number(document.getElementById('input-weekly-weight').value),
-                waistCm: Number(document.getElementById('input-weekly-waist').value)
+                hrvAvg: numOrNull('man-hrv'),
+                hrvMin: prev.hrvMin ?? null,
+                hrvMax: prev.hrvMax ?? null,
+                restingHr: numOrNull('man-rhr'),
+                weightKg: numOrNull('man-weight'),
+                sleepHours: numOrNull('man-sleep'),
+                ctl,
+                atl,
+                tsb: (ctl !== null && atl !== null) ? Number((ctl - atl).toFixed(1)) : (prev.tsb ?? null),
+                source: 'manual'
             };
-
             const idx = appState.weeklyHistory.findIndex(x => x.weekKey === wk);
             if (idx >= 0) appState.weeklyHistory[idx] = entry;
             else appState.weeklyHistory.push(entry);
-
             saveWeeklyHistoryStorage();
             refreshAllViews();
-            showToast(`Biomarcadores de ${wk} guardados.`, 'success');
+            showToast(`Wellness de ${wk} actualizado.`, 'success');
         }
 
         function deleteWeeklyLogEntry(weekKey, event) {
             if (event) event.stopPropagation();
             appState.weeklyHistory = appState.weeklyHistory.filter(x => x.weekKey !== weekKey);
             saveWeeklyHistoryStorage();
-            loadWeeklyFormForSelectedWeek();
+            populateManualOverrideFields();
             refreshAllViews();
             showToast(`Semana ${weekKey} eliminada.`, 'info');
         }
 
         function clearAllWeeklyHistory() {
             if (!appState.weeklyHistory.length) { showToast('El historial ya está vacío.', 'info'); return; }
-            document.getElementById('modal-title').textContent = '¿Vaciar historial semanal?';
+            document.getElementById('modal-title').textContent = '¿Vaciar historial Wellness?';
             document.getElementById('modal-desc').textContent = `Se borrarán las ${appState.weeklyHistory.length} semanas guardadas.`;
             document.getElementById('modal-input-wrapper').classList.add('hidden');
             document.getElementById('modal-confirm-btn').onclick = () => {
                 appState.weeklyHistory = [];
                 saveWeeklyHistoryStorage();
                 closeCustomModal();
-                loadWeeklyFormForSelectedWeek();
+                populateManualOverrideFields();
                 refreshAllViews();
-                showToast('Historial semanal vaciado.', 'info');
+                showToast('Historial Wellness vaciado.', 'info');
             };
             document.getElementById('custom-modal').classList.remove('hidden');
         }
 
-        function getWorkoutsForWeek(weekKey) {
-            return appState.workouts.filter(w => w.weekKey === weekKey);
-        }
-
         function computeWeekSummary(weekKey) {
-            const list = getWorkoutsForWeek(weekKey);
+            const list = appState.workouts.filter(w => w.weekKey === weekKey);
             const runs = list.filter(w => w.category === 'run');
             const strengths = list.filter(w => w.category === 'strength');
             const others = list.filter(w => w.category === 'other');
@@ -1648,20 +1594,20 @@
         function computeAutonomicDiagnostics(weekKey) {
             const summary = computeWeekSummary(weekKey);
             const log = getWeeklyLog(weekKey);
-            const prior = appState.weeklyHistory.filter(x => x.weekKey < weekKey && x.hrvMid > 0).slice(-4);
+            const prior = appState.weeklyHistory.filter(x => x.weekKey < weekKey && x.hrvAvg > 0).slice(-4);
             const hasBaseline = prior.length > 0;
-            const baselineHrv = hasBaseline ? Number((prior.reduce((a, x) => a + x.hrvMid, 0) / prior.length).toFixed(1)) : (log?.hrvMid || 0);
-            const hrvMid = log?.hrvMid || 0;
-            const deltaHrvPct = (baselineHrv > 0 && hrvMid > 0) ? Number((((hrvMid - baselineHrv) / baselineHrv) * 100).toFixed(1)) : 0;
-            const rhrDelta = log ? (log.weeklyRestingHr - appState.athlete.restingHr) : 0;
-            const trimpToHrv = hrvMid > 0 ? Number((summary.totalTrimp / hrvMid).toFixed(2)) : 0;
+            const baselineHrv = hasBaseline ? Number((prior.reduce((a, x) => a + x.hrvAvg, 0) / prior.length).toFixed(1)) : (log?.hrvAvg || 0);
+            const hrvAvg = log?.hrvAvg || 0;
+            const deltaHrvPct = (baselineHrv > 0 && hrvAvg > 0) ? Number((((hrvAvg - baselineHrv) / baselineHrv) * 100).toFixed(1)) : 0;
+            const rhrDelta = (log?.restingHr) ? (log.restingHr - appState.athlete.restingHr) : 0;
+            const trimpToHrv = hrvAvg > 0 ? Number((summary.totalTrimp / hrvAvg).toFixed(2)) : 0;
 
-            let level = 'green', title = 'Asimilación Óptima', desc = 'Sin biomarcadores guardados para esta semana.';
-            if (log) {
-                desc = `VFC ${log.hrvMid} ms (${log.hrvRaw} ms) frente a base ${baselineHrv} ms (${deltaHrvPct >= 0 ? '+' : ''}${deltaHrvPct}%), FC Reposo ${rhrDelta >= 0 ? '+' : ''}${rhrDelta} ppm y Recup. Cardíaca ${log.hrRecoveryLpm} LPM.`;
+            let level = 'green', title = 'Asimilación Óptima', desc = 'Sin datos de Wellness para esta semana. Pulsa Sync Intervals arriba.';
+            if (log && (log.hrvAvg || log.restingHr)) {
+                desc = `VFC ${log.hrvAvg ?? '--'} ms (base 4 sem: ${baselineHrv || '--'} ms, Δ ${deltaHrvPct >= 0 ? '+' : ''}${deltaHrvPct}%) y FC Reposo ${log.restingHr ?? '--'} ppm (${rhrDelta >= 0 ? '+' : ''}${rhrDelta} ppm vs basal).`;
                 if ((deltaHrvPct <= -7 && rhrDelta >= 3) || deltaHrvPct <= -10 || rhrDelta >= 5) {
                     level = 'red'; title = 'Sobrecarga Autonómica';
-                } else if (deltaHrvPct <= -5 || rhrDelta >= 3 || log.hrvSpread >= 45) {
+                } else if (deltaHrvPct <= -5 || rhrDelta >= 3) {
                     level = 'amber'; title = 'Fatiga Simpática Moderada';
                 }
             }
@@ -1669,7 +1615,7 @@
         }
 
         /* ==========================================================================
-           8 MOBILE-NATIVE SVG CHARTS & LINEAR REGRESSION (TAB 3)
+           7 MOBILE-NATIVE SVG CHARTS & LINEAR REGRESSION (TAB 3)
            ========================================================================== */
         function computeLinearRegression(values) {
             const n = values.length;
@@ -1685,33 +1631,36 @@
             if (appState.trendsDemoMode) {
                 const b = appState.athlete.restingHr;
                 return [
-                    { weekKey: '2026-W43', label: 'W43', z2PaceSec: 396, hrvMid: 51.0, hrvMin: 36, hrvMax: 66, rhr: b + 3, hrr: 24, trimp: 165, effort: 5.8, ratio: 3.24, weight: 78.1, waist: 87.2 },
-                    { weekKey: '2026-W44', label: 'W44', z2PaceSec: 391, hrvMid: 53.5, hrvMin: 39, hrvMax: 68, rhr: b + 2, hrr: 26, trimp: 180, effort: 6.2, ratio: 3.36, weight: 77.9, waist: 86.9 },
-                    { weekKey: '2026-W45', label: 'W45', z2PaceSec: 387, hrvMid: 55.0, hrvMin: 40, hrvMax: 70, rhr: b + 1, hrr: 27, trimp: 195, effort: 6.6, ratio: 3.55, weight: 77.6, waist: 86.7 },
-                    { weekKey: '2026-W46', label: 'W46', z2PaceSec: null, hrvMid: 50.0, hrvMin: 34, hrvMax: 66, rhr: b + 3, hrr: 24, trimp: 85, effort: 4.1, ratio: 1.70, weight: 77.5, waist: 86.6 },
-                    { weekKey: '2026-W47', label: 'W47', z2PaceSec: 384, hrvMid: 56.5, hrvMin: 42, hrvMax: 71, rhr: b + 1, hrr: 29, trimp: 175, effort: 6.1, ratio: 3.10, weight: 77.3, waist: 86.4 },
-                    { weekKey: '2026-W48', label: 'W48', z2PaceSec: 379, hrvMid: 58.0, hrvMin: 44, hrvMax: 72, rhr: b + 0, hrr: 31, trimp: 190, effort: 6.5, ratio: 3.28, weight: 77.2, waist: 86.2 }
+                    { weekKey: '2026-W43', label: 'W43', z2PaceSec: 396, hrvAvg: 51.0, hrvMin: 36, hrvMax: 66, rhr: b + 3, ctl: 28, atl: 34, tsb: -6, weight: 78.1, sleep: 6.9, runTrimp: 135, strTrimp: 40, totalTrimp: 175, ratio: 3.43 },
+                    { weekKey: '2026-W44', label: 'W44', z2PaceSec: 391, hrvAvg: 53.5, hrvMin: 39, hrvMax: 68, rhr: b + 2, ctl: 31, atl: 36, tsb: -5, weight: 77.9, sleep: 7.2, runTrimp: 150, strTrimp: 45, totalTrimp: 195, ratio: 3.64 },
+                    { weekKey: '2026-W45', label: 'W45', z2PaceSec: 387, hrvAvg: 55.0, hrvMin: 40, hrvMax: 70, rhr: b + 1, ctl: 34, atl: 38, tsb: -4, weight: 77.6, sleep: 7.5, runTrimp: 165, strTrimp: 40, totalTrimp: 205, ratio: 3.73 },
+                    { weekKey: '2026-W46', label: 'W46', z2PaceSec: null, hrvAvg: 50.0, hrvMin: 34, hrvMax: 66, rhr: b + 3, ctl: 30, atl: 22, tsb: 8, weight: 77.5, sleep: 7.1, runTrimp: 0, strTrimp: 65, totalTrimp: 65, ratio: 1.30 },
+                    { weekKey: '2026-W47', label: 'W47', z2PaceSec: 384, hrvAvg: 56.5, hrvMin: 42, hrvMax: 71, rhr: b + 1, ctl: 32, atl: 33, tsb: -1, weight: 77.3, sleep: 7.6, runTrimp: 120, strTrimp: 50, totalTrimp: 170, ratio: 3.01 },
+                    { weekKey: '2026-W48', label: 'W48', z2PaceSec: 379, hrvAvg: 58.0, hrvMin: 44, hrvMax: 72, rhr: b + 0, ctl: 35, atl: 36, tsb: -1, weight: 77.2, sleep: 7.8, runTrimp: 145, strTrimp: 45, totalTrimp: 190, ratio: 3.28 }
                 ];
             }
             const keys = new Set([...appState.weeklyHistory.map(x => x.weekKey), ...appState.workouts.map(w => w.weekKey)]);
             return Array.from(keys).sort().slice(-10).map(wk => {
                 const log = getWeeklyLog(wk);
                 const sum = computeWeekSummary(wk);
-                const hrvMid = log?.hrvMid || null;
+                const hrvAvg = log?.hrvAvg || null;
                 return {
                     weekKey: wk,
                     label: wk.replace(/^\d{4}-/, ''),
                     z2PaceSec: sum.z2PaceSec,
-                    hrvMid,
+                    hrvAvg,
                     hrvMin: log?.hrvMin || 0,
                     hrvMax: log?.hrvMax || 0,
-                    rhr: log?.weeklyRestingHr || null,
-                    hrr: log?.hrRecoveryLpm || null,
-                    trimp: sum.totalTrimp,
-                    effort: sum.physioEffort,
-                    ratio: (hrvMid && hrvMid > 0) ? Number((sum.totalTrimp / hrvMid).toFixed(2)) : null,
+                    rhr: log?.restingHr || null,
+                    ctl: log?.ctl ?? null,
+                    atl: log?.atl ?? null,
+                    tsb: log?.tsb ?? null,
                     weight: log?.weightKg || null,
-                    waist: log?.waistCm || null
+                    sleep: log?.sleepHours || null,
+                    runTrimp: sum.runTrimp,
+                    strTrimp: sum.strengthTrimp + sum.otherTrimp,
+                    totalTrimp: sum.totalTrimp,
+                    ratio: (hrvAvg && hrvAvg > 0) ? Number((sum.totalTrimp / hrvAvg).toFixed(2)) : null
                 };
             });
         }
@@ -1757,7 +1706,7 @@
             if (minMaxBars) {
                 valid.forEach((x, i) => {
                     const b = minMaxBars(x);
-                    if (b.max > b.min) svg += `<line x1="${getX(i)}" y1="${getY(b.max)}" x2="${getX(i)}" y2="${getY(b.min)}" stroke="rgba(6,182,212,0.45)" stroke-width="7" stroke-linecap="round"/>`;
+                    if (b.max > b.min) svg += `<line x1="${getX(i)}" y1="${getY(b.max)}" x2="${getX(i)}" y2="${getY(b.min)}" stroke="rgba(56,189,248,0.45)" stroke-width="7" stroke-linecap="round"/>`;
                 });
             }
             if (n > 1) {
@@ -1784,77 +1733,91 @@
             const z2Vals = data.filter(d => d.z2PaceSec).map(d => d.z2PaceSec);
             const z2Reg = computeLinearRegression(z2Vals);
             document.getElementById('z2-trend-badge').textContent = z2Reg.hasRegression ? `${z2Reg.slope <= 0 ? '📈' : '📉'} ${z2Reg.slope} s/km/sem` : (z2Vals[0] ? `${paceSecondsToString(z2Vals[0])}/km` : 'Sin Z2');
-            document.getElementById('svg-chart-z2').innerHTML = buildSvgChart({ items: data, getVal: d => d.z2PaceSec, formatVal: v => paceSecondsToString(Math.round(v)), lineColor: '#10b981', regColor: '#06b6d4', invertY: true });
+            document.getElementById('svg-chart-z2').innerHTML = buildSvgChart({ items: data, getVal: d => d.z2PaceSec, formatVal: v => paceSecondsToString(Math.round(v)), lineColor: '#10b981', regColor: '#38bdf8', invertY: true });
 
             // 2. VFC
-            const hrvVals = data.filter(d => d.hrvMid).map(d => d.hrvMid);
+            const hrvVals = data.filter(d => d.hrvAvg).map(d => d.hrvAvg);
             const hrvReg = computeLinearRegression(hrvVals);
             const hrvMean = hrvVals.length ? hrvVals.reduce((a, b) => a + b, 0) / hrvVals.length : 55;
             document.getElementById('hrv-trend-slope-badge').textContent = hrvReg.hasRegression ? `${hrvReg.slope >= 0 ? '+' : ''}${hrvReg.slope} ms/sem` : (hrvVals[0] ? `${hrvVals[0]} ms` : '--');
-            document.getElementById('svg-chart-hrv').innerHTML = buildSvgChart({ items: data, getVal: d => d.hrvMid, formatVal: v => Number(v).toFixed(1), lineColor: '#06b6d4', regColor: '#10b981', minMaxBars: d => ({ min: d.hrvMin, max: d.hrvMax }), bandRange: { low: hrvMean * 0.95, high: hrvMean * 1.05 } });
+            document.getElementById('svg-chart-hrv').innerHTML = buildSvgChart({ items: data, getVal: d => d.hrvAvg, formatVal: v => Number(v).toFixed(1), lineColor: '#38bdf8', regColor: '#10b981', minMaxBars: d => ({ min: d.hrvMin, max: d.hrvMax }), bandRange: { low: hrvMean * 0.95, high: hrvMean * 1.05 } });
 
             // 3. RHR
             const rhrVals = data.filter(d => d.rhr).map(d => d.rhr);
             const rhrReg = computeLinearRegression(rhrVals);
             document.getElementById('rhr-trend-slope-badge').textContent = rhrReg.hasRegression ? `${rhrReg.slope >= 0 ? '+' : ''}${rhrReg.slope} ppm/sem` : (rhrVals[0] ? `${rhrVals[0]} ppm` : '--');
-            document.getElementById('svg-chart-rhr').innerHTML = buildSvgChart({ items: data, getVal: d => d.rhr, formatVal: v => `${Math.round(v)}`, lineColor: '#f43f5e', regColor: '#f59e0b', refVal: appState.athlete.restingHr, refLabel: `Basal ${appState.athlete.restingHr}` });
+            document.getElementById('svg-chart-rhr').innerHTML = buildSvgChart({ items: data, getVal: d => d.rhr, formatVal: v => `${Math.round(v)}`, lineColor: '#ef4444', regColor: '#f59e0b', refVal: appState.athlete.restingHr, refLabel: `Basal ${appState.athlete.restingHr}` });
 
-            // 4. HRR
-            const hrrVals = data.filter(d => d.hrr).map(d => d.hrr);
-            const hrrReg = computeLinearRegression(hrrVals);
-            document.getElementById('hrr-trend-slope-badge').textContent = hrrReg.hasRegression ? `${hrrReg.slope >= 0 ? '+' : ''}${hrrReg.slope} LPM/sem` : (hrrVals[0] ? `${hrrVals[0]} LPM` : '--');
-            document.getElementById('svg-chart-hrr').innerHTML = buildSvgChart({ items: data, getVal: d => d.hrr, formatVal: v => `${Math.round(v)}`, lineColor: '#10b981', regColor: '#06b6d4' });
-
-            // 5. Ratio
-            const ratVals = data.filter(d => d.ratio !== null).map(d => d.ratio);
-            const ratReg = computeLinearRegression(ratVals);
-            document.getElementById('ratio-trend-slope-badge').textContent = ratReg.hasRegression ? `${ratReg.slope >= 0 ? '+' : ''}${ratReg.slope} /sem` : (ratVals[0] !== undefined ? `${ratVals[0]}` : '--');
-            document.getElementById('svg-chart-ratio').innerHTML = buildSvgChart({ items: data, getVal: d => d.ratio, formatVal: v => Number(v).toFixed(2), lineColor: '#f59e0b', regColor: '#06b6d4' });
-
-            // 6. Effort & TRIMP
-            const effContainer = document.getElementById('svg-chart-effort');
-            const lastD = data[data.length - 1];
-            document.getElementById('effort-trend-slope-badge').textContent = lastD ? `${lastD.effort}/10 (${lastD.trimp} pts)` : '--';
-            if (!data.length) {
-                effContainer.innerHTML = `<div class="h-36 flex items-center justify-center text-xs text-slate-400 bg-slate-950/70 rounded-lg border border-slate-800/80">Sin datos semanales.</div>`;
+            // 4. CTL / ATL / TSB
+            const pmcItems = data.filter(d => d.ctl !== null && d.atl !== null);
+            const pmcEl = document.getElementById('svg-chart-pmc');
+            const lastPmc = pmcItems[pmcItems.length - 1];
+            document.getElementById('pmc-trend-badge').textContent = lastPmc ? `CTL ${lastPmc.ctl} • ATL ${lastPmc.atl} • TSB ${lastPmc.tsb}` : '--';
+            if (!pmcItems.length) {
+                pmcEl.innerHTML = `<div class="h-36 flex items-center justify-center text-xs text-slate-400 bg-slate-950/70 rounded-lg border border-slate-800/80">Sin datos CTL/ATL de Intervals.icu.</div>`;
             } else {
-                const W = 360, H = 210, padL = 48, padR = 18, padT = 32, padB = 32, plotW = W - padL - padR, plotH = H - padT - padB, n = data.length;
-                const maxT = Math.max(220, ...data.map(d => d.trimp * 1.2));
+                const W = 360, H = 210, padL = 42, padR = 16, padT = 30, padB = 32, plotW = W - padL - padR, plotH = H - padT - padB, n = pmcItems.length;
+                const allV = pmcItems.flatMap(d => [d.ctl, d.atl, d.tsb, 0]);
+                const minV = Math.min(...allV) - 5, maxV = Math.max(...allV) + 8, span = Math.max(10, maxV - minV);
                 const getX = i => n === 1 ? padL + plotW / 2 : Number((padL + (i / (n - 1)) * plotW).toFixed(1));
-                const getY = e => Number((padT + ((10 - Math.max(0, Math.min(10, e))) / 10) * plotH).toFixed(1));
-                let svg = '';
-                [2, 5, 8].forEach(l => {
-                    const y = getY(l);
-                    svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#1e293b" stroke-width="1"/>`;
-                    svg += `<text x="${padL - 6}" y="${y + 4}" text-anchor="end" fill="#94a3b8" font-size="11" font-weight="600" font-family="JetBrains Mono, monospace">${l}/10</text>`;
-                });
-                data.forEach((d, i) => {
-                    const x = getX(i), bh = Math.max(6, (d.trimp / maxT) * plotH), by = padT + plotH - bh;
-                    svg += `<rect x="${x - 14}" y="${by}" width="28" height="${bh}" rx="4" fill="rgba(245,158,11,0.22)" stroke="rgba(245,158,11,0.45)" stroke-width="1"/>`;
-                    svg += `<text x="${x}" y="${Math.min(padT + plotH - 4, by + 13)}" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="700" font-family="JetBrains Mono, monospace">${d.trimp}p</text>`;
-                });
-                if (n > 1) svg += `<polyline fill="none" stroke="#f97316" stroke-width="3" points="${data.map((d, i) => `${getX(i)},${getY(d.effort)}`).join(' ')}"/>`;
-                data.forEach((d, i) => {
-                    const x = getX(i), y = getY(d.effort);
-                    svg += `<circle cx="${x}" cy="${y}" r="5" fill="#f97316" stroke="#0b0f17" stroke-width="2"/>`;
-                    svg += `<rect x="${x - 16}" y="${y - 23}" width="32" height="14" rx="4" fill="#0b0f17" fill-opacity="0.9" stroke="#334155" stroke-width="0.8"/>`;
-                    svg += `<text x="${x}" y="${y - 12}" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">${d.effort}</text>`;
+                const getY = v => Number((padT + ((maxV - v) / span) * plotH).toFixed(1));
+                let svg = `<line x1="${padL}" y1="${getY(0)}" x2="${W - padR}" y2="${getY(0)}" stroke="#334155" stroke-width="1" stroke-dasharray="4,4"/>`;
+                if (n > 1) {
+                    svg += `<polyline fill="none" stroke="#38bdf8" stroke-width="2.5" points="${pmcItems.map((d, i) => `${getX(i)},${getY(d.ctl)}`).join(' ')}"/>`;
+                    svg += `<polyline fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="4,3" points="${pmcItems.map((d, i) => `${getX(i)},${getY(d.atl)}`).join(' ')}"/>`;
+                    svg += `<polyline fill="none" stroke="#f59e0b" stroke-width="2.5" points="${pmcItems.map((d, i) => `${getX(i)},${getY(d.tsb)}`).join(' ')}"/>`;
+                }
+                pmcItems.forEach((d, i) => {
+                    const x = getX(i);
+                    svg += `<circle cx="${x}" cy="${getY(d.ctl)}" r="3.5" fill="#38bdf8"/>`;
+                    svg += `<circle cx="${x}" cy="${getY(d.atl)}" r="3" fill="#ef4444"/>`;
+                    svg += `<circle cx="${x}" cy="${getY(d.tsb)}" r="3.5" fill="#f59e0b"/>`;
                     svg += `<text x="${x}" y="${H - 8}" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="600" font-family="JetBrains Mono, monospace">${d.label}</text>`;
                 });
-                effContainer.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-52 block rounded-xl bg-slate-950/90 border border-slate-800/90 overflow-visible">${svg}</svg>`;
+                svg += `<text x="${padL}" y="16" fill="#38bdf8" font-size="10" font-weight="700" font-family="JetBrains Mono">● CTL</text>`;
+                svg += `<text x="${padL + 50}" y="16" fill="#ef4444" font-size="10" font-weight="700" font-family="JetBrains Mono">● ATL</text>`;
+                svg += `<text x="${padL + 100}" y="16" fill="#f59e0b" font-size="10" font-weight="700" font-family="JetBrains Mono">● TSB (Forma)</text>`;
+                pmcEl.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-52 block rounded-xl bg-slate-950/90 border border-slate-800/90 overflow-visible">${svg}</svg>`;
             }
 
-            // 7. Weight
+            // 5. Weight
             const wVals = data.filter(d => d.weight).map(d => d.weight);
             const wReg = computeLinearRegression(wVals);
             document.getElementById('weight-trend-slope-badge').textContent = wReg.hasRegression ? `${wReg.slope >= 0 ? '+' : ''}${wReg.slope} kg/sem` : (wVals[0] ? `${wVals[0]} kg` : '--');
-            document.getElementById('svg-chart-weight').innerHTML = buildSvgChart({ items: data, getVal: d => d.weight, formatVal: v => Number(v).toFixed(1), lineColor: '#10b981', regColor: '#06b6d4' });
+            document.getElementById('svg-chart-weight').innerHTML = buildSvgChart({ items: data, getVal: d => d.weight, formatVal: v => Number(v).toFixed(1), lineColor: '#10b981', regColor: '#38bdf8' });
 
-            // 8. Waist
-            const cVals = data.filter(d => d.waist).map(d => d.waist);
-            const cReg = computeLinearRegression(cVals);
-            document.getElementById('waist-trend-slope-badge').textContent = cReg.hasRegression ? `${cReg.slope >= 0 ? '+' : ''}${cReg.slope} cm/sem` : (cVals[0] ? `${cVals[0]} cm` : '--');
-            document.getElementById('svg-chart-waist').innerHTML = buildSvgChart({ items: data, getVal: d => d.waist, formatVal: v => Number(v).toFixed(1), lineColor: '#06b6d4', regColor: '#10b981' });
+            // 6. Sleep
+            const sVals = data.filter(d => d.sleep).map(d => d.sleep);
+            const sReg = computeLinearRegression(sVals);
+            document.getElementById('sleep-trend-slope-badge').textContent = sReg.hasRegression ? `${sReg.slope >= 0 ? '+' : ''}${sReg.slope} h/sem` : (sVals[0] ? `${sVals[0]} h` : '--');
+            document.getElementById('svg-chart-sleep').innerHTML = buildSvgChart({ items: data, getVal: d => d.sleep, formatVal: v => `${Number(v).toFixed(1)}h`, lineColor: '#818cf8', regColor: '#38bdf8', refVal: 7.5, refLabel: 'Obj 7.5h' });
+
+            // 7. TRIMP (Run vs Strength) & Cost (TRIMP/VFC)
+            const trimpEl = document.getElementById('svg-chart-trimp');
+            const lastT = data[data.length - 1];
+            document.getElementById('trimp-cost-badge').textContent = lastT ? `${lastT.totalTrimp} pts | Ratio ${lastT.ratio ?? '--'}` : '--';
+            if (!data.length) {
+                trimpEl.innerHTML = `<div class="h-36 flex items-center justify-center text-xs text-slate-400 bg-slate-950/70 rounded-lg border border-slate-800/80">Sin datos semanales.</div>`;
+            } else {
+                const W = 360, H = 210, padL = 44, padR = 18, padT = 30, padB = 32, plotW = W - padL - padR, plotH = H - padT - padB, n = data.length;
+                const maxT = Math.max(180, ...data.map(d => d.totalTrimp * 1.25));
+                const getX = i => n === 1 ? padL + plotW / 2 : Number((padL + (i / (n - 1)) * plotW).toFixed(1));
+                let svg = '';
+                data.forEach((d, i) => {
+                    const x = getX(i);
+                    const runH = (d.runTrimp / maxT) * plotH;
+                    const strH = (d.strTrimp / maxT) * plotH;
+                    const yRun = padT + plotH - runH;
+                    const yStr = yRun - strH;
+                    if (runH > 1) svg += `<rect x="${x - 13}" y="${yRun}" width="26" height="${runH}" rx="3" fill="rgba(16,185,129,0.55)"/>`;
+                    if (strH > 1) svg += `<rect x="${x - 13}" y="${yStr}" width="26" height="${strH}" rx="3" fill="rgba(56,189,248,0.55)"/>`;
+                    svg += `<text x="${x}" y="${Math.max(padT + 8, yStr - 5)}" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700" font-family="JetBrains Mono">${d.totalTrimp}</text>`;
+                    svg += `<text x="${x}" y="${H - 8}" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="600" font-family="JetBrains Mono">${d.label}</text>`;
+                });
+                svg += `<text x="${padL}" y="16" fill="#10b981" font-size="10" font-weight="700" font-family="JetBrains Mono">■ Carrera</text>`;
+                svg += `<text x="${padL + 74}" y="16" fill="#38bdf8" font-size="10" font-weight="700" font-family="JetBrains Mono">■ Fuerza/Otros</text>`;
+                trimpEl.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-52 block rounded-xl bg-slate-950/90 border border-slate-800/90 overflow-visible">${svg}</svg>`;
+            }
         }
 
         function toggleTrendsDemoMode() {
@@ -1864,7 +1827,7 @@
         }
 
         /* ==========================================================================
-           AI COACH REPORT GENERATOR (SEPARATED BY WORKOUT CATEGORY)
+           AI COACH REPORT GENERATOR (6 STRICT SECTIONS)
            ========================================================================== */
         function buildAICoachReportText() {
             const wk = appState.selectedWeekKey;
@@ -1878,36 +1841,33 @@
 
             document.getElementById('report-preview-run').textContent = `${sum.runKm.toFixed(2)} km (${sum.runs.length} ses.)`;
             document.getElementById('report-preview-strength').textContent = `${sum.strengths.length}F • ${sum.others.length}O`;
-            document.getElementById('report-preview-trimp').textContent = `${sum.totalTrimp} pts | ${diag.log ? diag.log.hrvMid + ' ms' : '--'}`;
+            document.getElementById('report-preview-trimp').textContent = `${sum.totalTrimp} pts | TSB ${diag.log?.tsb ?? '--'}`;
 
             const fmtDate = iso => new Date(iso).toLocaleDateString('es-ES', { weekday: 'short', day: '2-digit', month: 'short' });
 
             const runLines = sum.runs.length
-                ? sum.runs.map(w => `  - [${fmtDate(w.date)}] ${w.name}: ${w.distanceKm.toFixed(2)} km (${formatDurationHMS(w.durationSec)}) | FC: ${w.avgHr || '--'} ppm | Z2: ${w.z2PaceSec ? paceSecondsToString(w.z2PaceSec) + '/km' : '--'} | TRIMP: ${w.trimp} | Caída Cadencia: ${w.cadenceDropPct}%${w.description ? ` | Nota: "${w.description}"` : ''}`)
+                ? sum.runs.map(w => `  - [${fmtDate(w.date)}] ${w.name}: ${w.distanceKm.toFixed(2)} km (${formatDurationHMS(w.durationSec)}) | FC: ${w.avgHr || '--'} ppm | Z2: ${w.z2PaceSec ? paceSecondsToString(w.z2PaceSec) + '/km' : '--'} | TRIMP: ${w.trimp} | Cadencia final: ${w.cadenceDropSpm} spm${w.neuromuscularAlert ? ' [ALERTA FATIGA]' : ''}`)
                 : ['  - Sin sesiones de carrera esta semana (0.00 km).'];
 
             const strengthLines = sum.strengths.length
-                ? sum.strengths.map(w => `  - [${fmtDate(w.date)}] ${w.name} (${w.sportType}): ${formatDurationHMS(w.durationSec)} | FC media: ${w.avgHr || '--'} ppm | TRIMP: ${w.trimp}${w.description ? ` | Nota Strava: "${w.description}"` : ''}`)
+                ? sum.strengths.map(w => `  - [${fmtDate(w.date)}] ${w.name} (${w.sportType}): ${formatDurationHMS(w.durationSec)} | FC media: ${w.avgHr || '--'} ppm | TRIMP: ${w.trimp}${w.description ? ` | Nota: "${w.description}"` : ''}`)
                 : ['  - Sin sesiones de fuerza registradas esta semana.'];
 
             const otherLines = sum.others.length
-                ? sum.others.map(w => `  - [${fmtDate(w.date)}] ${w.name} (${w.sportType}): ${w.distanceKm > 0 ? w.distanceKm.toFixed(2) + ' km, ' : ''}${formatDurationHMS(w.durationSec)} | FC: ${w.avgHr || '--'} ppm | TRIMP: ${w.trimp}${w.description ? ` | Nota Strava: "${w.description}"` : ''}`)
+                ? sum.others.map(w => `  - [${fmtDate(w.date)}] ${w.name} (${w.sportType}): ${w.distanceKm > 0 ? w.distanceKm.toFixed(2) + ' km, ' : ''}${formatDurationHMS(w.durationSec)} | FC: ${w.avgHr || '--'} ppm | TRIMP: ${w.trimp}`)
                 : ['  - Sin otras actividades esta semana.'];
 
-            const strengthAvgHr = sum.strengths.filter(w => w.avgHr > 0);
-            const meanStrHr = strengthAvgHr.length ? Math.round(strengthAvgHr.reduce((a, w) => a + w.avgHr, 0) / strengthAvgHr.length) : '--';
+            const strHrList = sum.strengths.filter(w => w.avgHr > 0);
+            const meanStrHr = strHrList.length ? Math.round(strHrList.reduce((a, w) => a + w.avgHr, 0) / strHrList.length) : '--';
 
             return [
-                `=== REPORTE SEMANAL RUNLAB PRO v3.0 (${wk}) ===`,
-                `Atleta: FC Máx ${maxHr} ppm | FC Basal ${restingHr} ppm | Z2 Karvonen (60-70%): ${z2Min}-${z2Max} ppm`,
+                `=== REPORTE SEMANAL RUNLAB PRO v3.1 (${wk}) ===`,
+                `Atleta: FC Máx ${maxHr} ppm | FC Basal ${restingHr} ppm | Fuente: Intervals.icu / .FIT`,
                 ``,
                 `1. ENTRENAMIENTOS DE CARRERA`,
                 `- Volumen: ${sum.runKm.toFixed(2)} km (${sum.runs.length} sesiones) | Tiempo: ${formatDurationHMS(sum.runSec)}`,
                 `- TRIMP Carrera: ${sum.runTrimp} pts`,
                 `- Eficiencia Aeróbica Z2 (sin ±10' cal/enf): ${sum.z2PaceSec ? paceSecondsToString(sum.z2PaceSec) + ' min/km' : 'Sin datos Z2 esta semana'} | Regresión Lineal: ${z2Reg.hasRegression ? z2Reg.slope + ' s/km por semana' : 'Sin tendencia aún'}`,
-                vam.isValid
-                    ? `- Zonas VAM (hace ${vam.daysAgo}d): VAM ${vam.vamPaceStr}/km (${vam.vamSpeedKmh} km/h) | Z4: ${vam.z4PaceRangeStr}/km (${z4MinHr}-${z4MaxHr} ppm) | Z5: ${vam.z5PaceRangeStr}/km`
-                    : `- Zonas VAM: CADUCADAS (>42 días sin pico VAM 5-6 min; Z4 y Z5 anuladas).`,
                 ...runLines,
                 ``,
                 `2. ENTRENAMIENTOS DE FUERZA`,
@@ -1918,18 +1878,26 @@
                 `- Sesiones: ${sum.others.length} | Tiempo Total: ${formatDurationHMS(sum.otherSec)}${sum.otherKm > 0 ? ` | Distancia: ${sum.otherKm.toFixed(2)} km` : ''} | TRIMP Otros: ${sum.otherTrimp} pts`,
                 ...otherLines,
                 ``,
-                `4. RESUMEN DE CARGA TOTAL Y BIOMARCADORES`,
+                `4. RESUMEN DE CARGA Y ESTADO DE FORMA`,
                 `- TRIMP Total Semanal: ${sum.totalTrimp} pts (Carrera: ${sum.runTrimp} | Fuerza: ${sum.strengthTrimp} | Otros: ${sum.otherTrimp})`,
                 `- Esfuerzo Fisiológico Automático: ${sum.physioEffort}/10 (${sum.trimpPerMin} TRIMP/min)`,
+                `- Estado de Forma (Intervals.icu): Fitness (CTL) ${diag.log?.ctl ?? '--'} | Fatiga (ATL) ${diag.log?.atl ?? '--'} | Forma (TSB) ${diag.log?.tsb ?? '--'}`,
+                ``,
+                `5. BIOMARCADORES Y ESTADO AUTONÓMICO`,
                 diag.log
                     ? [
-                        `- Estado Autonómico (Plews/Buchheit): ${diag.title.toUpperCase()}`,
-                        `- VFC Promedio Diario: Intervalo ${diag.log.hrvRaw} ms | Punto Medio: ${diag.log.hrvMid} ms (Base 4 sem: ${diag.baselineHrv} ms, Desviación: ${diag.deltaHrvPct >= 0 ? '+' : ''}${diag.deltaHrvPct}%)`,
-                        `- FC Reposo Semanal: ${diag.log.weeklyRestingHr} ppm (${diag.rhrDelta >= 0 ? '+' : ''}${diag.rhrDelta} ppm vs Basal) | Ratio Coste (TRIMP/VFC): ${diag.trimpToHrv}`,
-                        `- Recuperación Cardíaca: ${diag.log.hrRecoveryLpm} LPM`,
-                        `- Antropometría: Peso ${diag.log.weightKg} kg | Cintura ${diag.log.waistCm} cm`
+                        `- Diagnóstico Plews/Buchheit: ${diag.title.toUpperCase()}`,
+                        `- VFC Semanal: ${diag.log.hrvAvg ?? '--'} ms${diag.log.hrvMin ? ` (Rango diario: ${diag.log.hrvMin}-${diag.log.hrvMax} ms)` : ''} | Base 4 sem: ${diag.baselineHrv || '--'} ms (Δ ${diag.deltaHrvPct >= 0 ? '+' : ''}${diag.deltaHrvPct}%)`,
+                        `- FC Reposo Semanal: ${diag.log.restingHr ?? '--'} ppm (${diag.rhrDelta >= 0 ? '+' : ''}${diag.rhrDelta} ppm vs Basal) | Ratio Coste (TRIMP/VFC): ${diag.trimpToHrv}`,
+                        `- Peso Medio: ${diag.log.weightKg ?? '--'} kg | Sueño Medio: ${diag.log.sleepHours ?? '--'} h/noche`
                       ].join('\n')
-                    : `- Biomarcadores: Sin registro guardado todavía para la semana ${wk}.`
+                    : `- Sin datos de Wellness registrados para la semana ${wk}.`,
+                ``,
+                `6. ZONAS DE INTENSIDAD`,
+                `- Z2 Karvonen (60-70% FCR): ${z2Min}-${z2Max} ppm`,
+                vam.isValid
+                    ? `- VAM (pico 5-6 min hace ${vam.daysAgo}d): ${vam.vamPaceStr}/km (${vam.vamSpeedKmh} km/h) | Z4 (80-85%): ${vam.z4PaceRangeStr}/km (${z4MinHr}-${z4MaxHr} ppm) | Z5 (90-100%): ${vam.z5PaceRangeStr}/km`
+                    : `- VAM (42 días): CADUCADO (>42 días sin pico VAM de 5-6 min; zonas Z4 y Z5 anuladas).`
             ].join('\n');
         }
 
@@ -1982,8 +1950,7 @@
         function setCategoryFilter(cat) {
             appState.categoryFilter = cat;
             ['all', 'run', 'strength', 'other'].forEach(c => {
-                const btn = document.getElementById(`filter-${c}`);
-                btn.className = c === cat
+                document.getElementById(`filter-${c}`).className = c === cat
                     ? 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-500 text-slate-950 transition shrink-0'
                     : 'px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-800 text-slate-300 transition shrink-0';
             });
@@ -2035,14 +2002,14 @@
             const listEl = document.getElementById('workouts-list');
 
             if (!filtered.length) {
-                listEl.innerHTML = `<div class="text-xs text-slate-400 text-center py-8 bg-slate-950/60 rounded-xl border border-slate-800/80">Sin actividades en la semana ${appState.selectedWeekKey}.<br><span class="text-[10px] text-slate-500">Pulsa "Strava" o ".FIT" arriba para importar.</span></div>`;
+                listEl.innerHTML = `<div class="text-xs text-slate-400 text-center py-8 bg-slate-950/60 rounded-xl border border-slate-800/80">Sin actividades en la semana ${appState.selectedWeekKey}.<br><span class="text-[10px] text-slate-500">Pulsa "Sync Intervals" o ".FIT" arriba para importar.</span></div>`;
                 document.getElementById('selected-workout-title').textContent = 'Sin sesión seleccionada';
                 document.getElementById('detail-z2-pace').textContent = '--:-- /km';
                 document.getElementById('detail-z2-seconds').textContent = '0s en Z2';
                 document.getElementById('detail-hr').textContent = '-- / -- ppm';
                 document.getElementById('detail-trimp').textContent = 'TRIMP: 0 pts';
                 document.getElementById('detail-peak5m').textContent = '--:-- /km';
-                document.getElementById('detail-cadence-drift').textContent = '--%';
+                document.getElementById('detail-cadence-drift').textContent = '-- spm';
                 return;
             }
 
@@ -2052,7 +2019,7 @@
 
             const catBadge = c => c === 'run'
                 ? '<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-emerald-500/20 text-emerald-300">CARRERA</span>'
-                : (c === 'strength' ? '<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-cyan-500/20 text-cyan-300">FUERZA</span>'
+                : (c === 'strength' ? '<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-sky-500/20 text-sky-300">FUERZA</span>'
                 : '<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-amber-500/20 text-amber-300">OTROS</span>');
 
             listEl.innerHTML = filtered.map(w => {
@@ -2070,12 +2037,12 @@
                             </div>
                             <div class="flex items-center gap-1 shrink-0">
                                 ${w.category === 'run' ? `<button onclick="openEditWorkoutDistanceModal('${w.id}', event)" class="text-[10px] font-semibold text-emerald-300 px-1.5 py-1 rounded bg-emerald-500/15 border border-emerald-500/30">✏️ km</button>` : ''}
-                                <button onclick="deleteSingleWorkout('${w.id}', event)" class="text-xs text-slate-400 hover:text-rose-400 px-1.5 py-1 rounded bg-slate-950/60 border border-slate-800">🗑️</button>
+                                <button onclick="deleteSingleWorkout('${w.id}', event)" class="text-xs text-slate-400 hover:text-red-400 px-1.5 py-1 rounded bg-slate-950/60 border border-slate-800">🗑️</button>
                             </div>
                         </div>
                         <div class="grid grid-cols-3 gap-1 mt-1.5 pt-1.5 border-t border-slate-800/80 text-[10px] font-mono">
                             <span>Z2: <strong class="text-emerald-400">${w.z2PaceSec ? paceSecondsToString(w.z2PaceSec) : '--'}</strong></span>
-                            <span>FC: <strong class="text-rose-300">${w.avgHr || '--'}</strong></span>
+                            <span>FC: <strong class="text-red-300">${w.avgHr || '--'}</strong></span>
                             <span>TRIMP: <strong class="text-amber-300">${w.trimp}</strong></span>
                         </div>
                     </div>
@@ -2090,57 +2057,62 @@
                 document.getElementById('detail-hr').textContent = `${selW.avgHr || '--'} / ${selW.maxHr || '--'} ppm`;
                 document.getElementById('detail-trimp').textContent = `TRIMP: ${selW.trimp} pts`;
                 document.getElementById('detail-peak5m').textContent = selW.vamPaceSec ? `${paceSecondsToString(selW.vamPaceSec)} /km` : '--:-- /km';
-                document.getElementById('detail-cadence-drift').textContent = `${selW.cadenceDropPct || 0}%`;
-                document.getElementById('detail-cadence-status').textContent = (selW.cadenceDropPct || 0) <= -3 ? 'Fatiga periférica' : 'Estable';
+                document.getElementById('detail-cadence-drift').textContent = `${selW.cadenceDropSpm || 0} spm`;
+                document.getElementById('detail-cadence-status').textContent = selW.neuromuscularAlert ? '⚠️ Fatiga (>4 spm)' : 'Estable';
                 renderWorkoutOnMap(selW);
             }
         }
 
-        function refreshAutonomicTabUI() {
+        function refreshWellnessTabUI() {
             const diag = computeAutonomicDiagnostics(appState.selectedWeekKey);
             const badge = document.getElementById('autonomic-semaphore-badge');
             const colors = {
-                red: 'bg-rose-500/20 text-rose-300 border-rose-500/40',
+                red: 'bg-red-500/20 text-red-300 border-red-500/40',
                 amber: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
                 green: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
             };
-            const dotColors = { red: 'bg-rose-400', amber: 'bg-amber-400', green: 'bg-emerald-400' };
+            const dotColors = { red: 'bg-red-400', amber: 'bg-amber-400', green: 'bg-emerald-400' };
             badge.className = `self-start sm:self-auto px-2.5 py-1 rounded-full text-[11px] font-mono font-bold border flex items-center gap-1.5 ${colors[diag.level]}`;
             badge.innerHTML = `<span class="w-2 h-2 rounded-full ${dotColors[diag.level]}"></span><span>${diag.title}</span>`;
-            document.getElementById('autonomic-diagnosis-box').innerHTML = `<strong class="text-white">${diag.title} (${appState.selectedWeekKey}):</strong> ${diag.desc}`;
+            document.getElementById('autonomic-diagnosis-box').innerHTML = `<strong class="text-white">${diag.title}:</strong> ${diag.desc}`;
 
-            document.getElementById('auto-kpi-hrv-val').textContent = diag.log ? `${diag.log.hrvMid} ms` : '-- ms';
-            document.getElementById('auto-kpi-hrv-delta').textContent = diag.hasBaseline && diag.log ? `${diag.deltaHrvPct >= 0 ? '+' : ''}${diag.deltaHrvPct}%` : 'Base';
-            document.getElementById('auto-kpi-hrv-base').textContent = `Base 4s: ${diag.baselineHrv || '--'} ms`;
-            document.getElementById('auto-kpi-hrr-val').textContent = diag.log ? `${diag.log.hrRecoveryLpm} LPM` : '-- LPM';
+            const l = diag.log;
+            document.getElementById('auto-kpi-hrv-val').textContent = l?.hrvAvg ? `${l.hrvAvg} ms` : '-- ms';
+            document.getElementById('auto-kpi-hrv-delta').textContent = diag.hasBaseline && l?.hrvAvg ? `${diag.deltaHrvPct >= 0 ? '+' : ''}${diag.deltaHrvPct}%` : 'Base';
+            document.getElementById('auto-kpi-hrv-range').textContent = `Rango: ${l?.hrvMin ? l.hrvMin + '-' + l.hrvMax : '--'} • Base: ${diag.baselineHrv || '--'}`;
+
+            document.getElementById('auto-kpi-rhr-val').textContent = l?.restingHr ? `${l.restingHr} ppm` : '-- ppm';
+            document.getElementById('auto-kpi-rhr-delta').textContent = l?.restingHr ? `${diag.rhrDelta >= 0 ? '+' : ''}${diag.rhrDelta}` : '--';
+            document.getElementById('auto-kpi-rhr-basal').textContent = `Vs Basal: ${appState.athlete.restingHr} ppm`;
+
+            document.getElementById('auto-kpi-weight-val').textContent = l?.weightKg ? `${l.weightKg} kg` : '-- kg';
+            document.getElementById('auto-kpi-tsb-val').textContent = l?.tsb !== null && l?.tsb !== undefined ? `${l.tsb >= 0 ? '+' : ''}${l.tsb}` : '--';
+            document.getElementById('auto-kpi-ctl-atl').textContent = `CTL: ${l?.ctl ?? '--'} • ATL: ${l?.atl ?? '--'}`;
+            document.getElementById('auto-kpi-sleep-val').textContent = l?.sleepHours ? `${l.sleepHours} h` : '-- h';
             document.getElementById('auto-kpi-trimp-hrv').textContent = diag.trimpToHrv || '--';
-            document.getElementById('auto-kpi-physio-effort').textContent = `${diag.summary.physioEffort} / 10`;
-            document.getElementById('auto-kpi-trimp-density').textContent = `${diag.summary.trimpPerMin}/min`;
+            document.getElementById('auto-kpi-physio-effort').textContent = `${diag.summary.physioEffort}/10`;
 
             const listEl = document.getElementById('weekly-history-list');
             const descList = [...appState.weeklyHistory].reverse();
             document.getElementById('weekly-history-count').textContent = `${descList.length} sem.`;
             if (!descList.length) {
-                listEl.innerHTML = `<div class="text-xs text-slate-400 text-center py-5 bg-slate-950/60 rounded-xl border border-slate-800/80">Sin semanas guardadas todavía.</div>`;
+                listEl.innerHTML = `<div class="text-xs text-slate-400 text-center py-5 bg-slate-950/60 rounded-xl border border-slate-800/80">Sin semanas guardadas. Pulsa Sync Intervals.</div>`;
                 return;
             }
             listEl.innerHTML = descList.map(item => `
-                <div onclick="appState.selectedWeekKey='${item.weekKey}';updateWeekSelectorUI();loadWeeklyFormForSelectedWeek();refreshAllViews();" class="cursor-pointer rounded-xl p-2.5 border bg-slate-900/80 hover:bg-slate-800/70 border-slate-800 flex items-center justify-between gap-2 transition">
+                <div onclick="appState.selectedWeekKey='${item.weekKey}';updateWeekSelectorUI();populateManualOverrideFields();refreshAllViews();" class="cursor-pointer rounded-xl p-2.5 border bg-slate-900/80 hover:bg-slate-800/70 border-slate-800 flex items-center justify-between gap-2 transition">
                     <div class="text-xs font-mono min-w-0 flex-1">
                         <div class="flex items-center gap-1.5 flex-wrap">
                             <strong class="text-white">${item.weekKey}</strong>
-                            <span class="text-[10px] text-slate-400">(${item.weightKg}kg | ${item.waistCm}cm)</span>
+                            <span class="text-[10px] text-slate-400">(${item.weightKg ?? '--'}kg • ${item.sleepHours ?? '--'}h)</span>
                         </div>
                         <div class="mt-0.5 text-[11px]">
-                            <span class="text-cyan-300">VFC: ${item.hrvMid} [${item.hrvRaw}]</span> •
-                            <span class="text-rose-300">FC: ${item.weeklyRestingHr}</span> •
-                            <span class="text-emerald-300">Rec: ${item.hrRecoveryLpm} LPM</span>
+                            <span class="text-sky-300">VFC: ${item.hrvAvg ?? '--'}</span> •
+                            <span class="text-red-300">FC: ${item.restingHr ?? '--'}</span> •
+                            <span class="text-amber-300">TSB: ${item.tsb ?? '--'}</span>
                         </div>
                     </div>
-                    <div class="flex items-center gap-1.5 shrink-0">
-                        <button type="button" onclick="event.stopPropagation();appState.selectedWeekKey='${item.weekKey}';updateWeekSelectorUI();loadWeeklyFormForSelectedWeek();refreshAllViews();showToast('Semana ${item.weekKey} cargada.','info');" class="px-2 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[11px]">✏️</button>
-                        <button type="button" onclick="deleteWeeklyLogEntry('${item.weekKey}', event)" class="px-2 py-1.5 rounded-lg bg-rose-500/15 text-rose-300 border border-rose-500/30 text-[11px]">🗑️</button>
-                    </div>
+                    <button type="button" onclick="deleteWeeklyLogEntry('${item.weekKey}', event)" class="px-2 py-1.5 rounded-lg bg-red-500/15 text-red-300 border border-red-500/30 text-[11px] shrink-0">🗑️</button>
                 </div>
             `).join('');
         }
@@ -2155,7 +2127,7 @@
             });
             document.getElementById('global-week-bar').classList.toggle('hidden', tabName === 'trends' || tabName === 'settings');
             if (tabName === 'dashboard' && appState.leafletMap) setTimeout(() => appState.leafletMap.invalidateSize(), 120);
-            else if (tabName === 'weekly') refreshAutonomicTabUI();
+            else if (tabName === 'weekly') refreshWellnessTabUI();
             else if (tabName === 'trends') renderAllTrendCharts();
             else if (tabName === 'aireport') generateAndCopyAIReport(false);
         }
@@ -2165,11 +2137,11 @@
             try {
                 let raw = localStorage.getItem(STORAGE_KEYS.ATHLETE);
                 if (!raw) {
-                    for (const k of STORAGE_KEYS.LEGACY_SETTINGS) {
+                    for (const k of STORAGE_KEYS.LEGACY_ATHLETE) {
                         const leg = localStorage.getItem(k);
                         if (leg) {
                             const p = JSON.parse(leg);
-                            appState.athlete = { maxHr: Number(p.fcMax || 185), restingHr: Number(p.fcBasal || 57) };
+                            appState.athlete = { maxHr: Number(p.maxHr || p.fcMax || 185), restingHr: Number(p.restingHr || p.fcBasal || 57) };
                             localStorage.setItem(STORAGE_KEYS.ATHLETE, JSON.stringify(appState.athlete));
                             break;
                         }
@@ -2259,7 +2231,7 @@
             const blob = new Blob([JSON.stringify({ version: APP_VERSION, athlete: appState.athlete, weeklyHistory: appState.weeklyHistory, workouts: appState.workouts }, null, 2)], { type: 'application/json' });
             const a = document.createElement('a');
             a.href = URL.createObjectURL(blob);
-            a.download = `runlab_v3_backup_${new Date().toISOString().slice(0, 10)}.json`;
+            a.download = `runlab_v31_backup_${new Date().toISOString().slice(0, 10)}.json`;
             document.body.appendChild(a); a.click(); a.remove();
             showToast('Backup .JSON exportado.', 'success');
         }
@@ -2287,7 +2259,7 @@
                     }
                 }
                 loadAthleteSettings();
-                loadWeeklyFormForSelectedWeek();
+                populateManualOverrideFields();
                 refreshAllViews();
                 showToast('Backup restaurado correctamente.', 'success');
             } catch (e) { showToast('Error al importar JSON.', 'error'); }
@@ -2295,7 +2267,7 @@
         }
 
         async function forceAppUpdateAntiCache() {
-            showToast('Limpiando caché y recargando v3.0...', 'info');
+            showToast('Limpiando caché y recargando v3.1...', 'info');
             try {
                 if ('serviceWorker' in navigator) {
                     for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister();
@@ -2304,13 +2276,13 @@
                     for (const k of await caches.keys()) await caches.delete(k);
                 }
             } catch (e) {}
-            setTimeout(() => { window.location.href = window.location.pathname + '?v=3.0_' + Date.now(); }, 300);
+            setTimeout(() => { window.location.href = window.location.pathname + '?v=3.1_' + Date.now(); }, 300);
         }
 
         function normalizeLegacyWorkout(w) {
             if (w.weekKey && w.category) return analyzeWorkoutRecords(w);
             const dateISO = w.date || w.startTime || new Date().toISOString();
-            const norm = {
+            return analyzeWorkoutRecords({
                 id: w.id,
                 source: w.source || 'fit',
                 date: dateISO,
@@ -2324,13 +2296,12 @@
                 maxHr: w.maxHr || w.metrics?.maxHrObserved || 0,
                 description: w.description || '',
                 records: (w.records || []).map(r => ({ t: r.t, lat: r.lat, lng: r.lng ?? r.lon, hr: r.hr || 0, speed: r.speed || 0, cad: r.cad || 0 }))
-            };
-            return analyzeWorkoutRecords(norm);
+            });
         }
 
         function refreshAllViews() {
             refreshDashboardUI();
-            refreshAutonomicTabUI();
+            refreshWellnessTabUI();
             renderAllTrendCharts();
             generateAndCopyAIReport(false);
         }
@@ -2338,7 +2309,7 @@
         function showToast(msg, type = 'info') {
             const c = document.getElementById('toast-container');
             const t = document.createElement('div');
-            t.className = `pointer-events-auto p-3 rounded-xl border shadow-xl text-xs font-medium ${type === 'error' ? 'bg-rose-950/95 border-rose-500 text-rose-100' : 'bg-emerald-950/95 border-emerald-500 text-emerald-100'}`;
+            t.className = `pointer-events-auto p-3 rounded-xl border shadow-xl text-xs font-medium ${type === 'error' ? 'bg-red-950/95 border-red-500 text-red-100' : 'bg-emerald-950/95 border-emerald-500 text-emerald-100'}`;
             t.textContent = msg;
             c.appendChild(t);
             setTimeout(() => t.remove(), 3200);
@@ -2348,10 +2319,10 @@
             setupPWA();
             appState.selectedWeekKey = getISOWeekKey(new Date());
             loadAthleteSettings();
-            loadStravaConfig();
+            loadIcuConfig();
             loadWeeklyHistory();
             updateWeekSelectorUI();
-            loadWeeklyFormForSelectedWeek();
+            populateManualOverrideFields();
             initLeafletMap();
 
             try {
@@ -2360,7 +2331,6 @@
             } catch (e) { appState.workouts = []; }
 
             refreshAllViews();
-            await handleStravaOAuthCallback();
         };
     </script>
 </body>
