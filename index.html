@@ -7,7 +7,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="RunLab Pro">
     <meta name="theme-color" content="#0b0f17">
-    <title>RunLab Pro v3.1 — Intervals.icu, .FIT & Entrenador IA</title>
+    <title>RunLab Pro v3.2 — Intervals.icu, .FIT & Entrenador IA</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,49 +41,50 @@
         .mono-metric { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
         .leaflet-container { background: #0b0f17 !important; font-family: 'Inter', sans-serif; }
         .leaflet-tile-pane { filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(90%); }
-        .pb-safe { padding-bottom: calc(5.4rem + var(--safe-bottom)); }
-        .bottom-nav-safe { padding-bottom: max(0.5rem, var(--safe-bottom)); }
+        .pb-safe { padding-bottom: calc(5.5rem + var(--safe-bottom)); }
+        .bottom-nav-safe { padding-bottom: max(0.45rem, var(--safe-bottom)); }
+        /* Solid iOS Notch / Dynamic Island protected 2-row header (no backdrop blur) */
         .app-header {
             position: sticky;
             top: 0;
-            z-index: 50;
+            z-index: 45;
             background-color: #0b0f17;
             border-bottom: 1px solid #1e293b;
             padding-top: max(env(safe-area-inset-top), 48px);
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col w-full overflow-x-hidden selection:bg-emerald-500 selection:text-slate-950">
+<body class="min-h-screen flex flex-col w-full max-w-[100vw] overflow-x-hidden selection:bg-emerald-500 selection:text-slate-950">
 
-    <!-- STICKY HEADER (iOS NOTCH SAFE-AREA PROTECTED) -->
+    <!-- 2-ROW SOLID HEADER (iPHONE 13 390px OPTIMIZED, NO OVERLAP) -->
     <header class="app-header px-3 pb-2.5 w-full">
-        <div class="max-w-5xl mx-auto flex items-center justify-between gap-2 w-full">
-            <div class="flex items-center gap-2 min-w-0">
-                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-sky-400 flex items-center justify-center shadow-md shrink-0">
-                    <i class="ph-bold ph-person-simple-run text-slate-950 text-base"></i>
-                </div>
-                <div class="min-w-0">
-                    <div class="flex items-center gap-1.5">
-                        <h1 class="font-extrabold text-sm tracking-tight text-white truncate">RunLab <span class="text-emerald-400">Pro</span></h1>
-                        <span class="px-1.5 py-0.5 text-[10px] font-mono font-extrabold rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/50 shrink-0">v3.1</span>
+        <div class="max-w-5xl mx-auto w-full">
+            <!-- ROW 1: BRAND + VERSION BADGE (LEFT) | DYNAMIC KARVONEN Z2 PILL (RIGHT) -->
+            <div class="flex items-center justify-between gap-2 w-full">
+                <div class="flex items-center gap-2 min-w-0">
+                    <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-emerald-500 to-sky-400 flex items-center justify-center shadow-sm shrink-0">
+                        <i class="ph-bold ph-person-simple-run text-slate-950 text-sm"></i>
                     </div>
-                    <button onclick="switchTab('settings')" class="flex items-center gap-1 text-[10px] text-slate-400 hover:text-slate-200 font-mono truncate">
-                        <i class="ph-fill ph-heart text-red-400 text-[10px]"></i>
-                        <span id="header-z2-pill">Z2: 134-147 ppm</span>
-                        <span class="text-slate-600">•</span>
-                        <span id="header-icu-dot" class="text-slate-400">ICU: Off</span>
-                    </button>
+                    <div class="flex items-center gap-1.5 min-w-0">
+                        <h1 class="font-extrabold text-sm tracking-tight text-white truncate">RunLab <span class="text-emerald-400">Pro</span></h1>
+                        <span class="px-1.5 py-0.5 text-[10px] font-mono font-extrabold rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/50 shrink-0">v3.2</span>
+                    </div>
                 </div>
+                <button onclick="switchTab('settings')" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-900 border border-slate-700/90 text-[10px] font-mono font-semibold text-slate-200 hover:border-emerald-500/50 transition shrink-0">
+                    <i class="ph-fill ph-heart text-red-400 text-[10px]"></i>
+                    <span id="header-z2-pill">Z2: 134-147 ppm</span>
+                </button>
             </div>
 
-            <div class="flex items-center gap-1.5 shrink-0">
-                <button onclick="syncIntervalsIcu()" id="header-icu-btn" class="inline-flex items-center gap-1 bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 font-extrabold text-[11px] px-2.5 py-2 rounded-lg shadow-md transition">
-                    <i class="ph-bold ph-arrows-clockwise text-sm" id="header-icu-icon"></i>
-                    <span>Sync Intervals</span>
+            <!-- ROW 2: 2 COMPACT ACTION BUTTONS (38px HEIGHT, 8px GAP, FLEX 1.3 / 1) -->
+            <div class="flex items-center gap-2 mt-2 w-full">
+                <button onclick="syncIntervalsIcu()" id="header-icu-btn" style="flex: 1.3; height: 38px;" class="inline-flex items-center justify-center gap-1.5 bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] text-slate-950 font-extrabold text-xs px-3 rounded-xl shadow-md transition min-w-0">
+                    <i class="ph-bold ph-arrows-clockwise text-sm shrink-0" id="header-icu-icon"></i>
+                    <span class="truncate">Sync Intervals</span>
                 </button>
-                <label for="fitFileInput" class="cursor-pointer inline-flex items-center gap-1 bg-slate-800 hover:bg-slate-700 active:scale-95 text-sky-300 border border-sky-500/40 font-bold text-[11px] px-2.5 py-2 rounded-lg transition">
-                    <i class="ph-bold ph-upload-simple text-sm"></i>
-                    <span>.FIT</span>
+                <label for="fitFileInput" style="flex: 1; height: 38px;" class="cursor-pointer inline-flex items-center justify-center gap-1.5 bg-slate-800 hover:bg-slate-700 active:scale-[0.98] text-sky-300 border border-sky-500/40 font-bold text-xs px-3 rounded-xl transition min-w-0">
+                    <i class="ph-bold ph-upload-simple text-sm shrink-0"></i>
+                    <span class="truncate">.FIT</span>
                 </label>
                 <input id="fitFileInput" type="file" accept=".fit,.FIT,application/octet-stream,*/*" multiple class="hidden" onchange="handleFitUpload(event)">
             </div>
@@ -91,11 +92,11 @@
     </header>
 
     <!-- 42-DAY ROLLING INTENSITY ALERT BANNER -->
-    <div id="vam-expired-banner" class="hidden bg-red-950/90 border-b border-red-500/40 px-3 py-2 w-full">
+    <div id="vam-expired-banner" class="hidden bg-red-950/95 border-b border-red-500/40 px-3 py-2 w-full">
         <div class="max-w-5xl mx-auto flex items-center gap-2 w-full">
             <i class="ph-fill ph-warning-octagon text-red-400 text-base shrink-0"></i>
             <p class="text-[11px] font-semibold text-red-200 leading-tight">
-                Datos de intensidad caducados. Se recomienda test VAM de 5 min. <span class="text-red-300/80 font-normal">(Sin pico VAM en los últimos 42 días; Z4 y Z5 anuladas).</span>
+                Datos de intensidad caducados. Se recomienda test VAM de 5 min. <span class="text-red-300/85 font-normal">Z4 y Z5 anuladas.</span>
             </p>
         </div>
     </div>
@@ -103,7 +104,7 @@
     <!-- MAIN CONTENT -->
     <main class="flex-1 max-w-5xl w-full mx-auto px-3 pt-3 pb-safe overflow-x-hidden">
 
-        <!-- GLOBAL SYNCED CALENDAR WEEK SELECTOR BAR -->
+        <!-- GLOBAL SYNCED ISO CALENDAR WEEK SELECTOR BAR -->
         <div id="global-week-bar" class="mb-3 bg-panel border border-slate-800 rounded-xl p-2 flex items-center justify-between gap-2 w-full">
             <button onclick="shiftSelectedWeek(-1)" class="w-9 h-9 rounded-lg bg-slate-900 hover:bg-slate-800 active:scale-95 border border-slate-700 flex items-center justify-center text-slate-200 transition shrink-0" aria-label="Semana anterior">
                 <i class="ph-bold ph-caret-left text-base"></i>
@@ -116,7 +117,7 @@
                 <span id="global-week-dates" class="text-[10px] font-mono text-slate-400 truncate">--</span>
             </div>
             <div class="flex items-center gap-1 shrink-0">
-                <button onclick="resetToCurrentWeek()" id="btn-go-current-week" class="hidden px-2 h-9 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-[10px] font-mono font-bold transition">Hoy</button>
+                <button onclick="resetToCurrentWeek()" id="btn-go-current-week" class="hidden px-2.5 h-9 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-[10px] font-mono font-bold transition">Hoy</button>
                 <button onclick="shiftSelectedWeek(1)" class="w-9 h-9 rounded-lg bg-slate-900 hover:bg-slate-800 active:scale-95 border border-slate-700 flex items-center justify-center text-slate-200 transition" aria-label="Semana siguiente">
                     <i class="ph-bold ph-caret-right text-base"></i>
                 </button>
@@ -124,19 +125,21 @@
         </div>
 
         <!-- SYNC PROGRESS BAR -->
-        <div id="sync-status-bar" class="hidden mb-3 bg-slate-950/90 border border-sky-500/40 rounded-xl px-3 py-2 text-[11px] font-mono text-sky-300 flex items-center justify-between gap-2">
+        <div id="sync-status-bar" class="hidden mb-3 bg-slate-950/95 border border-sky-500/40 rounded-xl px-3 py-2 text-[11px] font-mono text-sky-300 flex items-center justify-between gap-2">
             <span id="sync-status-text" class="truncate">Sincronizando con Intervals.icu...</span>
             <span id="sync-status-counter" class="font-bold text-emerald-400 shrink-0">--</span>
         </div>
 
-        <!-- TAB 1: ANALÍTICA .FIT / ICU -->
+        <!-- ==================================================================
+             TAB 1: ANALÍTICA (.FIT · ICU)
+             ================================================================== -->
         <section id="tab-dashboard" class="space-y-3 w-full">
-            <!-- 2x2 KPI GRID -->
+            <!-- 2x2 COMPACT KPI GRID -->
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-2 w-full">
-                <!-- KPI 1: CARRERA -->
+                <!-- KPI 1: VOLUMEN CARRERA -->
                 <div class="bg-panel border border-emerald-500/30 rounded-xl p-2.5 min-w-0">
                     <div class="flex items-center justify-between text-emerald-300 text-[10px] font-semibold uppercase mb-0.5">
-                        <span class="truncate">Carrera</span>
+                        <span class="truncate">Volumen Carrera</span>
                         <i class="ph-duotone ph-person-simple-run text-emerald-400 text-sm shrink-0"></i>
                     </div>
                     <div class="flex items-baseline gap-1">
@@ -149,23 +152,7 @@
                     </div>
                 </div>
 
-                <!-- KPI 2: FUERZA / OTROS -->
-                <div class="bg-panel border border-sky-500/30 rounded-xl p-2.5 min-w-0">
-                    <div class="flex items-center justify-between text-sky-300 text-[10px] font-semibold uppercase mb-0.5">
-                        <span class="truncate">Fuerza / Otros</span>
-                        <i class="ph-duotone ph-barbell text-sky-400 text-sm shrink-0"></i>
-                    </div>
-                    <div class="flex items-baseline gap-1">
-                        <span id="kpi-other-sessions" class="mono-metric text-xl font-bold text-white">0</span>
-                        <span class="text-[11px] text-slate-400 font-mono">ses.</span>
-                    </div>
-                    <div class="mt-1 flex items-center justify-between text-[10px] gap-1">
-                        <span id="kpi-other-time" class="mono-metric text-sky-300 truncate">0h 00m</span>
-                        <span id="kpi-other-breakdown" class="text-slate-400 font-mono truncate">0F • 0O</span>
-                    </div>
-                </div>
-
-                <!-- KPI 3: EFICIENCIA Z2 -->
+                <!-- KPI 2: EFICIENCIA Z2 KARVONEN -->
                 <div class="bg-panel border border-slate-800/90 rounded-xl p-2.5 min-w-0">
                     <div class="flex items-center justify-between text-slate-300 text-[10px] font-semibold uppercase mb-0.5">
                         <span class="truncate">Eficiencia Z2</span>
@@ -181,7 +168,7 @@
                     </div>
                 </div>
 
-                <!-- KPI 4: CARGA TRIMP TOTAL -->
+                <!-- KPI 3: CARGA TRIMP TOTAL -->
                 <div class="bg-panel border border-slate-800/90 rounded-xl p-2.5 min-w-0">
                     <div class="flex items-center justify-between text-amber-300 text-[10px] font-semibold uppercase mb-0.5">
                         <span class="truncate">TRIMP Total</span>
@@ -192,19 +179,35 @@
                         <span class="text-[11px] text-slate-400 font-mono">pts</span>
                     </div>
                     <div class="mt-1 flex items-center justify-between text-[10px] gap-1">
-                        <span id="kpi-trimp-split" class="text-slate-300 font-mono truncate">C:0 • F:0 • O:0</span>
+                        <span id="kpi-trimp-split" class="text-slate-300 font-mono truncate">C:0 • F/O:0</span>
+                        <span id="kpi-other-sessions-badge" class="text-sky-300 font-mono shrink-0">0F·0O</span>
+                    </div>
+                </div>
+
+                <!-- KPI 4: VAM 5-6 MIN & Z4/Z5 -->
+                <div class="bg-panel border border-sky-500/30 rounded-xl p-2.5 min-w-0">
+                    <div class="flex items-center justify-between text-sky-300 text-[10px] font-semibold uppercase mb-0.5">
+                        <span class="truncate">VAM (5-6 min)</span>
+                        <i class="ph-duotone ph-speedometer text-sky-400 text-sm shrink-0"></i>
+                    </div>
+                    <div class="flex items-baseline gap-1">
+                        <span id="kpi-vam-val" class="mono-metric text-lg font-bold text-red-400 truncate">CADUC.</span>
+                        <span id="kpi-vam-unit" class="text-[10px] text-slate-400 font-mono shrink-0">>42d</span>
+                    </div>
+                    <div class="mt-1 flex items-center justify-between text-[10px] gap-1">
+                        <span id="kpi-z4-sub" class="text-slate-400 font-mono truncate">Z4/Z5 anuladas</span>
                     </div>
                 </div>
             </div>
 
-            <!-- ACTIVE ZONES & VAM CARD -->
+            <!-- ACTIVE ZONES SUMMARY -->
             <div class="bg-panel border border-slate-800 rounded-xl p-3 w-full">
                 <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-800">
                     <h3 class="text-xs font-bold text-white flex items-center gap-1.5 truncate">
                         <i class="ph-fill ph-speedometer text-sky-400 text-sm"></i>
-                        Zonas (Basal <span id="zone-header-basal" class="font-mono text-emerald-400">57</span> / Máx <span id="zone-header-max" class="font-mono text-red-400">185</span>)
+                        Zonas Activas (Basal <span id="zone-header-basal" class="font-mono text-emerald-400">57</span> / Máx <span id="zone-header-max" class="font-mono text-red-400">185</span>)
                     </h3>
-                    <div id="vam-validity-badge" class="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">VAM</div>
+                    <div id="vam-validity-badge" class="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-red-500/15 text-red-300 border border-red-500/30">Caducado</div>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-2">
                     <div class="bg-slate-900/90 border border-emerald-500/30 rounded-lg p-2 flex items-center justify-between">
@@ -219,72 +222,57 @@
                             <span class="text-[10px] font-bold uppercase text-amber-400 block">Z4 • Umbral (80-85% VAM)</span>
                             <span id="card-z4-hr" class="mono-metric text-xs text-slate-300">159-170 ppm</span>
                         </div>
-                        <span id="card-z4-pace" class="mono-metric text-sm font-bold text-amber-300">--:--</span>
+                        <span id="card-z4-pace" class="mono-metric text-sm font-bold text-amber-300">ANULADO</span>
                     </div>
                     <div class="bg-slate-900/90 border border-red-500/30 rounded-lg p-2 flex items-center justify-between">
                         <div>
                             <span class="text-[10px] font-bold uppercase text-red-400 block">Z5 • VO2máx (90-100% VAM)</span>
-                            <span id="card-vam-speed" class="mono-metric text-xs text-sky-300">-- km/h</span>
+                            <span id="card-vam-speed" class="mono-metric text-xs text-sky-300">Test 5m req.</span>
                         </div>
-                        <span id="card-z5-pace" class="mono-metric text-sm font-bold text-red-300">--:--</span>
+                        <span id="card-z5-pace" class="mono-metric text-sm font-bold text-red-300">ANULADO</span>
                     </div>
                 </div>
             </div>
 
-            <!-- ACTIVITY LIST & MAP -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 w-full">
-                <!-- ACTIVITY LIST FOR SELECTED WEEK -->
-                <div class="lg:col-span-6 bg-panel border border-slate-800 rounded-xl p-3 flex flex-col max-h-[440px] min-w-0">
-                    <div class="flex items-center justify-between pb-2 border-b border-slate-800 gap-2">
-                        <h3 class="text-xs font-bold text-white">Actividades de la Semana</h3>
-                        <span id="workouts-count-badge" class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300 shrink-0">0 ses.</span>
+            <!-- ACTIVITIES CARD WITH SEGMENTED SWITCH: [ SEMANA ACTUAL | HISTÓRICO COMPLETO ] -->
+            <div class="bg-panel border border-slate-800 rounded-xl p-3 w-full">
+                <!-- SEGMENTED HEADER -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-slate-800">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="text-xs font-bold text-white flex items-center gap-1.5">
+                            <i class="ph-bold ph-list-bullets text-emerald-400 text-sm"></i>
+                            <span>Actividades</span>
+                        </h3>
+                        <span id="activities-summary-pill" class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">0 ses. • 0.00 km</span>
                     </div>
-                    <!-- CATEGORY FILTER PILLS -->
-                    <div class="flex items-center gap-1.5 py-2 overflow-x-auto">
-                        <button onclick="setCategoryFilter('all')" id="filter-all" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-500 text-slate-950 transition shrink-0">Todas</button>
-                        <button onclick="setCategoryFilter('run')" id="filter-run" class="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-800 text-slate-300 transition shrink-0">Carrera</button>
-                        <button onclick="setCategoryFilter('strength')" id="filter-strength" class="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-800 text-slate-300 transition shrink-0">Fuerza</button>
-                        <button onclick="setCategoryFilter('other')" id="filter-other" class="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-800 text-slate-300 transition shrink-0">Otros</button>
+                    <!-- SEGMENTED CONTROL -->
+                    <div class="grid grid-cols-2 gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800 w-full sm:w-auto">
+                        <button onclick="setActivityViewMode('week')" id="seg-btn-week" class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-emerald-500 text-slate-950 transition">
+                            Semana actual
+                        </button>
+                        <button onclick="setActivityViewMode('history')" id="seg-btn-history" class="px-3 py-1.5 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-white transition">
+                            Histórico completo
+                        </button>
                     </div>
-                    <div id="workouts-list" class="flex-1 overflow-y-auto space-y-2 pr-0.5"></div>
                 </div>
 
-                <!-- LEAFLET GPS MAP & TELEMETRY -->
-                <div class="lg:col-span-6 bg-panel border border-slate-800 rounded-xl overflow-hidden flex flex-col min-w-0">
-                    <div class="p-2.5 border-b border-slate-800">
-                        <h3 id="selected-workout-title" class="text-xs sm:text-sm font-bold text-white truncate">Mapa GPS y Telemetría de Sesión</h3>
-                        <p id="selected-workout-subtitle" class="text-[10px] text-slate-400 truncate">Verde: Núcleo Z2 evaluado • Gris punteado: ±10m cal/enf descartados.</p>
-                    </div>
-                    <div id="map-container" class="w-full h-56 sm:h-64 relative z-10 bg-slate-950"></div>
-                    <div class="p-2.5 bg-slate-900/70 border-t border-slate-800 grid grid-cols-2 sm:grid-cols-4 gap-2">
-                        <div class="bg-slate-950/70 p-2 rounded-lg border border-slate-800/80 min-w-0">
-                            <p class="text-[9px] text-slate-400 uppercase truncate">Ritmo Z2 (Sin ±10m)</p>
-                            <p id="detail-z2-pace" class="mono-metric text-xs font-bold text-emerald-400 mt-0.5">--:-- /km</p>
-                            <p id="detail-z2-seconds" class="text-[9px] text-slate-400 font-mono truncate">0s en Z2</p>
-                        </div>
-                        <div class="bg-slate-950/70 p-2 rounded-lg border border-slate-800/80 min-w-0">
-                            <p class="text-[9px] text-slate-400 uppercase truncate">FC Media / Máx</p>
-                            <p id="detail-hr" class="mono-metric text-xs font-bold text-red-400 mt-0.5">-- / -- ppm</p>
-                            <p id="detail-trimp" class="text-[9px] text-amber-300 font-mono truncate">TRIMP: -- pts</p>
-                        </div>
-                        <div class="bg-slate-950/70 p-2 rounded-lg border border-slate-800/80 min-w-0">
-                            <p class="text-[9px] text-slate-400 uppercase truncate">Pico 5 Min (VAM)</p>
-                            <p id="detail-peak5m" class="mono-metric text-xs font-bold text-sky-400 mt-0.5">--:-- /km</p>
-                            <p id="detail-peak5m-hr" class="text-[9px] text-slate-400 font-mono truncate">--</p>
-                        </div>
-                        <div class="bg-slate-950/70 p-2 rounded-lg border border-slate-800/80 min-w-0">
-                            <p class="text-[9px] text-slate-400 uppercase truncate">Caída Cadencia</p>
-                            <p id="detail-cadence-drift" class="mono-metric text-xs font-bold text-white mt-0.5">-- spm</p>
-                            <p id="detail-cadence-status" class="text-[9px] text-slate-400 font-mono truncate">Sin fatiga</p>
-                        </div>
-                    </div>
+                <!-- QUICK FILTER CHIPS (SHOWN IN HISTÓRICO COMPLETO) -->
+                <div id="history-filter-bar" class="hidden flex items-center gap-1.5 pt-2.5 pb-1 overflow-x-auto">
+                    <button onclick="setHistoryFilter('all')" id="hfilter-all" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-500 text-slate-950 transition shrink-0">Todas</button>
+                    <button onclick="setHistoryFilter('run')" id="hfilter-run" class="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-800 text-slate-300 transition shrink-0">Carrera</button>
+                    <button onclick="setHistoryFilter('strength')" id="hfilter-strength" class="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-800 text-slate-300 transition shrink-0">Fuerza</button>
+                    <button onclick="setHistoryFilter('other')" id="hfilter-other" class="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-800 text-slate-300 transition shrink-0">Otros</button>
                 </div>
+
+                <!-- ACTIVITIES CONTAINER -->
+                <div id="activities-list-container" class="mt-2.5 space-y-2.5 max-h-[540px] overflow-y-auto pr-0.5"></div>
             </div>
         </section>
 
-        <!-- TAB 2: WELLNESS AUTONÓMICO (100% AUTOMATED FROM INTERVALS.ICU) -->
+        <!-- ==================================================================
+             TAB 2: WELLNESS (VFC · CTL · PLEWS / BUCHHEIT)
+             ================================================================== -->
         <section id="tab-weekly" class="hidden space-y-3.5 w-full">
-            <!-- AUTONOMIC STATUS CARD -->
             <div class="bg-panel border border-slate-800 rounded-xl p-3.5 space-y-3">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-slate-800">
                     <div>
@@ -301,21 +289,19 @@
                     Pulsa <strong>Sync Intervals</strong> para importar automáticamente VFC, FC en Reposo, Peso, Sueño y Fitness/Fatiga (CTL/ATL/TSB).
                 </div>
 
-                <!-- 6 AUTOMATED WELLNESS CARDS -->
+                <!-- 6 AUTOMATED WELLNESS SUMMARY CARDS -->
                 <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                    <!-- VFC -->
                     <div class="bg-slate-950/80 border border-sky-500/30 rounded-xl p-2.5">
-                        <span class="text-[10px] text-sky-300 uppercase font-semibold block">VFC Semanal</span>
+                        <span class="text-[10px] text-sky-300 uppercase font-semibold block">VFC Media</span>
                         <div class="flex items-baseline justify-between mt-1">
                             <p id="auto-kpi-hrv-val" class="mono-metric text-lg font-bold text-white">-- ms</p>
                             <span id="auto-kpi-hrv-delta" class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">Base</span>
                         </div>
-                        <p id="auto-kpi-hrv-range" class="text-[10px] text-slate-400 font-mono mt-0.5 truncate">Rango: -- • Base 4s: --</p>
+                        <p id="auto-kpi-hrv-range" class="text-[10px] text-slate-400 font-mono mt-0.5 truncate">Base 4s: -- (±5%)</p>
                     </div>
 
-                    <!-- FC REPOSO -->
                     <div class="bg-slate-950/80 border border-red-500/30 rounded-xl p-2.5">
-                        <span class="text-[10px] text-red-300 uppercase font-semibold block">FC Reposo Semanal</span>
+                        <span class="text-[10px] text-red-300 uppercase font-semibold block">FC Reposo</span>
                         <div class="flex items-baseline justify-between mt-1">
                             <p id="auto-kpi-rhr-val" class="mono-metric text-lg font-bold text-white">-- ppm</p>
                             <span id="auto-kpi-rhr-delta" class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">+0</span>
@@ -323,7 +309,6 @@
                         <p id="auto-kpi-rhr-basal" class="text-[10px] text-slate-400 font-mono mt-0.5">Vs Basal: 57 ppm</p>
                     </div>
 
-                    <!-- PESO -->
                     <div class="bg-slate-950/80 border border-emerald-500/30 rounded-xl p-2.5">
                         <span class="text-[10px] text-emerald-300 uppercase font-semibold block">Peso Medio</span>
                         <div class="flex items-baseline justify-between mt-1">
@@ -333,17 +318,6 @@
                         <p class="text-[10px] text-slate-400 font-mono mt-0.5">Media semanal</p>
                     </div>
 
-                    <!-- CTL / ATL / TSB -->
-                    <div class="bg-slate-950/80 border border-amber-500/30 rounded-xl p-2.5">
-                        <span class="text-[10px] text-amber-300 uppercase font-semibold block">CTL / ATL / Forma</span>
-                        <div class="flex items-baseline justify-between mt-1">
-                            <p id="auto-kpi-tsb-val" class="mono-metric text-lg font-bold text-amber-400">--</p>
-                            <span class="text-[10px] font-mono text-slate-400">TSB</span>
-                        </div>
-                        <p id="auto-kpi-ctl-atl" class="text-[10px] text-slate-400 font-mono mt-0.5 truncate">CTL: -- • ATL: --</p>
-                    </div>
-
-                    <!-- SUEÑO -->
                     <div class="bg-slate-950/80 border border-indigo-500/30 rounded-xl p-2.5">
                         <span class="text-[10px] text-indigo-300 uppercase font-semibold block">Sueño Medio</span>
                         <div class="flex items-baseline justify-between mt-1">
@@ -353,7 +327,15 @@
                         <p class="text-[10px] text-slate-400 font-mono mt-0.5">Recuperación nocturna</p>
                     </div>
 
-                    <!-- RATIO TRIMP/VFC -->
+                    <div class="bg-slate-950/80 border border-amber-500/30 rounded-xl p-2.5">
+                        <span class="text-[10px] text-amber-300 uppercase font-semibold block">CTL / ATL / TSB</span>
+                        <div class="flex items-baseline justify-between mt-1">
+                            <p id="auto-kpi-tsb-val" class="mono-metric text-lg font-bold text-amber-400">--</p>
+                            <span class="text-[10px] font-mono text-slate-400">TSB</span>
+                        </div>
+                        <p id="auto-kpi-ctl-atl" class="text-[10px] text-slate-400 font-mono mt-0.5 truncate">CTL: -- • ATL: --</p>
+                    </div>
+
                     <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-2.5">
                         <span class="text-[10px] text-slate-300 uppercase font-semibold block">Coste (TRIMP/VFC)</span>
                         <div class="flex items-baseline justify-between mt-1">
@@ -366,9 +348,9 @@
             </div>
 
             <!-- COLLAPSIBLE OPTIONAL MANUAL OVERRIDE -->
-            <details class="bg-panel border border-slate-800 rounded-xl p-3.5 group">
+            <details id="manual-wellness-details" class="bg-panel border border-slate-800 rounded-xl p-3.5 group">
                 <summary class="cursor-pointer list-none flex items-center justify-between text-xs font-bold text-slate-300 hover:text-white">
-                    <span class="flex items-center gap-2"><i class="ph-bold ph-pencil-simple text-sky-400"></i> Edición manual rápida (opcional / offline)</span>
+                    <span class="flex items-center gap-2"><i class="ph-bold ph-pencil-simple text-sky-400"></i> Edición manual rápida (opcional)</span>
                     <i class="ph-bold ph-caret-down text-slate-400 group-open:rotate-180 transition"></i>
                 </summary>
                 <form onsubmit="saveManualWellnessOverride(event)" class="mt-3 pt-3 border-t border-slate-800 space-y-2.5">
@@ -398,8 +380,8 @@
                             <input id="man-atl" type="number" step="0.1" placeholder="35" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-xs font-mono text-white">
                         </div>
                     </div>
-                    <button type="submit" class="w-full bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-500/40 font-bold text-xs py-2.5 rounded-xl transition">
-                        Guardar ajuste manual para esta semana
+                    <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] text-slate-950 font-extrabold text-xs py-2.5 rounded-xl transition">
+                        Guardar semana seleccionada en historial
                     </button>
                 </form>
             </details>
@@ -409,12 +391,12 @@
                 <div class="flex items-center justify-between pb-2 border-b border-slate-800 gap-2">
                     <div>
                         <h3 class="text-xs font-bold text-white">Historial de Semanas Guardadas</h3>
-                        <p class="text-[10px] text-slate-400">Toca una semana para verla o <strong>🗑️</strong> para borrarla.</p>
+                        <p class="text-[10px] text-slate-400">Edita con <strong>✏️</strong> o borra con <strong>🗑️</strong>.</p>
                     </div>
                     <div class="flex items-center gap-1.5 shrink-0">
                         <span id="weekly-history-count" class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">0 sem.</span>
                         <button type="button" onclick="clearAllWeeklyHistory()" class="text-[10px] font-mono font-semibold px-2 py-1 rounded bg-red-950/70 hover:bg-red-900 text-red-300 border border-red-500/30 transition">
-                            Vaciar
+                            Vaciar historial
                         </button>
                     </div>
                 </div>
@@ -422,7 +404,9 @@
             </div>
         </section>
 
-        <!-- TAB 3: GRÁFICAS DE TENDENCIA (7 MOBILE-NATIVE SVG CHARTS) -->
+        <!-- ==================================================================
+             TAB 3: TENDENCIAS (7 MOBILE-NATIVE SVG CHARTS + LINEAR REGRESSION)
+             ================================================================== -->
         <section id="tab-trends" class="hidden space-y-3.5 w-full">
             <div class="bg-panel border border-emerald-500/30 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                 <div>
@@ -434,14 +418,14 @@
                 </div>
                 <button onclick="toggleTrendsDemoMode()" class="self-start sm:self-center shrink-0 inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 active:scale-95 text-sky-300 border border-sky-500/40 font-bold text-[11px] px-3 py-2 rounded-xl transition">
                     <i class="ph-bold ph-magic-wand text-sm"></i>
-                    <span id="btn-toggle-trends-demo-text">Ver Demo 6 Sem</span>
+                    <span id="btn-toggle-trends-demo-text">Ver Demo 6 Semanas</span>
                 </button>
             </div>
 
             <!-- 1. Z2 -->
             <div class="bg-panel border border-slate-800 rounded-xl p-3.5 w-full">
                 <div class="flex items-center justify-between gap-1.5 pb-2 border-b border-slate-800 flex-wrap">
-                    <h3 class="text-xs font-bold text-white flex items-center gap-1.5"><i class="ph-bold ph-chart-line-up text-emerald-400"></i> 1. Evolución Semanal Z2 (min/km)</h3>
+                    <h3 class="text-xs font-bold text-white flex items-center gap-1.5"><i class="ph-bold ph-chart-line-up text-emerald-400"></i> 1. Evolución Semanal en Z2 (min/km)</h3>
                     <span id="z2-trend-badge" class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">--</span>
                 </div>
                 <div id="svg-chart-z2" class="w-full pt-2"></div>
@@ -450,7 +434,7 @@
             <!-- 2. VFC -->
             <div class="bg-panel border border-slate-800 rounded-xl p-3.5 w-full">
                 <div class="flex items-center justify-between gap-1.5 pb-2 border-b border-slate-800 flex-wrap">
-                    <h3 class="text-xs font-bold text-white flex items-center gap-1.5"><i class="ph-bold ph-heartbeat text-sky-400"></i> 2. VFC Semanal + Banda Base ±5% (ms)</h3>
+                    <h3 class="text-xs font-bold text-white flex items-center gap-1.5"><i class="ph-bold ph-heartbeat text-sky-400"></i> 2. VFC Media Semanal + Banda Base ±5% (ms)</h3>
                     <span id="hrv-trend-slope-badge" class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-sky-300">--</span>
                 </div>
                 <div id="svg-chart-hrv" class="w-full pt-2"></div>
@@ -474,13 +458,13 @@
                 <div id="svg-chart-pmc" class="w-full pt-2"></div>
             </div>
 
-            <!-- 5. PESO CORPORAL -->
+            <!-- 5. RATIO DE COSTE AUTONÓMICO (TRIMP / VFC) Y ESFUERZO FISIOLÓGICO (1-10) -->
             <div class="bg-panel border border-slate-800 rounded-xl p-3.5 w-full">
                 <div class="flex items-center justify-between gap-1.5 pb-2 border-b border-slate-800 flex-wrap">
-                    <h3 class="text-xs font-bold text-white flex items-center gap-1.5"><i class="ph-bold ph-scales text-emerald-400"></i> 5. Peso Corporal Medio (kg)</h3>
-                    <span id="weight-trend-slope-badge" class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-emerald-300">--</span>
+                    <h3 class="text-xs font-bold text-white flex items-center gap-1.5"><i class="ph-bold ph-fire text-amber-400"></i> 5. Ratio Coste (TRIMP/VFC) y Esfuerzo (1-10)</h3>
+                    <span id="cost-effort-badge" class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-amber-300">--</span>
                 </div>
-                <div id="svg-chart-weight" class="w-full pt-2"></div>
+                <div id="svg-chart-cost-effort" class="w-full pt-2"></div>
             </div>
 
             <!-- 6. SUEÑO MEDIO -->
@@ -492,73 +476,94 @@
                 <div id="svg-chart-sleep" class="w-full pt-2"></div>
             </div>
 
-            <!-- 7. TRIMP (CARRERA VS FUERZA) & COSTE AUTONÓMICO -->
+            <!-- 7. PESO CORPORAL MEDIO -->
             <div class="bg-panel border border-slate-800 rounded-xl p-3.5 w-full">
                 <div class="flex items-center justify-between gap-1.5 pb-2 border-b border-slate-800 flex-wrap">
-                    <h3 class="text-xs font-bold text-white flex items-center gap-1.5"><i class="ph-bold ph-fire text-amber-400"></i> 7. TRIMP (Carrera vs Fuerza) & Coste (TRIMP/VFC)</h3>
-                    <span id="trimp-cost-badge" class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-amber-300">--</span>
+                    <h3 class="text-xs font-bold text-white flex items-center gap-1.5"><i class="ph-bold ph-scales text-emerald-400"></i> 7. Peso Corporal Medio Semanal (kg)</h3>
+                    <span id="weight-trend-slope-badge" class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-emerald-300">--</span>
                 </div>
-                <div id="svg-chart-trimp" class="w-full pt-2"></div>
+                <div id="svg-chart-weight" class="w-full pt-2"></div>
             </div>
         </section>
 
-        <!-- TAB 4: REPORTE IA -->
+        <!-- ==================================================================
+             TAB 4: REPORTE IA + PROMPT DE ACTUALIZACIÓN PARA ENTRENADOR IA (v3.2)
+             ================================================================== -->
         <section id="tab-aireport" class="hidden space-y-4 w-full">
+            <!-- BLOCK 1: REPORTE SEMANAL PARA ENTRENADOR IA -->
             <div class="bg-panel border border-slate-800 rounded-xl p-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3 border-b border-slate-800">
                     <div>
-                        <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-sky-500/15 text-sky-300">Prompt Entrenador IA</span>
+                        <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-sky-500/15 text-sky-300">Bloque 1 • Envío Semanal</span>
                         <h2 class="text-base font-bold text-white mt-1">Reporte Semanal (<span id="report-week-title" class="text-emerald-400 font-mono">2026-W48</span>)</h2>
                     </div>
                     <button onclick="generateAndCopyAIReport(true)" class="w-full sm:w-auto flex items-center justify-center gap-1.5 bg-gradient-to-r from-emerald-500 to-sky-400 text-slate-950 font-extrabold text-xs px-4 py-2.5 rounded-xl shadow-md active:scale-95 transition">
                         <i class="ph-bold ph-copy text-base"></i>
-                        <span>Copiar Reporte para IA</span>
+                        <span>Copiar Reporte Semanal</span>
                     </button>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 my-3">
-                    <div class="bg-slate-900/90 border border-slate-800 rounded-lg p-2.5">
-                        <p class="text-[10px] text-slate-400">Carrera Semana</p>
-                        <p id="report-preview-run" class="mono-metric text-xs font-bold text-emerald-400 mt-0.5">0.00 km (0 ses.)</p>
+                <div class="grid grid-cols-3 gap-2 my-3">
+                    <div class="bg-slate-900/90 border border-slate-800 rounded-lg p-2">
+                        <p class="text-[9px] text-slate-400 uppercase">Carrera</p>
+                        <p id="report-preview-run" class="mono-metric text-xs font-bold text-emerald-400 mt-0.5 truncate">0.00 km</p>
                     </div>
-                    <div class="bg-slate-900/90 border border-slate-800 rounded-lg p-2.5">
-                        <p class="text-[10px] text-slate-400">Fuerza / Otros</p>
-                        <p id="report-preview-strength" class="mono-metric text-xs font-bold text-sky-300 mt-0.5">0F • 0O</p>
+                    <div class="bg-slate-900/90 border border-slate-800 rounded-lg p-2">
+                        <p class="text-[9px] text-slate-400 uppercase">Fuerza / Otros</p>
+                        <p id="report-preview-strength" class="mono-metric text-xs font-bold text-sky-300 mt-0.5 truncate">0F • 0O</p>
                     </div>
-                    <div class="bg-slate-900/90 border border-slate-800 rounded-lg p-2.5">
-                        <p class="text-[10px] text-slate-400">TRIMP & Forma (TSB)</p>
-                        <p id="report-preview-trimp" class="mono-metric text-xs font-bold text-amber-300 mt-0.5">0 pts | TSB --</p>
+                    <div class="bg-slate-900/90 border border-slate-800 rounded-lg p-2">
+                        <p class="text-[9px] text-slate-400 uppercase">TRIMP / TSB</p>
+                        <p id="report-preview-trimp" class="mono-metric text-xs font-bold text-amber-300 mt-0.5 truncate">0 | --</p>
                     </div>
                 </div>
 
-                <textarea id="ai-report-textarea" readonly rows="22" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 font-mono text-[11px] text-slate-200 leading-relaxed focus:outline-none"></textarea>
+                <textarea id="ai-report-textarea" readonly rows="18" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 font-mono text-[11px] text-slate-200 leading-relaxed focus:outline-none"></textarea>
+            </div>
+
+            <!-- BLOCK 2 (NEW): PROMPT DE ACTUALIZACIÓN PARA ENTRENADOR IA (v3.2) -->
+            <div class="bg-panel border border-emerald-500/40 rounded-xl p-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3 border-b border-slate-800">
+                    <div>
+                        <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">Bloque 2 • Contexto de Sistema</span>
+                        <h2 class="text-base font-bold text-white mt-1">Prompt de Actualización para tu Entrenador IA (v3.2)</h2>
+                        <p class="text-[11px] text-slate-400 mt-0.5">Pégalo en el chat de tu entrenador IA cuando actualices la app para que entienda las nuevas métricas y reglas.</p>
+                    </div>
+                    <button onclick="copyAIUpdatePrompt()" id="btn-copy-update-prompt" class="w-full sm:w-auto shrink-0 flex items-center justify-center gap-1.5 bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs px-4 py-2.5 rounded-xl shadow-md active:scale-95 transition">
+                        <i class="ph-bold ph-sparkle text-base"></i>
+                        <span>Copiar Prompt de Actualización IA</span>
+                    </button>
+                </div>
+
+                <textarea id="ai-update-prompt-textarea" readonly rows="15" class="mt-3 w-full bg-slate-950 border border-slate-800 rounded-xl p-3 font-mono text-[11px] text-emerald-100/90 leading-relaxed focus:outline-none"></textarea>
             </div>
         </section>
 
-        <!-- TAB 5: AJUSTES v3.1 -->
+        <!-- ==================================================================
+             TAB 5: AJUSTES v3.2
+             ================================================================== -->
         <section id="tab-settings" class="hidden space-y-4 w-full">
             <!-- INTERVALS.ICU API v1 CARD -->
             <div class="bg-panel border border-emerald-500/40 rounded-xl p-4 space-y-3">
-                <div class="flex items-center justify-between pb-2.5 border-b border-slate-800">
+                <div class="flex items-center justify-between pb-2.5 border-b border-slate-800 gap-2">
                     <div>
                         <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">API Personal 100% Gratuita</span>
                         <h2 class="text-base font-bold text-white mt-1">Conexión Intervals.icu API v1</h2>
                     </div>
-                    <span id="icu-status-badge" class="px-2 py-1 text-[10px] font-mono font-bold rounded-lg bg-slate-800 text-slate-300">Desconectado</span>
+                    <span id="icu-status-badge" class="px-2 py-1 text-[10px] font-mono font-bold rounded-lg bg-slate-800 text-slate-300 shrink-0">Desconectado</span>
                 </div>
 
-                <!-- 3-STEP INLINE GUIDE -->
                 <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 text-[11px] text-slate-300 space-y-1.5">
-                    <p class="font-bold text-emerald-300">Configuración rápida (1 sola vez):</p>
+                    <p class="font-bold text-emerald-300">Guía rápida en 3 pasos:</p>
                     <p>1. Entra en <a href="https://intervals.icu/settings" target="_blank" rel="noopener" class="text-sky-400 underline">intervals.icu/settings</a> → baja hasta <strong>Developer Settings</strong>.</p>
-                    <p>2. Copia tu <strong>API Key</strong> personal y tu <strong>Athlete ID</strong> (o deja <code class="px-1 py-0.5 rounded bg-slate-800 text-emerald-300 font-mono">0</code> para detección automática).</p>
-                    <p>3. Pégalos aquí abajo y pulsa <strong>Probar Conexión</strong> o <strong>Sincronizar Ahora</strong>.</p>
+                    <p>2. Copia tu <strong>API Key</strong> personal y tu <strong>Athlete ID</strong> (o deja <code class="px-1 py-0.5 rounded bg-slate-800 text-emerald-300 font-mono">0</code>).</p>
+                    <p>3. Pégalos abajo y pulsa <strong>Guardar y Sincronizar Ahora</strong>.</p>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <div>
-                        <label for="icu-athlete-id" class="block text-[11px] font-bold uppercase text-slate-300 mb-1">Athlete ID (o "0")</label>
-                        <input id="icu-athlete-id" type="text" placeholder="0 (auto) o i123456" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs font-mono text-white">
+                        <label for="icu-athlete-id" class="block text-[11px] font-bold uppercase text-slate-300 mb-1">Athlete ID (por defecto "0")</label>
+                        <input id="icu-athlete-id" type="text" placeholder="0" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs font-mono text-white">
                     </div>
                     <div>
                         <label for="icu-api-key" class="block text-[11px] font-bold uppercase text-slate-300 mb-1">Personal API Key</label>
@@ -567,22 +572,18 @@
                 </div>
 
                 <div id="icu-athlete-info" class="hidden bg-emerald-950/40 border border-emerald-500/30 rounded-lg p-2.5 text-xs font-mono text-emerald-300 flex items-center justify-between gap-2">
-                    <span id="icu-athlete-name">Atleta conectado</span>
-                    <span id="icu-last-sync" class="text-sky-300 text-[10px]">--</span>
+                    <span id="icu-athlete-name" class="truncate">Atleta conectado</span>
+                    <span id="icu-last-sync" class="text-sky-300 text-[10px] shrink-0">--</span>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                    <button onclick="testIntervalsConnection()" class="flex items-center justify-center gap-1.5 bg-sky-500 hover:bg-sky-400 active:scale-95 text-slate-950 font-bold text-xs py-2.5 px-3 rounded-xl shadow-md transition">
-                        <i class="ph-bold ph-plugs-connected text-sm"></i>
-                        <span>Probar Conexión</span>
-                    </button>
-                    <button onclick="syncIntervalsIcu()" class="flex items-center justify-center gap-1.5 bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 font-bold text-xs py-2.5 px-3 rounded-xl transition">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <button onclick="saveAndSyncIntervals()" class="flex items-center justify-center gap-1.5 bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 font-extrabold text-xs py-2.5 px-3 rounded-xl shadow-md transition">
                         <i class="ph-bold ph-arrows-clockwise text-sm"></i>
-                        <span>Sincronizar Ahora</span>
+                        <span>Guardar y Sincronizar Ahora</span>
                     </button>
                     <button onclick="disconnectIntervals()" class="flex items-center justify-center gap-1.5 bg-slate-800 hover:bg-slate-700 active:scale-95 text-red-300 border border-slate-700 font-semibold text-xs py-2.5 px-3 rounded-xl transition">
                         <i class="ph-bold ph-plugs text-sm"></i>
-                        <span>Borrar Clave</span>
+                        <span>Desconectar / Borrar Clave</span>
                     </button>
                 </div>
             </div>
@@ -594,7 +595,7 @@
                         <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">Fisiología Dinámica</span>
                         <h2 class="text-base font-bold text-white mt-1">Variables del Atleta</h2>
                     </div>
-                    <span class="px-2 py-1 text-xs font-mono font-bold rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">v3.1</span>
+                    <span class="px-2 py-1 text-xs font-mono font-bold rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">v3.2</span>
                 </div>
 
                 <form onsubmit="saveAthleteSettings(event)" class="mt-3.5 space-y-3.5">
@@ -647,7 +648,7 @@
                 <div class="bg-panel border border-slate-800 rounded-xl p-4 flex flex-col justify-between">
                     <div>
                         <h3 class="text-sm font-bold text-white">Mantenimiento y Anti-Caché</h3>
-                        <p class="text-[11px] text-slate-400 mt-1">Limpia Service Workers y fuerza la última versión de GitHub Pages.</p>
+                        <p class="text-[11px] text-slate-400 mt-1">Limpia Service Workers y fuerza la última versión en GitHub Pages.</p>
                     </div>
                     <div class="grid grid-cols-2 gap-2 mt-3">
                         <button onclick="forceAppUpdateAntiCache()" class="flex items-center justify-center gap-1.5 bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-950 font-bold text-xs py-2.5 px-3 rounded-lg transition">
@@ -664,7 +665,45 @@
         </section>
     </main>
 
-    <!-- CUSTOM MODAL -->
+    <!-- GPS MAP MODAL (LEAFLET + OPENSTREETMAP) -->
+    <div id="map-modal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-3">
+        <div class="bg-panel border border-slate-700 rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
+            <div class="p-3 border-b border-slate-800 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                    <h3 id="map-modal-title" class="text-sm font-bold text-white truncate">Mapa GPS de Sesión</h3>
+                    <p id="map-modal-subtitle" class="text-[10px] text-slate-400 truncate">Verde: Núcleo Z2 evaluado • Gris punteado: ±10m cal/enf descartados.</p>
+                </div>
+                <button onclick="closeMapModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center shrink-0" aria-label="Cerrar mapa">
+                    <i class="ph-bold ph-x text-base"></i>
+                </button>
+            </div>
+            <div id="map-container" class="w-full h-64 sm:h-80 relative z-10 bg-slate-950"></div>
+            <div class="p-3 bg-slate-900/80 border-t border-slate-800 grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <div class="bg-slate-950/80 p-2 rounded-lg border border-slate-800/80 min-w-0">
+                    <p class="text-[9px] text-slate-400 uppercase truncate">Ritmo Z2 (Sin ±10m)</p>
+                    <p id="detail-z2-pace" class="mono-metric text-xs font-bold text-emerald-400 mt-0.5">--:-- /km</p>
+                    <p id="detail-z2-seconds" class="text-[9px] text-slate-400 font-mono truncate">0s en Z2</p>
+                </div>
+                <div class="bg-slate-950/80 p-2 rounded-lg border border-slate-800/80 min-w-0">
+                    <p class="text-[9px] text-slate-400 uppercase truncate">FC Media / Máx</p>
+                    <p id="detail-hr" class="mono-metric text-xs font-bold text-red-400 mt-0.5">-- / -- ppm</p>
+                    <p id="detail-trimp" class="text-[9px] text-amber-300 font-mono truncate">TRIMP: -- pts</p>
+                </div>
+                <div class="bg-slate-950/80 p-2 rounded-lg border border-slate-800/80 min-w-0">
+                    <p class="text-[9px] text-slate-400 uppercase truncate">Pico 5 Min (VAM)</p>
+                    <p id="detail-peak5m" class="mono-metric text-xs font-bold text-sky-400 mt-0.5">--:-- /km</p>
+                    <p id="detail-peak5m-sub" class="text-[9px] text-slate-400 font-mono truncate">Ventana 42d</p>
+                </div>
+                <div class="bg-slate-950/80 p-2 rounded-lg border border-slate-800/80 min-w-0">
+                    <p class="text-[9px] text-slate-400 uppercase truncate">Caída Cadencia</p>
+                    <p id="detail-cadence-drift" class="mono-metric text-xs font-bold text-white mt-0.5">-- spm</p>
+                    <p id="detail-cadence-status" class="text-[9px] text-slate-400 font-mono truncate">Estable</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CUSTOM CONFIRM / EDIT MODAL -->
     <div id="custom-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-panel border border-slate-700 rounded-2xl max-w-sm w-full p-4 shadow-2xl space-y-3">
             <h3 id="modal-title" class="text-sm font-bold text-white">Confirmar</h3>
@@ -680,56 +719,57 @@
     </div>
 
     <!-- TOAST CONTAINER -->
-    <div id="toast-container" class="fixed top-16 right-3 left-3 sm:left-auto sm:w-80 z-50 pointer-events-none flex flex-col gap-1.5"></div>
+    <div id="toast-container" class="fixed top-20 right-3 left-3 sm:left-auto sm:w-80 z-50 pointer-events-none flex flex-col gap-1.5"></div>
 
-    <!-- BOTTOM NAVIGATION BAR (5 WELL-SPACED 2-LINE TABS) -->
-    <nav class="fixed bottom-0 inset-x-0 z-40 bg-obsidian/95 backdrop-blur-xl border-t border-slate-800/90 bottom-nav-safe w-full">
-        <div class="max-w-lg mx-auto grid grid-cols-5 gap-1 px-1.5 pt-1.5">
-            <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-emerald-400 bg-emerald-500/10 font-semibold transition min-w-0">
+    <!-- BOTTOM NAVIGATION BAR (5 WELL-SPACED 2-LINE TABS FOR 390px) -->
+    <nav class="fixed bottom-0 inset-x-0 z-40 bg-obsidian border-t border-slate-800/90 bottom-nav-safe w-full">
+        <div class="max-w-lg mx-auto flex items-stretch gap-0.5 px-1 pt-1.5">
+            <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn flex-1 flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-emerald-400 bg-emerald-500/10 font-semibold transition min-w-0">
                 <i class="ph-fill ph-chart-polar text-base"></i>
-                <span class="text-[10px] leading-tight text-center mt-0.5">Analítica<br>.FIT / ICU</span>
+                <span class="text-[10px] leading-[1.15] text-center mt-0.5">Analítica<br>.FIT · ICU</span>
             </button>
-            <button onclick="switchTab('weekly')" id="nav-weekly" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-400 hover:text-slate-200 font-medium transition min-w-0">
+            <button onclick="switchTab('weekly')" id="nav-weekly" class="nav-btn flex-1 flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-slate-400 hover:text-slate-200 font-medium transition min-w-0">
                 <i class="ph-bold ph-heartbeat text-base"></i>
-                <span class="text-[10px] leading-tight text-center mt-0.5">Wellness<br>Autonómico</span>
+                <span class="text-[10px] leading-[1.15] text-center mt-0.5">Wellness<br>VFC · CTL</span>
             </button>
-            <button onclick="switchTab('trends')" id="nav-trends" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-400 hover:text-slate-200 font-medium transition min-w-0">
+            <button onclick="switchTab('trends')" id="nav-trends" class="nav-btn flex-1 flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-slate-400 hover:text-slate-200 font-medium transition min-w-0">
                 <i class="ph-bold ph-trend-up text-base"></i>
-                <span class="text-[10px] leading-tight text-center mt-0.5">Gráficas<br>Tendencia</span>
+                <span class="text-[10px] leading-[1.15] text-center mt-0.5">Tendencias<br>Gráficas</span>
             </button>
-            <button onclick="switchTab('aireport')" id="nav-aireport" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-400 hover:text-slate-200 font-medium transition min-w-0">
+            <button onclick="switchTab('aireport')" id="nav-aireport" class="nav-btn flex-1 flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-slate-400 hover:text-slate-200 font-medium transition min-w-0">
                 <i class="ph-bold ph-robot text-base"></i>
-                <span class="text-[10px] leading-tight text-center mt-0.5">Reporte<br>IA</span>
+                <span class="text-[10px] leading-[1.15] text-center mt-0.5">Reporte IA<br>Prompt</span>
             </button>
-            <button onclick="switchTab('settings')" id="nav-settings" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-400 hover:text-slate-200 font-medium transition min-w-0">
+            <button onclick="switchTab('settings')" id="nav-settings" class="nav-btn flex-1 flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-slate-400 hover:text-slate-200 font-medium transition min-w-0">
                 <i class="ph-bold ph-sliders-horizontal text-base"></i>
-                <span class="text-[10px] leading-tight text-center mt-0.5">Ajustes<br>v3.1</span>
+                <span class="text-[10px] leading-[1.15] text-center mt-0.5">Ajustes<br>v3.2</span>
             </button>
         </div>
     </nav>
 
     <script>
         /* ==========================================================================
-           RUNLAB PRO v3.1 — CORE STATE, STORAGE & ISO CALENDAR WEEK ENGINE
+           RUNLAB PRO v3.2 — STATE, STORAGE & ISO CALENDAR WEEK ENGINE
            ========================================================================== */
-        const APP_VERSION = '3.1';
+        const APP_VERSION = '3.2';
         const STORAGE_KEYS = {
-            ATHLETE: 'runlab_athlete_v31',
-            ICU: 'runlab_icu_v31',
-            WEEKLY_HISTORY: 'runlab_weekly_history_v31',
-            LEGACY_ATHLETE: ['runlab_athlete_v3', 'runlab_settings_v27']
+            ATHLETE: 'runlab_athlete_v32',
+            ICU: 'runlab_icu_v32',
+            WEEKLY_HISTORY: 'runlab_weekly_history_v32',
+            LEGACY_ATHLETE: ['runlab_athlete_v31', 'runlab_athlete_v3', 'runlab_settings_v27'],
+            LEGACY_ICU: ['runlab_icu_v31'],
+            LEGACY_WEEKLY: ['runlab_weekly_history_v31']
         };
         const IDB_CONFIG = { NAME: 'RunLabProDB', VERSION: 1, STORE_WORKOUTS: 'workouts' };
 
         let appState = {
             athlete: { maxHr: 185, restingHr: 57 },
             icu: { athleteId: '0', apiKey: '', athleteName: '', lastSync: '' },
-            // Weekly wellness history: { weekKey, hrvAvg, hrvMin, hrvMax, restingHr, weightKg, sleepHours, ctl, atl, tsb, source }
             weeklyHistory: [],
             workouts: [],
             selectedWeekKey: '',
-            categoryFilter: 'all',
-            selectedWorkoutId: null,
+            activityViewMode: 'week',   // 'week' | 'history'
+            historyFilter: 'all',       // 'all' | 'run' | 'strength' | 'other'
             activeTab: 'dashboard',
             trendsDemoMode: false,
             leafletMap: null,
@@ -739,13 +779,13 @@
         function setupPWA() {
             try {
                 const manifest = {
-                    name: "RunLab Pro v3.1",
-                    short_name: "RunLab v3.1",
+                    name: "RunLab Pro v3.2",
+                    short_name: "RunLab v3.2",
                     start_url: "./index.html",
                     display: "standalone",
                     background_color: "#0b0f17",
                     theme_color: "#0b0f17",
-                    icons: [{ src: "https://placehold.co/192x192/10b981/0b0f17.png?text=RL31", sizes: "192x192", type: "image/png" }]
+                    icons: [{ src: "https://placehold.co/192x192/10b981/0b0f17.png?text=RL32", sizes: "192x192", type: "image/png" }]
                 };
                 const link = document.createElement('link');
                 link.rel = 'manifest';
@@ -781,7 +821,6 @@
             const { monday } = getISOWeekDateRange(appState.selectedWeekKey);
             monday.setUTCDate(monday.getUTCDate() + deltaWeeks * 7);
             appState.selectedWeekKey = getISOWeekKey(monday);
-            appState.selectedWorkoutId = null;
             updateWeekSelectorUI();
             populateManualOverrideFields();
             refreshAllViews();
@@ -789,7 +828,6 @@
 
         function resetToCurrentWeek() {
             appState.selectedWeekKey = getISOWeekKey(new Date());
-            appState.selectedWorkoutId = null;
             updateWeekSelectorUI();
             populateManualOverrideFields();
             refreshAllViews();
@@ -944,7 +982,6 @@
             if (isRun && recs.length > 5) {
                 const startT = recs[0].t, endT = recs[recs.length - 1].t;
                 const spanSec = Math.max(1, endT - startT);
-                // Discard first 10 min (600s) and last 10 min (600s) if session > 25 min
                 const trimSec = spanSec > 1500 ? 600 : spanSec * 0.15;
                 const coreStart = startT + trimSec, coreEnd = endT - trimSec;
 
@@ -992,7 +1029,7 @@
                     vamPaceSec = Math.round(1000 / best5mSpd);
                 }
 
-                // Neuromuscular Fatigue Detection: cadence drop > 4 spm in final quarter of long runs (>45 min)
+                // Neuromuscular Fatigue Detection (>4 spm cadence drop in final quarter of >45 min runs)
                 if (durationSec >= 2700 && allCads.length >= 24) {
                     const n = allCads.length;
                     const baseSlice = allCads.slice(Math.floor(n * 0.15), Math.floor(n * 0.75));
@@ -1050,7 +1087,13 @@
            ========================================================================== */
         function loadIcuConfig() {
             try {
-                const raw = localStorage.getItem(STORAGE_KEYS.ICU);
+                let raw = localStorage.getItem(STORAGE_KEYS.ICU);
+                if (!raw) {
+                    for (const k of STORAGE_KEYS.LEGACY_ICU) {
+                        const leg = localStorage.getItem(k);
+                        if (leg) { raw = leg; localStorage.setItem(STORAGE_KEYS.ICU, leg); break; }
+                    }
+                }
                 if (raw) appState.icu = { ...appState.icu, ...JSON.parse(raw) };
             } catch (e) {}
             document.getElementById('icu-athlete-id').value = appState.icu.athleteId || '0';
@@ -1066,22 +1109,16 @@
         function updateIcuStatusUI() {
             const configured = Boolean(appState.icu.apiKey);
             const badge = document.getElementById('icu-status-badge');
-            const headerDot = document.getElementById('header-icu-dot');
             const infoBox = document.getElementById('icu-athlete-info');
-
             if (configured) {
-                badge.textContent = 'Configurado';
-                badge.className = 'px-2 py-1 text-[10px] font-mono font-bold rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
-                headerDot.textContent = 'ICU: OK';
-                headerDot.className = 'text-emerald-400';
+                badge.textContent = 'Conectado';
+                badge.className = 'px-2 py-1 text-[10px] font-mono font-bold rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shrink-0';
                 infoBox.classList.remove('hidden');
                 document.getElementById('icu-athlete-name').textContent = appState.icu.athleteName || `Atleta ${appState.icu.athleteId || '0'}`;
-                document.getElementById('icu-last-sync').textContent = appState.icu.lastSync ? `Sync: ${appState.icu.lastSync}` : 'Listo para sincronizar';
+                document.getElementById('icu-last-sync').textContent = appState.icu.lastSync ? `Sync: ${appState.icu.lastSync}` : 'Listo';
             } else {
                 badge.textContent = 'Desconectado';
-                badge.className = 'px-2 py-1 text-[10px] font-mono font-bold rounded-lg bg-slate-800 text-slate-300';
-                headerDot.textContent = 'ICU: Off';
-                headerDot.className = 'text-slate-400';
+                badge.className = 'px-2 py-1 text-[10px] font-mono font-bold rounded-lg bg-slate-800 text-slate-300 shrink-0';
                 infoBox.classList.add('hidden');
             }
         }
@@ -1101,24 +1138,10 @@
             return { athleteId: appState.icu.athleteId || '0', apiKey: appState.icu.apiKey || '' };
         }
 
-        async function testIntervalsConnection() {
-            const { athleteId, apiKey } = readIcuInputs();
+        function saveAndSyncIntervals() {
+            const { apiKey } = readIcuInputs();
             if (!apiKey) { showToast('Introduce tu API Key de Intervals.icu primero.', 'error'); return; }
-            showSyncStatus('Probando conexión con Intervals.icu...', 'API v1');
-            try {
-                const res = await fetch(`https://intervals.icu/api/v1/athlete/${encodeURIComponent(athleteId)}`, { headers: getIcuHeaders(apiKey) });
-                if (!res.ok) throw new Error(`HTTP ${res.status} — Revisa tu API Key o Athlete ID.`);
-                const data = await res.json();
-                appState.icu.athleteId = data.id || athleteId;
-                appState.icu.athleteName = data.name || data.id || 'Atleta Intervals.icu';
-                document.getElementById('icu-athlete-id').value = appState.icu.athleteId;
-                saveIcuConfig();
-                hideSyncStatus();
-                showToast(`Conectado como ${appState.icu.athleteName}.`, 'success');
-            } catch (err) {
-                hideSyncStatus();
-                showToast(`Error Intervals.icu: ${err.message}`, 'error');
-            }
+            syncIntervalsIcu();
         }
 
         function disconnectIntervals() {
@@ -1147,7 +1170,7 @@
             const { athleteId, apiKey } = readIcuInputs();
             if (!apiKey) {
                 switchTab('settings');
-                showToast('Introduce tu API Key de Intervals.icu en Ajustes v3.1.', 'info');
+                showToast('Introduce tu API Key de Intervals.icu en Ajustes v3.2.', 'info');
                 return;
             }
             const icon = document.getElementById('header-icu-icon');
@@ -1160,10 +1183,26 @@
                 const fmtYMD = d => d.toISOString().slice(0, 10);
                 const oldest = fmtYMD(oldestDate), newest = fmtYMD(now);
 
-                // 1. Fetch Activities (last 45 days)
-                showSyncStatus('Descargando actividades (45 días)...', '1/3');
-                const actRes = await fetch(`https://intervals.icu/api/v1/athlete/${encodeURIComponent(athleteId)}/activities?oldest=${oldest}&newest=${newest}`, { headers });
-                if (!actRes.ok) throw new Error(`Error actividades (HTTP ${actRes.status})`);
+                // 0. Verify athlete info
+                showSyncStatus('Conectando con Intervals.icu...', '1/3');
+                try {
+                    const profRes = await fetch(`https://intervals.icu/api/v1/athlete/${encodeURIComponent(athleteId)}`, { headers });
+                    if (profRes.ok) {
+                        const prof = await profRes.json();
+                        if (prof.id) {
+                            appState.icu.athleteId = prof.id;
+                            document.getElementById('icu-athlete-id').value = prof.id;
+                        }
+                        if (prof.name) appState.icu.athleteName = prof.name;
+                    }
+                } catch (e) {}
+
+                const resolvedId = appState.icu.athleteId || athleteId || '0';
+
+                // 1. Fetch Activities (45 days)
+                showSyncStatus('Descargando actividades (45 días)...', '2/3');
+                const actRes = await fetch(`https://intervals.icu/api/v1/athlete/${encodeURIComponent(resolvedId)}/activities?oldest=${oldest}&newest=${newest}`, { headers });
+                if (!actRes.ok) throw new Error(`HTTP ${actRes.status} — Verifica tu API Key o Athlete ID.`);
                 const activities = await actRes.json();
 
                 const existingMap = new Map(appState.workouts.map(w => [w.id, w]));
@@ -1178,7 +1217,6 @@
                     const category = classifySportType(sportType);
                     let records = existing?.records || [];
 
-                    // Fetch streams for running activities if not cached
                     if (category === 'run' && records.length < 5) {
                         showSyncStatus(`Streams: ${a.name || sportType}`, `${i + 1}/${activities.length}`);
                         try {
@@ -1235,9 +1273,9 @@
                     }
                 }
 
-                // 2. Fetch Wellness (last 45 days)
-                showSyncStatus('Descargando Wellness (VFC, FC, Peso, Sueño, CTL)...', '2/3');
-                const wellRes = await fetch(`https://intervals.icu/api/v1/athlete/${encodeURIComponent(athleteId)}/wellness?oldest=${oldest}&newest=${newest}`, { headers });
+                // 2. Fetch Wellness (45 days)
+                showSyncStatus('Descargando Wellness (VFC, FC, Peso, Sueño, CTL)...', '3/3');
+                const wellRes = await fetch(`https://intervals.icu/api/v1/athlete/${encodeURIComponent(resolvedId)}/wellness?oldest=${oldest}&newest=${newest}`, { headers });
                 if (wellRes.ok) {
                     const wellDays = await wellRes.json();
                     aggregateWellnessByWeek(wellDays);
@@ -1249,7 +1287,7 @@
                 populateManualOverrideFields();
                 refreshAllViews();
                 hideSyncStatus();
-                showToast(`Intervals.icu sincronizado (${importedCount} act. nuevas + Wellness).`, 'success');
+                showToast(`Intervals.icu sincronizado (${importedCount} nuevas + Wellness).`, 'success');
             } catch (err) {
                 hideSyncStatus();
                 showToast(`Error Sync Intervals: ${err.message}`, 'error');
@@ -1275,7 +1313,6 @@
                 const weightVals = days.map(d => d.weight).filter(v => typeof v === 'number' && v > 30);
                 const sleepVals = days.map(d => d.sleepSecs).filter(v => typeof v === 'number' && v > 1800);
 
-                // Latest CTL & ATL of that week
                 let ctl = null, atl = null;
                 for (let i = days.length - 1; i >= 0; i--) {
                     if (ctl === null && typeof days[i].ctl === 'number') ctl = Number(days[i].ctl.toFixed(1));
@@ -1323,8 +1360,16 @@
         function hideSyncStatus() { document.getElementById('sync-status-bar').classList.add('hidden'); }
 
         /* ==========================================================================
-           BINARY .FIT PARSER (OFFLINE FALLBACK FOR WORKOUTDOORS)
+           BINARY .FIT PARSER (WORKOUTDOORS + SESSION/LAP/RECORD + HAVERSINE FALLBACK)
            ========================================================================== */
+        function haversineMeters(lat1, lon1, lat2, lon2) {
+            const R = 6371000;
+            const toRad = x => x * Math.PI / 180;
+            const dLat = toRad(lat2 - lat1), dLon = toRad(lon2 - lon1);
+            const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+            return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        }
+
         function parseFitBinaryNative(arrayBuffer) {
             const view = new DataView(arrayBuffer);
             if (view.byteLength < 14) throw new Error('Archivo .FIT demasiado corto.');
@@ -1383,21 +1428,32 @@
             const dateISO = new Date((firstTs + FIT_EPOCH) * 1000).toISOString();
             const step = rawRecords.length > 2500 ? Math.ceil(rawRecords.length / 2000) : 1;
             const records = [];
-            let maxRecDist = 0;
+            let maxRecDist = 0, gpsHaversineM = 0, prevGps = null;
+
             for (let i = 0; i < rawRecords.length; i++) {
-                if (rawRecords[i].dist > maxRecDist) maxRecDist = rawRecords[i].dist;
+                const rr = rawRecords[i];
+                if (rr.dist > maxRecDist) maxRecDist = rr.dist;
+                if (rr.lat !== undefined && rr.lng !== undefined) {
+                    if (prevGps) {
+                        const seg = haversineMeters(prevGps.lat, prevGps.lng, rr.lat, rr.lng);
+                        if (seg > 0.3 && seg < 250) gpsHaversineM += seg;
+                    }
+                    prevGps = { lat: rr.lat, lng: rr.lng };
+                }
                 if (i % step === 0) {
                     records.push({
-                        t: rawRecords[i].ts ? Math.max(0, rawRecords[i].ts - firstTs) : i,
-                        lat: rawRecords[i].lat,
-                        lng: rawRecords[i].lng,
-                        hr: rawRecords[i].hr || 0,
-                        speed: rawRecords[i].speed || 0,
-                        cad: rawRecords[i].cad || 0
+                        t: rr.ts ? Math.max(0, rr.ts - firstTs) : i,
+                        lat: rr.lat,
+                        lng: rr.lng,
+                        hr: rr.hr || 0,
+                        speed: rr.speed || 0,
+                        cad: rr.cad || 0
                     });
                 }
             }
-            const distM = sessionDistM > 50 ? sessionDistM : (lapDistM > 50 ? lapDistM : maxRecDist);
+
+            // Priority: session -> lap -> record -> GPS Haversine fallback
+            const distM = sessionDistM > 50 ? sessionDistM : (lapDistM > 50 ? lapDistM : (maxRecDist > 50 ? maxRecDist : gpsHaversineM));
             const durSec = sessionDurSec > 10 ? sessionDurSec : (records.length > 1 ? records[records.length - 1].t : 0);
             return { dateISO, distanceKm: Number((distM / 1000).toFixed(2)), durationSec: Math.round(durSec), records };
         }
@@ -1428,14 +1484,17 @@
         async function handleFitUpload(event) {
             const files = Array.from(event.target.files || []);
             if (!files.length) return;
-            let added = 0;
+            let added = 0, skipped = 0;
             for (let i = 0; i < files.length; i++) {
                 const file = files[i];
                 showSyncStatus(`Leyendo ${file.name}...`, `${i + 1}/${files.length}`);
                 try {
                     const parsed = parseFitBinaryNative(await file.arrayBuffer());
                     const startMs = new Date(parsed.dateISO).getTime();
-                    if (appState.workouts.some(w => Math.abs(new Date(w.date).getTime() - startMs) < 60000)) continue;
+                    if (appState.workouts.some(w => Math.abs(new Date(w.date).getTime() - startMs) < 60000)) {
+                        skipped++;
+                        continue;
+                    }
                     let workout = {
                         id: `fit_${Date.now()}_${i}`,
                         source: 'fit',
@@ -1463,7 +1522,8 @@
             hideSyncStatus();
             appState.workouts.sort((a, b) => new Date(b.date) - new Date(a.date));
             refreshAllViews();
-            if (added > 0) showToast(`Importados ${added} archivos .FIT.`, 'success');
+            if (added > 0) showToast(`Importados ${added} archivos .FIT${skipped ? ` (${skipped} dup. omitidos)` : ''}.`, 'success');
+            else if (skipped > 0) showToast(`Todos los archivos (${skipped}) ya existían en la base de datos.`, 'info');
         }
 
         /* ==========================================================================
@@ -1471,7 +1531,13 @@
            ========================================================================== */
         function loadWeeklyHistory() {
             try {
-                const raw = localStorage.getItem(STORAGE_KEYS.WEEKLY_HISTORY);
+                let raw = localStorage.getItem(STORAGE_KEYS.WEEKLY_HISTORY);
+                if (!raw) {
+                    for (const k of STORAGE_KEYS.LEGACY_WEEKLY) {
+                        const leg = localStorage.getItem(k);
+                        if (leg) { raw = leg; localStorage.setItem(STORAGE_KEYS.WEEKLY_HISTORY, leg); break; }
+                    }
+                }
                 appState.weeklyHistory = raw ? JSON.parse(raw) : [];
                 if (!Array.isArray(appState.weeklyHistory)) appState.weeklyHistory = [];
                 appState.weeklyHistory.sort((a, b) => a.weekKey.localeCompare(b.weekKey));
@@ -1495,6 +1561,16 @@
             document.getElementById('man-sleep').value = log?.sleepHours ?? '';
             document.getElementById('man-ctl').value = log?.ctl ?? '';
             document.getElementById('man-atl').value = log?.atl ?? '';
+        }
+
+        function editWeeklyLogEntry(weekKey, event) {
+            if (event) event.stopPropagation();
+            appState.selectedWeekKey = weekKey;
+            updateWeekSelectorUI();
+            populateManualOverrideFields();
+            const det = document.getElementById('manual-wellness-details');
+            if (det) { det.open = true; det.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+            refreshAllViews();
         }
 
         function saveManualWellnessOverride(event) {
@@ -1521,7 +1597,7 @@
             else appState.weeklyHistory.push(entry);
             saveWeeklyHistoryStorage();
             refreshAllViews();
-            showToast(`Wellness de ${wk} actualizado.`, 'success');
+            showToast(`Wellness de ${wk} guardado.`, 'success');
         }
 
         function deleteWeeklyLogEntry(weekKey, event) {
@@ -1631,12 +1707,12 @@
             if (appState.trendsDemoMode) {
                 const b = appState.athlete.restingHr;
                 return [
-                    { weekKey: '2026-W43', label: 'W43', z2PaceSec: 396, hrvAvg: 51.0, hrvMin: 36, hrvMax: 66, rhr: b + 3, ctl: 28, atl: 34, tsb: -6, weight: 78.1, sleep: 6.9, runTrimp: 135, strTrimp: 40, totalTrimp: 175, ratio: 3.43 },
-                    { weekKey: '2026-W44', label: 'W44', z2PaceSec: 391, hrvAvg: 53.5, hrvMin: 39, hrvMax: 68, rhr: b + 2, ctl: 31, atl: 36, tsb: -5, weight: 77.9, sleep: 7.2, runTrimp: 150, strTrimp: 45, totalTrimp: 195, ratio: 3.64 },
-                    { weekKey: '2026-W45', label: 'W45', z2PaceSec: 387, hrvAvg: 55.0, hrvMin: 40, hrvMax: 70, rhr: b + 1, ctl: 34, atl: 38, tsb: -4, weight: 77.6, sleep: 7.5, runTrimp: 165, strTrimp: 40, totalTrimp: 205, ratio: 3.73 },
-                    { weekKey: '2026-W46', label: 'W46', z2PaceSec: null, hrvAvg: 50.0, hrvMin: 34, hrvMax: 66, rhr: b + 3, ctl: 30, atl: 22, tsb: 8, weight: 77.5, sleep: 7.1, runTrimp: 0, strTrimp: 65, totalTrimp: 65, ratio: 1.30 },
-                    { weekKey: '2026-W47', label: 'W47', z2PaceSec: 384, hrvAvg: 56.5, hrvMin: 42, hrvMax: 71, rhr: b + 1, ctl: 32, atl: 33, tsb: -1, weight: 77.3, sleep: 7.6, runTrimp: 120, strTrimp: 50, totalTrimp: 170, ratio: 3.01 },
-                    { weekKey: '2026-W48', label: 'W48', z2PaceSec: 379, hrvAvg: 58.0, hrvMin: 44, hrvMax: 72, rhr: b + 0, ctl: 35, atl: 36, tsb: -1, weight: 77.2, sleep: 7.8, runTrimp: 145, strTrimp: 45, totalTrimp: 190, ratio: 3.28 }
+                    { weekKey: '2026-W43', label: 'W43', z2PaceSec: 396, hrvAvg: 51.0, hrvMin: 36, hrvMax: 66, rhr: b + 3, ctl: 28, atl: 34, tsb: -6, weight: 78.1, sleep: 6.9, physioEffort: 6.4, ratio: 3.43 },
+                    { weekKey: '2026-W44', label: 'W44', z2PaceSec: 391, hrvAvg: 53.5, hrvMin: 39, hrvMax: 68, rhr: b + 2, ctl: 31, atl: 36, tsb: -5, weight: 77.9, sleep: 7.2, physioEffort: 6.9, ratio: 3.64 },
+                    { weekKey: '2026-W45', label: 'W45', z2PaceSec: 387, hrvAvg: 55.0, hrvMin: 40, hrvMax: 70, rhr: b + 1, ctl: 34, atl: 38, tsb: -4, weight: 77.6, sleep: 7.5, physioEffort: 7.2, ratio: 3.73 },
+                    { weekKey: '2026-W46', label: 'W46', z2PaceSec: null, hrvAvg: 50.0, hrvMin: 34, hrvMax: 66, rhr: b + 3, ctl: 30, atl: 22, tsb: 8, weight: 77.5, sleep: 7.1, physioEffort: 3.8, ratio: 1.30 },
+                    { weekKey: '2026-W47', label: 'W47', z2PaceSec: 384, hrvAvg: 56.5, hrvMin: 42, hrvMax: 71, rhr: b + 1, ctl: 32, atl: 33, tsb: -1, weight: 77.3, sleep: 7.6, physioEffort: 6.1, ratio: 3.01 },
+                    { weekKey: '2026-W48', label: 'W48', z2PaceSec: 379, hrvAvg: 58.0, hrvMin: 44, hrvMax: 72, rhr: b + 0, ctl: 35, atl: 36, tsb: -1, weight: 77.2, sleep: 7.8, physioEffort: 6.7, ratio: 3.28 }
                 ];
             }
             const keys = new Set([...appState.weeklyHistory.map(x => x.weekKey), ...appState.workouts.map(w => w.weekKey)]);
@@ -1657,9 +1733,7 @@
                     tsb: log?.tsb ?? null,
                     weight: log?.weightKg || null,
                     sleep: log?.sleepHours || null,
-                    runTrimp: sum.runTrimp,
-                    strTrimp: sum.strengthTrimp + sum.otherTrimp,
-                    totalTrimp: sum.totalTrimp,
+                    physioEffort: sum.physioEffort || null,
                     ratio: (hrvAvg && hrvAvg > 0) ? Number((sum.totalTrimp / hrvAvg).toFixed(2)) : null
                 };
             });
@@ -1718,7 +1792,7 @@
                 const bw = Math.max(30, lbl.length * 7.4 + 8);
                 const ly = y < padT + 18 ? y + 18 : y - 12;
                 svg += `<circle cx="${x}" cy="${y}" r="5" fill="${lineColor}" stroke="#0b0f17" stroke-width="2"/>`;
-                svg += `<rect x="${(x - bw / 2).toFixed(1)}" y="${(ly - 10).toFixed(1)}" width="${bw.toFixed(1)}" height="14" rx="4" fill="#0b0f17" fill-opacity="0.9" stroke="#334155" stroke-width="0.8"/>`;
+                svg += `<rect x="${(x - bw / 2).toFixed(1)}" y="${(ly - 10).toFixed(1)}" width="${bw.toFixed(1)}" height="14" rx="4" fill="#0b0f17" fill-opacity="0.92" stroke="#334155" stroke-width="0.8"/>`;
                 svg += `<text x="${x}" y="${ly}" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">${lbl}</text>`;
                 svg += `<text x="${x}" y="${H - 8}" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="600" font-family="JetBrains Mono, monospace">${valid[i].label}</text>`;
             });
@@ -1774,17 +1848,54 @@
                     svg += `<circle cx="${x}" cy="${getY(d.tsb)}" r="3.5" fill="#f59e0b"/>`;
                     svg += `<text x="${x}" y="${H - 8}" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="600" font-family="JetBrains Mono, monospace">${d.label}</text>`;
                 });
-                svg += `<text x="${padL}" y="16" fill="#38bdf8" font-size="10" font-weight="700" font-family="JetBrains Mono">● CTL</text>`;
-                svg += `<text x="${padL + 50}" y="16" fill="#ef4444" font-size="10" font-weight="700" font-family="JetBrains Mono">● ATL</text>`;
-                svg += `<text x="${padL + 100}" y="16" fill="#f59e0b" font-size="10" font-weight="700" font-family="JetBrains Mono">● TSB (Forma)</text>`;
+                svg += `<text x="${padL}" y="16" fill="#38bdf8" font-size="10.5" font-weight="700" font-family="JetBrains Mono">● CTL</text>`;
+                svg += `<text x="${padL + 54}" y="16" fill="#ef4444" font-size="10.5" font-weight="700" font-family="JetBrains Mono">● ATL</text>`;
+                svg += `<text x="${padL + 108}" y="16" fill="#f59e0b" font-size="10.5" font-weight="700" font-family="JetBrains Mono">● TSB (Forma)</text>`;
                 pmcEl.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-52 block rounded-xl bg-slate-950/90 border border-slate-800/90 overflow-visible">${svg}</svg>`;
             }
 
-            // 5. Weight
-            const wVals = data.filter(d => d.weight).map(d => d.weight);
-            const wReg = computeLinearRegression(wVals);
-            document.getElementById('weight-trend-slope-badge').textContent = wReg.hasRegression ? `${wReg.slope >= 0 ? '+' : ''}${wReg.slope} kg/sem` : (wVals[0] ? `${wVals[0]} kg` : '--');
-            document.getElementById('svg-chart-weight').innerHTML = buildSvgChart({ items: data, getVal: d => d.weight, formatVal: v => Number(v).toFixed(1), lineColor: '#10b981', regColor: '#38bdf8' });
+            // 5. Ratio Coste Autonómico (TRIMP / VFC) y Esfuerzo Fisiológico (1-10)
+            const ceItems = data.filter(d => d.ratio !== null || d.physioEffort !== null);
+            const ceEl = document.getElementById('svg-chart-cost-effort');
+            const lastCE = ceItems[ceItems.length - 1];
+            const ratioVals = ceItems.filter(d => d.ratio !== null).map(d => d.ratio);
+            const ratioReg = computeLinearRegression(ratioVals);
+            document.getElementById('cost-effort-badge').textContent = lastCE
+                ? `Ratio ${lastCE.ratio ?? '--'} | Esf ${lastCE.physioEffort ?? '--'}/10${ratioReg.hasRegression ? ` (${ratioReg.slope >= 0 ? '+' : ''}${ratioReg.slope}/sem)` : ''}`
+                : '--';
+            if (!ceItems.length) {
+                ceEl.innerHTML = `<div class="h-36 flex items-center justify-center text-xs text-slate-400 bg-slate-950/70 rounded-lg border border-slate-800/80">Sin datos de Coste / Esfuerzo todavía.</div>`;
+            } else {
+                const W = 360, H = 210, padL = 44, padR = 20, padT = 32, padB = 32, plotW = W - padL - padR, plotH = H - padT - padB, n = ceItems.length;
+                const maxEff = 10;
+                const maxRat = Math.max(4.5, ...ceItems.map(d => (d.ratio || 0) * 1.25));
+                const getX = i => n === 1 ? padL + plotW / 2 : Number((padL + (i / (n - 1)) * plotW).toFixed(1));
+                const getYR = v => Number((padT + ((maxRat - v) / maxRat) * plotH).toFixed(1));
+                const getYE = v => Number((padT + ((maxEff - v) / maxEff) * plotH).toFixed(1));
+                let svg = '';
+                ceItems.forEach((d, i) => {
+                    const x = getX(i);
+                    if (d.physioEffort) {
+                        const bh = (d.physioEffort / maxEff) * plotH;
+                        svg += `<rect x="${x - 11}" y="${padT + plotH - bh}" width="22" height="${bh}" rx="3" fill="rgba(16,185,129,0.28)" stroke="rgba(16,185,129,0.55)" stroke-width="1"/>`;
+                    }
+                    svg += `<text x="${x}" y="${H - 8}" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="600" font-family="JetBrains Mono">${d.label}</text>`;
+                });
+                const ratPts = ceItems.map((d, i) => d.ratio !== null ? { x: getX(i), y: getYR(d.ratio), v: d.ratio } : null).filter(Boolean);
+                if (ratPts.length > 1) {
+                    svg += `<polyline fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${ratPts.map(p => `${p.x},${p.y}`).join(' ')}"/>`;
+                }
+                ratPts.forEach(p => {
+                    const lbl = p.v.toFixed(2);
+                    const ly = p.y < padT + 18 ? p.y + 18 : p.y - 11;
+                    svg += `<circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#f59e0b" stroke="#0b0f17" stroke-width="2"/>`;
+                    svg += `<rect x="${(p.x - 18).toFixed(1)}" y="${(ly - 10).toFixed(1)}" width="36" height="14" rx="4" fill="#0b0f17" fill-opacity="0.92" stroke="#334155" stroke-width="0.8"/>`;
+                    svg += `<text x="${p.x}" y="${ly}" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700" font-family="JetBrains Mono">${lbl}</text>`;
+                });
+                svg += `<text x="${padL}" y="16" fill="#f59e0b" font-size="10.5" font-weight="700" font-family="JetBrains Mono">● TRIMP/VFC</text>`;
+                svg += `<text x="${padL + 95}" y="16" fill="#34d399" font-size="10.5" font-weight="700" font-family="JetBrains Mono">■ Esfuerzo 1-10</text>`;
+                ceEl.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-52 block rounded-xl bg-slate-950/90 border border-slate-800/90 overflow-visible">${svg}</svg>`;
+            }
 
             // 6. Sleep
             const sVals = data.filter(d => d.sleep).map(d => d.sleep);
@@ -1792,42 +1903,21 @@
             document.getElementById('sleep-trend-slope-badge').textContent = sReg.hasRegression ? `${sReg.slope >= 0 ? '+' : ''}${sReg.slope} h/sem` : (sVals[0] ? `${sVals[0]} h` : '--');
             document.getElementById('svg-chart-sleep').innerHTML = buildSvgChart({ items: data, getVal: d => d.sleep, formatVal: v => `${Number(v).toFixed(1)}h`, lineColor: '#818cf8', regColor: '#38bdf8', refVal: 7.5, refLabel: 'Obj 7.5h' });
 
-            // 7. TRIMP (Run vs Strength) & Cost (TRIMP/VFC)
-            const trimpEl = document.getElementById('svg-chart-trimp');
-            const lastT = data[data.length - 1];
-            document.getElementById('trimp-cost-badge').textContent = lastT ? `${lastT.totalTrimp} pts | Ratio ${lastT.ratio ?? '--'}` : '--';
-            if (!data.length) {
-                trimpEl.innerHTML = `<div class="h-36 flex items-center justify-center text-xs text-slate-400 bg-slate-950/70 rounded-lg border border-slate-800/80">Sin datos semanales.</div>`;
-            } else {
-                const W = 360, H = 210, padL = 44, padR = 18, padT = 30, padB = 32, plotW = W - padL - padR, plotH = H - padT - padB, n = data.length;
-                const maxT = Math.max(180, ...data.map(d => d.totalTrimp * 1.25));
-                const getX = i => n === 1 ? padL + plotW / 2 : Number((padL + (i / (n - 1)) * plotW).toFixed(1));
-                let svg = '';
-                data.forEach((d, i) => {
-                    const x = getX(i);
-                    const runH = (d.runTrimp / maxT) * plotH;
-                    const strH = (d.strTrimp / maxT) * plotH;
-                    const yRun = padT + plotH - runH;
-                    const yStr = yRun - strH;
-                    if (runH > 1) svg += `<rect x="${x - 13}" y="${yRun}" width="26" height="${runH}" rx="3" fill="rgba(16,185,129,0.55)"/>`;
-                    if (strH > 1) svg += `<rect x="${x - 13}" y="${yStr}" width="26" height="${strH}" rx="3" fill="rgba(56,189,248,0.55)"/>`;
-                    svg += `<text x="${x}" y="${Math.max(padT + 8, yStr - 5)}" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700" font-family="JetBrains Mono">${d.totalTrimp}</text>`;
-                    svg += `<text x="${x}" y="${H - 8}" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="600" font-family="JetBrains Mono">${d.label}</text>`;
-                });
-                svg += `<text x="${padL}" y="16" fill="#10b981" font-size="10" font-weight="700" font-family="JetBrains Mono">■ Carrera</text>`;
-                svg += `<text x="${padL + 74}" y="16" fill="#38bdf8" font-size="10" font-weight="700" font-family="JetBrains Mono">■ Fuerza/Otros</text>`;
-                trimpEl.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-52 block rounded-xl bg-slate-950/90 border border-slate-800/90 overflow-visible">${svg}</svg>`;
-            }
+            // 7. Weight
+            const wVals = data.filter(d => d.weight).map(d => d.weight);
+            const wReg = computeLinearRegression(wVals);
+            document.getElementById('weight-trend-slope-badge').textContent = wReg.hasRegression ? `${wReg.slope >= 0 ? '+' : ''}${wReg.slope} kg/sem` : (wVals[0] ? `${wVals[0]} kg` : '--');
+            document.getElementById('svg-chart-weight').innerHTML = buildSvgChart({ items: data, getVal: d => d.weight, formatVal: v => Number(v).toFixed(1), lineColor: '#10b981', regColor: '#38bdf8' });
         }
 
         function toggleTrendsDemoMode() {
             appState.trendsDemoMode = !appState.trendsDemoMode;
-            document.getElementById('btn-toggle-trends-demo-text').textContent = appState.trendsDemoMode ? 'Ver Mis Datos' : 'Ver Demo 6 Sem';
+            document.getElementById('btn-toggle-trends-demo-text').textContent = appState.trendsDemoMode ? 'Ver Datos Reales' : 'Ver Demo 6 Semanas';
             renderAllTrendCharts();
         }
 
         /* ==========================================================================
-           AI COACH REPORT GENERATOR (6 STRICT SECTIONS)
+           TAB 4: AI WEEKLY REPORT (6 BLOCKS) + AI COACH UPDATE PROMPT (v3.2)
            ========================================================================== */
         function buildAICoachReportText() {
             const wk = appState.selectedWeekKey;
@@ -1839,15 +1929,15 @@
             const z2Data = getLongitudinalDataset().filter(d => d.z2PaceSec).map(d => d.z2PaceSec);
             const z2Reg = computeLinearRegression(z2Data);
 
-            document.getElementById('report-preview-run').textContent = `${sum.runKm.toFixed(2)} km (${sum.runs.length} ses.)`;
+            document.getElementById('report-preview-run').textContent = `${sum.runKm.toFixed(2)} km (${sum.runs.length})`;
             document.getElementById('report-preview-strength').textContent = `${sum.strengths.length}F • ${sum.others.length}O`;
-            document.getElementById('report-preview-trimp').textContent = `${sum.totalTrimp} pts | TSB ${diag.log?.tsb ?? '--'}`;
+            document.getElementById('report-preview-trimp').textContent = `${sum.totalTrimp} | ${diag.log?.tsb ?? '--'}`;
 
             const fmtDate = iso => new Date(iso).toLocaleDateString('es-ES', { weekday: 'short', day: '2-digit', month: 'short' });
 
             const runLines = sum.runs.length
-                ? sum.runs.map(w => `  - [${fmtDate(w.date)}] ${w.name}: ${w.distanceKm.toFixed(2)} km (${formatDurationHMS(w.durationSec)}) | FC: ${w.avgHr || '--'} ppm | Z2: ${w.z2PaceSec ? paceSecondsToString(w.z2PaceSec) + '/km' : '--'} | TRIMP: ${w.trimp} | Cadencia final: ${w.cadenceDropSpm} spm${w.neuromuscularAlert ? ' [ALERTA FATIGA]' : ''}`)
-                : ['  - Sin sesiones de carrera esta semana (0.00 km).'];
+                ? sum.runs.map(w => `  - [${fmtDate(w.date)}] ${w.name}: ${w.distanceKm.toFixed(2)} km (${formatDurationHMS(w.durationSec)}) | FC: ${w.avgHr || '--'} ppm | Z2: ${w.z2PaceSec ? paceSecondsToString(w.z2PaceSec) + '/km' : '--'} | TRIMP: ${w.trimp} | Cadencia final: ${w.cadenceDropSpm} spm${w.neuromuscularAlert ? ' [ALERTA FATIGA NEUROMECÁNICA]' : ''}`)
+                : ['  - 0.00 km (sin carreras / lesión o descanso esta semana).'];
 
             const strengthLines = sum.strengths.length
                 ? sum.strengths.map(w => `  - [${fmtDate(w.date)}] ${w.name} (${w.sportType}): ${formatDurationHMS(w.durationSec)} | FC media: ${w.avgHr || '--'} ppm | TRIMP: ${w.trimp}${w.description ? ` | Nota: "${w.description}"` : ''}`)
@@ -1861,11 +1951,11 @@
             const meanStrHr = strHrList.length ? Math.round(strHrList.reduce((a, w) => a + w.avgHr, 0) / strHrList.length) : '--';
 
             return [
-                `=== REPORTE SEMANAL RUNLAB PRO v3.1 (${wk}) ===`,
+                `=== REPORTE SEMANAL RUNLAB PRO v3.2 (${wk}) ===`,
                 `Atleta: FC Máx ${maxHr} ppm | FC Basal ${restingHr} ppm | Fuente: Intervals.icu / .FIT`,
                 ``,
                 `1. ENTRENAMIENTOS DE CARRERA`,
-                `- Volumen: ${sum.runKm.toFixed(2)} km (${sum.runs.length} sesiones) | Tiempo: ${formatDurationHMS(sum.runSec)}`,
+                `- Volumen: ${sum.runKm.toFixed(2)} km (${sum.runs.length} sesiones)${sum.runs.length === 0 ? ' — sin carreras / lesión o descanso' : ''} | Tiempo: ${formatDurationHMS(sum.runSec)}`,
                 `- TRIMP Carrera: ${sum.runTrimp} pts`,
                 `- Eficiencia Aeróbica Z2 (sin ±10' cal/enf): ${sum.z2PaceSec ? paceSecondsToString(sum.z2PaceSec) + ' min/km' : 'Sin datos Z2 esta semana'} | Regresión Lineal: ${z2Reg.hasRegression ? z2Reg.slope + ' s/km por semana' : 'Sin tendencia aún'}`,
                 ...runLines,
@@ -1878,7 +1968,7 @@
                 `- Sesiones: ${sum.others.length} | Tiempo Total: ${formatDurationHMS(sum.otherSec)}${sum.otherKm > 0 ? ` | Distancia: ${sum.otherKm.toFixed(2)} km` : ''} | TRIMP Otros: ${sum.otherTrimp} pts`,
                 ...otherLines,
                 ``,
-                `4. RESUMEN DE CARGA Y ESTADO DE FORMA`,
+                `4. RESUMEN DE CARGA TOTAL Y ESTADO DE FORMA`,
                 `- TRIMP Total Semanal: ${sum.totalTrimp} pts (Carrera: ${sum.runTrimp} | Fuerza: ${sum.strengthTrimp} | Otros: ${sum.otherTrimp})`,
                 `- Esfuerzo Fisiológico Automático: ${sum.physioEffort}/10 (${sum.trimpPerMin} TRIMP/min)`,
                 `- Estado de Forma (Intervals.icu): Fitness (CTL) ${diag.log?.ctl ?? '--'} | Fatiga (ATL) ${diag.log?.atl ?? '--'} | Forma (TSB) ${diag.log?.tsb ?? '--'}`,
@@ -1893,28 +1983,80 @@
                       ].join('\n')
                     : `- Sin datos de Wellness registrados para la semana ${wk}.`,
                 ``,
-                `6. ZONAS DE INTENSIDAD`,
+                `6. ZONAS DE INTENSIDAD VAM`,
                 `- Z2 Karvonen (60-70% FCR): ${z2Min}-${z2Max} ppm`,
                 vam.isValid
                     ? `- VAM (pico 5-6 min hace ${vam.daysAgo}d): ${vam.vamPaceStr}/km (${vam.vamSpeedKmh} km/h) | Z4 (80-85%): ${vam.z4PaceRangeStr}/km (${z4MinHr}-${z4MaxHr} ppm) | Z5 (90-100%): ${vam.z5PaceRangeStr}/km`
-                    : `- VAM (42 días): CADUCADO (>42 días sin pico VAM de 5-6 min; zonas Z4 y Z5 anuladas).`
+                    : `- VAM (42 días): CADUCADAS (>42 días sin pico VAM de 5-6 min; zonas Z4 y Z5 anuladas).`
             ].join('\n');
         }
 
-        function generateAndCopyAIReport(shouldCopy = false) {
-            const text = buildAICoachReportText();
-            document.getElementById('ai-report-textarea').value = text;
-            if (shouldCopy) {
-                const ta = document.createElement('textarea');
-                ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-                document.body.appendChild(ta); ta.select();
-                try { document.execCommand('copy'); showToast('Reporte IA copiado al portapapeles.', 'success'); } catch (e) {}
-                document.body.removeChild(ta);
+        function buildAIUpdatePromptText() {
+            const { maxHr, restingHr } = appState.athlete;
+            const { z2Min, z2Max, z4MinHr, z4MaxHr } = getKarvonenZones(maxHr, restingHr);
+            return [
+                `ACTUALIZACIÓN DE CONTEXTO — RUNLAB PRO v3.2 (CIENCIA DE DATOS DEPORTIVOS)`,
+                ``,
+                `Hola entrenador. He actualizado mi aplicación personal de analítica deportiva a RunLab Pro v3.2. A partir de hoy te enviaré cada semana un reporte automatizado con el encabezado "=== REPORTE SEMANAL RUNLAB PRO v3.2 ===".`,
+                ``,
+                `1. FUENTES DE DATOS Y CONFIGURACIÓN FISIOLÓGICA ACTUAL`,
+                `- Integración principal: API v1 gratuita de Intervals.icu (descarga automática de actividades, telemetría segundo a segundo y métricas diarias de Wellness) + lector binario local de archivos .FIT (WorkOutDoors) como respaldo.`,
+                `- Variables fisiológicas activas: FC Máxima ${maxHr} ppm | FC Basal ${restingHr} ppm | Rango Z2 Karvonen (60-70% FCR): ${z2Min}-${z2Max} ppm | Rango Z4 estimado: ${z4MinHr}-${z4MaxHr} ppm.`,
+                ``,
+                `2. MÉTRICAS AUTOMÁTICAS QUE CALCULA RUNLAB PRO v3.2`,
+                `- Semanas Calendario ISO Estrictas: Si una semana no corro (lesión o descanso), el volumen de carrera será explícitamente "0.00 km (sin carreras / lesión o descanso)" y TRIMP Carrera = 0, sin arrastrar kilómetros de semanas anteriores, pero contabilizando igualmente Fuerza y Otros.`,
+                `- Separación por Disciplina: Divide cada semana en 1) Carrera, 2) Fuerza y 3) Otros Entrenamientos con su tiempo, FC media y TRIMP por separado.`,
+                `- Eficiencia Aeróbica Z2 (Karvonen): Recorta los primeros 10 min y últimos 10 min de cada carrera (calentamiento/enfriamiento) y calcula el ritmo medio exacto solo en los segundos dentro de ${z2Min}-${z2Max} ppm, junto con la pendiente de Regresión Lineal semanal (s/km por semana).`,
+                `- Carga Interna y Esfuerzo Objetivo: TRIMP exponencial de Banister (total y desglosado) + Esfuerzo Fisiológico Automático (1-10) basado en densidad TRIMP/min (sin RPE subjetivo manual).`,
+                `- VAM (5-6 min) con Caducidad de 42 Días: Detecta picos sostenidos de 5-6 min para estimar Z4 (80-85% VAM) y Z5 (90-100% VAM). Si pasan >42 días sin pico VAM, las zonas Z4/Z5 figuran como CADUCADAS.`,
+                `- Fatiga Neuromecánica (Caída de Cadencia): Alerta automática si en el tramo final de tiradas largas (>45 min) la cadencia cae >4 spm respecto al bloque central.`,
+                `- Wellness Autonómico (Intervals.icu + Método Plews/Buchheit): VFC media semanal comparada contra la línea base móvil de las 4 semanas previas (banda ±5%), FC en Reposo semanal frente a FC Basal (${restingHr} ppm), Ratio de Coste Autonómico (TRIMP/VFC), Peso medio (kg), Sueño medio (h/noche) y Estado de Forma (CTL Fitness, ATL Fatiga, TSB Forma).`,
+                ``,
+                `3. QUÉ NECESITO QUE ANALICES CADA VEZ QUE RECIBAS UN REPORTE`,
+                `1) Evalúa la asimilación real cruzando el TRIMP total (Carrera + Fuerza) con el estado autonómico (VFC vs base 4 sem, FC Reposo, Sueño y TSB/CTL/ATL). Si hay alerta Ámbar o Roja, modula volumen o intensidad.`,
+                `2) Analiza la tendencia de Eficiencia Z2 (Regresión Lineal) y la caída de cadencia para valorar mi base aeróbica y fatiga muscular cruzada con la fuerza.`,
+                `3) Respeta si es semana de 0 km por lesión/descarga enfocando el plan en readaptación y fuerza.`,
+                `4) Usa las zonas Z4/Z5 vigentes o propón un test/bloque VAM de 5 min si el reporte indica que están CADUCADAS.`,
+                ``,
+                `Confírmame que has integrado esta actualización v3.2 y estás listo para analizar el próximo reporte semanal.`
+            ].join('\n');
+        }
+
+        function copyTextToClipboard(text, successMsg) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg, 'success');
+            } catch (e) {
+                showToast('No se pudo copiar automáticamente. Selecciona el texto manualmente.', 'error');
             }
+            document.body.removeChild(ta);
+        }
+
+        function generateAndCopyAIReport(shouldCopy = false) {
+            const reportText = buildAICoachReportText();
+            document.getElementById('ai-report-textarea').value = reportText;
+            document.getElementById('ai-update-prompt-textarea').value = buildAIUpdatePromptText();
+            if (shouldCopy) copyTextToClipboard(reportText, 'Reporte semanal copiado para tu entrenador IA.');
+        }
+
+        function copyAIUpdatePrompt() {
+            const promptText = buildAIUpdatePromptText();
+            document.getElementById('ai-update-prompt-textarea').value = promptText;
+            copyTextToClipboard(promptText, 'Prompt de Actualización IA (v3.2) copiado.');
+            const btn = document.getElementById('btn-copy-update-prompt');
+            const orig = btn.innerHTML;
+            btn.innerHTML = `<i class="ph-bold ph-check text-base"></i><span>¡Copiado!</span>`;
+            setTimeout(() => { btn.innerHTML = orig; }, 1800);
         }
 
         /* ==========================================================================
-           LEAFLET MAP, UI RENDERING & MODALS
+           GPS MAP MODAL (LEAFLET + OPENSTREETMAP)
            ========================================================================== */
         function initLeafletMap() {
             const c = document.getElementById('map-container');
@@ -1923,38 +2065,160 @@
             L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(appState.leafletMap);
         }
 
-        function renderWorkoutOnMap(w) {
-            if (!appState.leafletMap) initLeafletMap();
-            if (!appState.leafletMap) return;
-            appState.mapLayers.forEach(l => appState.leafletMap.removeLayer(l));
-            appState.mapLayers = [];
-            const recs = (w?.records || []).filter(r => r.lat !== undefined && r.lng !== undefined);
-            if (recs.length < 2) return;
+        function openMapModal(workoutId, event) {
+            if (event) event.stopPropagation();
+            const w = appState.workouts.find(x => x.id === workoutId);
+            if (!w) return;
+            const gpsRecs = (w.records || []).filter(r => r.lat !== undefined && r.lng !== undefined);
+            if (gpsRecs.length < 2) {
+                showToast('Esta sesión no contiene traza GPS.', 'info');
+                return;
+            }
+            document.getElementById('map-modal-title').textContent = `${w.name}${w.distanceKm > 0 ? ` (${w.distanceKm.toFixed(2)} km)` : ''}`;
+            document.getElementById('detail-z2-pace').textContent = w.z2PaceSec ? `${paceSecondsToString(w.z2PaceSec)} /km` : '--:-- /km';
+            document.getElementById('detail-z2-seconds').textContent = `${formatDurationHMS(w.z2Seconds || 0)} en Z2`;
+            document.getElementById('detail-hr').textContent = `${w.avgHr || '--'} / ${w.maxHr || '--'} ppm`;
+            document.getElementById('detail-trimp').textContent = `TRIMP: ${w.trimp} pts`;
+            document.getElementById('detail-peak5m').textContent = w.vamPaceSec ? `${paceSecondsToString(w.vamPaceSec)} /km` : '--:-- /km';
+            document.getElementById('detail-cadence-drift').textContent = `${w.cadenceDropSpm || 0} spm`;
+            document.getElementById('detail-cadence-status').textContent = w.neuromuscularAlert ? '⚠️ Fatiga (>4 spm)' : 'Estable';
 
-            const span = Math.max(1, recs[recs.length - 1].t - recs[0].t);
-            const trim = span > 1500 ? 600 : span * 0.15;
-            const wEnd = recs[0].t + trim, cStart = recs[recs.length - 1].t - trim;
-            const warm = [], core = [], cool = [];
-            recs.forEach(r => {
-                const pt = [r.lat, r.lng];
-                if (r.t <= wEnd) warm.push(pt);
-                if (r.t >= wEnd && r.t <= cStart) core.push(pt);
-                if (r.t >= cStart) cool.push(pt);
-            });
-            if (warm.length > 1) appState.mapLayers.push(L.polyline(warm, { color: '#64748b', weight: 3, dashArray: '5,6' }).addTo(appState.leafletMap));
-            if (core.length > 1) appState.mapLayers.push(L.polyline(core, { color: '#10b981', weight: 4 }).addTo(appState.leafletMap));
-            if (cool.length > 1) appState.mapLayers.push(L.polyline(cool, { color: '#64748b', weight: 3, dashArray: '5,6' }).addTo(appState.leafletMap));
-            appState.leafletMap.fitBounds(L.latLngBounds(recs.map(r => [r.lat, r.lng])), { padding: [18, 18] });
+            document.getElementById('map-modal').classList.remove('hidden');
+            setTimeout(() => {
+                initLeafletMap();
+                if (!appState.leafletMap) return;
+                appState.leafletMap.invalidateSize();
+                appState.mapLayers.forEach(l => appState.leafletMap.removeLayer(l));
+                appState.mapLayers = [];
+
+                const span = Math.max(1, gpsRecs[gpsRecs.length - 1].t - gpsRecs[0].t);
+                const trim = span > 1500 ? 600 : span * 0.15;
+                const wEnd = gpsRecs[0].t + trim, cStart = gpsRecs[gpsRecs.length - 1].t - trim;
+                const warm = [], core = [], cool = [];
+                gpsRecs.forEach(r => {
+                    const pt = [r.lat, r.lng];
+                    if (r.t <= wEnd) warm.push(pt);
+                    if (r.t >= wEnd && r.t <= cStart) core.push(pt);
+                    if (r.t >= cStart) cool.push(pt);
+                });
+                if (warm.length > 1) appState.mapLayers.push(L.polyline(warm, { color: '#94a3b8', weight: 3, dashArray: '5,6' }).addTo(appState.leafletMap));
+                if (core.length > 1) appState.mapLayers.push(L.polyline(core, { color: '#10b981', weight: 4 }).addTo(appState.leafletMap));
+                if (cool.length > 1) appState.mapLayers.push(L.polyline(cool, { color: '#94a3b8', weight: 3, dashArray: '5,6' }).addTo(appState.leafletMap));
+                appState.leafletMap.fitBounds(L.latLngBounds(gpsRecs.map(r => [r.lat, r.lng])), { padding: [20, 20] });
+            }, 120);
         }
 
-        function setCategoryFilter(cat) {
-            appState.categoryFilter = cat;
+        function closeMapModal() {
+            document.getElementById('map-modal').classList.add('hidden');
+        }
+
+        /* ==========================================================================
+           DASHBOARD & ACTIVITIES RENDERING (WEEKLY GROUPED VS FULL HISTORY)
+           ========================================================================== */
+        function setActivityViewMode(mode) {
+            appState.activityViewMode = mode;
+            const isWeek = mode === 'week';
+            document.getElementById('seg-btn-week').className = isWeek
+                ? 'px-3 py-1.5 rounded-lg text-[11px] font-bold bg-emerald-500 text-slate-950 transition'
+                : 'px-3 py-1.5 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-white transition';
+            document.getElementById('seg-btn-history').className = !isWeek
+                ? 'px-3 py-1.5 rounded-lg text-[11px] font-bold bg-emerald-500 text-slate-950 transition'
+                : 'px-3 py-1.5 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-white transition';
+            document.getElementById('history-filter-bar').classList.toggle('hidden', isWeek);
+            renderActivitiesList();
+        }
+
+        function setHistoryFilter(cat) {
+            appState.historyFilter = cat;
             ['all', 'run', 'strength', 'other'].forEach(c => {
-                document.getElementById(`filter-${c}`).className = c === cat
+                document.getElementById(`hfilter-${c}`).className = c === cat
                     ? 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-500 text-slate-950 transition shrink-0'
                     : 'px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-800 text-slate-300 transition shrink-0';
             });
-            refreshDashboardUI();
+            renderActivitiesList();
+        }
+
+        function buildActivityCardHTML(w, showWeekBadge = false) {
+            const dStr = new Date(w.date).toLocaleDateString('es-ES', { weekday: 'short', day: '2-digit', month: 'short' });
+            const hasGps = (w.records || []).some(r => r.lat !== undefined && r.lng !== undefined);
+            const wkShort = (w.weekKey || '').replace(/^\d{4}-/, '');
+            const srcBadge = w.source === 'intervals'
+                ? '<span class="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30">Intervals</span>'
+                : '<span class="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-slate-800 text-slate-300 border border-slate-700">.FIT</span>';
+            const catBadge = w.category === 'run'
+                ? '<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-emerald-500/20 text-emerald-300">CARRERA</span>'
+                : (w.category === 'strength'
+                    ? '<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-sky-500/20 text-sky-300">FUERZA</span>'
+                    : '<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-amber-500/20 text-amber-300">OTROS</span>');
+
+            return `
+                <div class="rounded-xl p-2.5 border bg-slate-900/80 border-slate-800 hover:border-slate-700 transition">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                ${catBadge}
+                                ${showWeekBadge ? `<span class="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">${wkShort}</span>` : ''}
+                                ${srcBadge}
+                            </div>
+                            <p class="text-xs font-bold text-white truncate mt-1">${w.name}</p>
+                            <p class="text-[10px] text-slate-400 font-mono mt-0.5">${dStr} • ${w.distanceKm > 0 ? `<strong class="text-emerald-300">${w.distanceKm.toFixed(2)} km</strong> • ` : ''}${formatDurationHMS(w.durationSec)}</p>
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0">
+                            ${hasGps ? `<button onclick="openMapModal('${w.id}', event)" class="px-2 py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/30 text-[11px] font-semibold" title="Mapa GPS">🗺️</button>` : ''}
+                            ${w.category === 'run' ? `<button onclick="openEditWorkoutDistanceModal('${w.id}', event)" class="px-2 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 text-[11px] font-semibold" title="Editar km">✏️</button>` : ''}
+                            <button onclick="deleteSingleWorkout('${w.id}', event)" class="px-2 py-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-300 border border-red-500/25 text-[11px]" title="Borrar">🗑️</button>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-1 mt-2 pt-1.5 border-t border-slate-800/80 text-[10px] font-mono">
+                        <span>Z2: <strong class="text-emerald-400">${w.z2PaceSec ? paceSecondsToString(w.z2PaceSec) : '--'}</strong></span>
+                        <span>FC: <strong class="text-red-300">${w.avgHr || '--'}</strong></span>
+                        <span>TRIMP: <strong class="text-amber-300">${w.trimp}</strong></span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderActivitiesList() {
+            const container = document.getElementById('activities-list-container');
+            const summaryPill = document.getElementById('activities-summary-pill');
+
+            if (appState.activityViewMode === 'week') {
+                const sum = computeWeekSummary(appState.selectedWeekKey);
+                const totalKm = Number((sum.runKm + sum.otherKm).toFixed(2));
+                summaryPill.textContent = `${sum.list.length} ses. • ${totalKm.toFixed(2)} km`;
+
+                if (!sum.list.length) {
+                    container.innerHTML = `<div class="text-xs text-slate-400 text-center py-8 bg-slate-950/60 rounded-xl border border-slate-800/80 px-3">Sin actividades en la semana <strong>${appState.selectedWeekKey}</strong>.<br><span class="text-[10px] text-slate-500">Pulsa "Sync Intervals" o ".FIT" arriba, o cambia a "Histórico completo".</span></div>`;
+                    return;
+                }
+
+                const groups = [
+                    { title: 'Carrera', color: 'text-emerald-400', items: sum.runs },
+                    { title: 'Fuerza', color: 'text-sky-400', items: sum.strengths },
+                    { title: 'Otros', color: 'text-amber-400', items: sum.others }
+                ].filter(g => g.items.length > 0);
+
+                container.innerHTML = groups.map(g => `
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between px-1">
+                            <span class="text-[10px] font-mono font-bold uppercase ${g.color}">${g.title} (${g.items.length})</span>
+                        </div>
+                        ${g.items.map(w => buildActivityCardHTML(w, false)).join('')}
+                    </div>
+                `).join('');
+            } else {
+                const filtered = appState.historyFilter === 'all'
+                    ? appState.workouts
+                    : appState.workouts.filter(w => w.category === appState.historyFilter);
+                const totalKm = filtered.reduce((a, w) => a + (w.distanceKm || 0), 0);
+                summaryPill.textContent = `${filtered.length} ses. • ${totalKm.toFixed(2)} km totales`;
+
+                if (!filtered.length) {
+                    container.innerHTML = `<div class="text-xs text-slate-400 text-center py-8 bg-slate-950/60 rounded-xl border border-slate-800/80 px-3">No hay actividades guardadas con este filtro.</div>`;
+                    return;
+                }
+                container.innerHTML = filtered.map(w => buildActivityCardHTML(w, true)).join('');
+            }
         }
 
         function refreshDashboardUI() {
@@ -1972,95 +2236,39 @@
             document.getElementById('kpi-run-time').textContent = formatDurationHMS(sum.runSec);
             document.getElementById('kpi-run-sessions').textContent = `${sum.runs.length} ses.`;
 
-            document.getElementById('kpi-other-sessions').textContent = sum.strengths.length + sum.others.length;
-            document.getElementById('kpi-other-time').textContent = formatDurationHMS(sum.strengthSec + sum.otherSec);
-            document.getElementById('kpi-other-breakdown').textContent = `${sum.strengths.length}F • ${sum.others.length}O`;
-
             const z2Str = sum.z2PaceSec ? paceSecondsToString(sum.z2PaceSec) : '--:--';
             document.getElementById('kpi-z2-pace').textContent = z2Str;
             document.getElementById('card-z2-pace').textContent = `${z2Str} /km`;
 
             document.getElementById('kpi-trimp-total').textContent = sum.totalTrimp;
-            document.getElementById('kpi-trimp-split').textContent = `C:${sum.runTrimp} • F:${sum.strengthTrimp} • O:${sum.otherTrimp}`;
+            document.getElementById('kpi-trimp-split').textContent = `C:${sum.runTrimp} • F/O:${sum.strengthTrimp + sum.otherTrimp}`;
+            document.getElementById('kpi-other-sessions-badge').textContent = `${sum.strengths.length}F·${sum.others.length}O`;
 
             const vam = evaluateVamRollingWindow();
             document.getElementById('vam-expired-banner').classList.toggle('hidden', vam.isValid);
             if (vam.isValid) {
+                document.getElementById('kpi-vam-val').textContent = vam.vamPaceStr;
+                document.getElementById('kpi-vam-val').className = 'mono-metric text-xl font-bold text-sky-400 truncate';
+                document.getElementById('kpi-vam-unit').textContent = '/km';
+                document.getElementById('kpi-z4-sub').textContent = `Z4: ${vam.z4PaceRangeStr}`;
                 document.getElementById('card-z4-pace').textContent = vam.z4PaceRangeStr;
                 document.getElementById('card-z5-pace').textContent = vam.z5PaceRangeStr;
                 document.getElementById('card-vam-speed').textContent = `${vam.vamSpeedKmh} km/h`;
-                document.getElementById('vam-validity-badge').textContent = `VAM Vigente (${42 - vam.daysAgo}d)`;
+                document.getElementById('vam-validity-badge').textContent = `Vigente (${42 - vam.daysAgo}d)`;
+                document.getElementById('vam-validity-badge').className = 'shrink-0 px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
             } else {
+                document.getElementById('kpi-vam-val').textContent = 'CADUC.';
+                document.getElementById('kpi-vam-val').className = 'mono-metric text-lg font-bold text-red-400 truncate';
+                document.getElementById('kpi-vam-unit').textContent = '>42d';
+                document.getElementById('kpi-z4-sub').textContent = 'Z4/Z5 anuladas';
                 document.getElementById('card-z4-pace').textContent = 'ANULADO';
                 document.getElementById('card-z5-pace').textContent = 'ANULADO';
                 document.getElementById('card-vam-speed').textContent = 'Test 5m req.';
                 document.getElementById('vam-validity-badge').textContent = 'Caducado (>42d)';
+                document.getElementById('vam-validity-badge').className = 'shrink-0 px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-red-500/15 text-red-300 border border-red-500/30';
             }
 
-            const filtered = appState.categoryFilter === 'all' ? sum.list : sum.list.filter(w => w.category === appState.categoryFilter);
-            document.getElementById('workouts-count-badge').textContent = `${filtered.length} ses.`;
-            const listEl = document.getElementById('workouts-list');
-
-            if (!filtered.length) {
-                listEl.innerHTML = `<div class="text-xs text-slate-400 text-center py-8 bg-slate-950/60 rounded-xl border border-slate-800/80">Sin actividades en la semana ${appState.selectedWeekKey}.<br><span class="text-[10px] text-slate-500">Pulsa "Sync Intervals" o ".FIT" arriba para importar.</span></div>`;
-                document.getElementById('selected-workout-title').textContent = 'Sin sesión seleccionada';
-                document.getElementById('detail-z2-pace').textContent = '--:-- /km';
-                document.getElementById('detail-z2-seconds').textContent = '0s en Z2';
-                document.getElementById('detail-hr').textContent = '-- / -- ppm';
-                document.getElementById('detail-trimp').textContent = 'TRIMP: 0 pts';
-                document.getElementById('detail-peak5m').textContent = '--:-- /km';
-                document.getElementById('detail-cadence-drift').textContent = '-- spm';
-                return;
-            }
-
-            if (!appState.selectedWorkoutId || !filtered.some(w => w.id === appState.selectedWorkoutId)) {
-                appState.selectedWorkoutId = filtered[0].id;
-            }
-
-            const catBadge = c => c === 'run'
-                ? '<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-emerald-500/20 text-emerald-300">CARRERA</span>'
-                : (c === 'strength' ? '<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-sky-500/20 text-sky-300">FUERZA</span>'
-                : '<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-amber-500/20 text-amber-300">OTROS</span>');
-
-            listEl.innerHTML = filtered.map(w => {
-                const sel = w.id === appState.selectedWorkoutId;
-                const dStr = new Date(w.date).toLocaleDateString('es-ES', { weekday: 'short', day: '2-digit', month: 'short' });
-                return `
-                    <div onclick="appState.selectedWorkoutId='${w.id}';refreshDashboardUI();" class="cursor-pointer rounded-xl p-2.5 border transition ${sel ? 'bg-slate-800/95 border-emerald-500/60' : 'bg-slate-900/70 border-slate-800'}">
-                        <div class="flex items-start justify-between gap-1.5">
-                            <div class="min-w-0 flex-1">
-                                <div class="flex items-center gap-1.5">
-                                    ${catBadge(w.category)}
-                                    <span class="text-xs font-bold text-white truncate">${w.name}</span>
-                                </div>
-                                <p class="text-[10px] text-slate-400 font-mono mt-0.5">${dStr} • ${w.distanceKm > 0 ? `<strong class="text-emerald-300">${w.distanceKm.toFixed(2)} km</strong> • ` : ''}${formatDurationHMS(w.durationSec)}</p>
-                            </div>
-                            <div class="flex items-center gap-1 shrink-0">
-                                ${w.category === 'run' ? `<button onclick="openEditWorkoutDistanceModal('${w.id}', event)" class="text-[10px] font-semibold text-emerald-300 px-1.5 py-1 rounded bg-emerald-500/15 border border-emerald-500/30">✏️ km</button>` : ''}
-                                <button onclick="deleteSingleWorkout('${w.id}', event)" class="text-xs text-slate-400 hover:text-red-400 px-1.5 py-1 rounded bg-slate-950/60 border border-slate-800">🗑️</button>
-                            </div>
-                        </div>
-                        <div class="grid grid-cols-3 gap-1 mt-1.5 pt-1.5 border-t border-slate-800/80 text-[10px] font-mono">
-                            <span>Z2: <strong class="text-emerald-400">${w.z2PaceSec ? paceSecondsToString(w.z2PaceSec) : '--'}</strong></span>
-                            <span>FC: <strong class="text-red-300">${w.avgHr || '--'}</strong></span>
-                            <span>TRIMP: <strong class="text-amber-300">${w.trimp}</strong></span>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            const selW = filtered.find(w => w.id === appState.selectedWorkoutId);
-            if (selW) {
-                document.getElementById('selected-workout-title').textContent = `${selW.name}${selW.distanceKm > 0 ? ` (${selW.distanceKm.toFixed(2)} km)` : ''}`;
-                document.getElementById('detail-z2-pace').textContent = selW.z2PaceSec ? `${paceSecondsToString(selW.z2PaceSec)} /km` : '--:-- /km';
-                document.getElementById('detail-z2-seconds').textContent = `${formatDurationHMS(selW.z2Seconds || 0)} en Z2`;
-                document.getElementById('detail-hr').textContent = `${selW.avgHr || '--'} / ${selW.maxHr || '--'} ppm`;
-                document.getElementById('detail-trimp').textContent = `TRIMP: ${selW.trimp} pts`;
-                document.getElementById('detail-peak5m').textContent = selW.vamPaceSec ? `${paceSecondsToString(selW.vamPaceSec)} /km` : '--:-- /km';
-                document.getElementById('detail-cadence-drift').textContent = `${selW.cadenceDropSpm || 0} spm`;
-                document.getElementById('detail-cadence-status').textContent = selW.neuromuscularAlert ? '⚠️ Fatiga (>4 spm)' : 'Estable';
-                renderWorkoutOnMap(selW);
-            }
+            renderActivitiesList();
         }
 
         function refreshWellnessTabUI() {
@@ -2079,16 +2287,16 @@
             const l = diag.log;
             document.getElementById('auto-kpi-hrv-val').textContent = l?.hrvAvg ? `${l.hrvAvg} ms` : '-- ms';
             document.getElementById('auto-kpi-hrv-delta').textContent = diag.hasBaseline && l?.hrvAvg ? `${diag.deltaHrvPct >= 0 ? '+' : ''}${diag.deltaHrvPct}%` : 'Base';
-            document.getElementById('auto-kpi-hrv-range').textContent = `Rango: ${l?.hrvMin ? l.hrvMin + '-' + l.hrvMax : '--'} • Base: ${diag.baselineHrv || '--'}`;
+            document.getElementById('auto-kpi-hrv-range').textContent = `Base 4s: ${diag.baselineHrv || '--'} ms (±5%)`;
 
             document.getElementById('auto-kpi-rhr-val').textContent = l?.restingHr ? `${l.restingHr} ppm` : '-- ppm';
             document.getElementById('auto-kpi-rhr-delta').textContent = l?.restingHr ? `${diag.rhrDelta >= 0 ? '+' : ''}${diag.rhrDelta}` : '--';
             document.getElementById('auto-kpi-rhr-basal').textContent = `Vs Basal: ${appState.athlete.restingHr} ppm`;
 
             document.getElementById('auto-kpi-weight-val').textContent = l?.weightKg ? `${l.weightKg} kg` : '-- kg';
+            document.getElementById('auto-kpi-sleep-val').textContent = l?.sleepHours ? `${l.sleepHours} h` : '-- h';
             document.getElementById('auto-kpi-tsb-val').textContent = l?.tsb !== null && l?.tsb !== undefined ? `${l.tsb >= 0 ? '+' : ''}${l.tsb}` : '--';
             document.getElementById('auto-kpi-ctl-atl').textContent = `CTL: ${l?.ctl ?? '--'} • ATL: ${l?.atl ?? '--'}`;
-            document.getElementById('auto-kpi-sleep-val').textContent = l?.sleepHours ? `${l.sleepHours} h` : '-- h';
             document.getElementById('auto-kpi-trimp-hrv').textContent = diag.trimpToHrv || '--';
             document.getElementById('auto-kpi-physio-effort').textContent = `${diag.summary.physioEffort}/10`;
 
@@ -2096,7 +2304,7 @@
             const descList = [...appState.weeklyHistory].reverse();
             document.getElementById('weekly-history-count').textContent = `${descList.length} sem.`;
             if (!descList.length) {
-                listEl.innerHTML = `<div class="text-xs text-slate-400 text-center py-5 bg-slate-950/60 rounded-xl border border-slate-800/80">Sin semanas guardadas. Pulsa Sync Intervals.</div>`;
+                listEl.innerHTML = `<div class="text-xs text-slate-400 text-center py-5 bg-slate-950/60 rounded-xl border border-slate-800/80">Sin semanas guardadas. Pulsa Sync Intervals o guarda una semana manualmente.</div>`;
                 return;
             }
             listEl.innerHTML = descList.map(item => `
@@ -2112,7 +2320,10 @@
                             <span class="text-amber-300">TSB: ${item.tsb ?? '--'}</span>
                         </div>
                     </div>
-                    <button type="button" onclick="deleteWeeklyLogEntry('${item.weekKey}', event)" class="px-2 py-1.5 rounded-lg bg-red-500/15 text-red-300 border border-red-500/30 text-[11px] shrink-0">🗑️</button>
+                    <div class="flex items-center gap-1 shrink-0">
+                        <button type="button" onclick="editWeeklyLogEntry('${item.weekKey}', event)" class="px-2 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[11px]" title="Editar">✏️</button>
+                        <button type="button" onclick="deleteWeeklyLogEntry('${item.weekKey}', event)" class="px-2 py-1.5 rounded-lg bg-red-500/15 text-red-300 border border-red-500/30 text-[11px]" title="Borrar">🗑️</button>
+                    </div>
                 </div>
             `).join('');
         }
@@ -2122,17 +2333,18 @@
             ['dashboard', 'weekly', 'trends', 'aireport', 'settings'].forEach(t => {
                 document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName);
                 document.getElementById(`nav-${t}`).className = t === tabName
-                    ? 'nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-emerald-400 bg-emerald-500/10 font-semibold transition min-w-0'
-                    : 'nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-400 hover:text-slate-200 font-medium transition min-w-0';
+                    ? 'nav-btn flex-1 flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-emerald-400 bg-emerald-500/10 font-semibold transition min-w-0'
+                    : 'nav-btn flex-1 flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-slate-400 hover:text-slate-200 font-medium transition min-w-0';
             });
             document.getElementById('global-week-bar').classList.toggle('hidden', tabName === 'trends' || tabName === 'settings');
-            if (tabName === 'dashboard' && appState.leafletMap) setTimeout(() => appState.leafletMap.invalidateSize(), 120);
-            else if (tabName === 'weekly') refreshWellnessTabUI();
+            if (tabName === 'weekly') refreshWellnessTabUI();
             else if (tabName === 'trends') renderAllTrendCharts();
             else if (tabName === 'aireport') generateAndCopyAIReport(false);
         }
 
-        /* SETTINGS, BACKUP & MODALS */
+        /* ==========================================================================
+           SETTINGS, BACKUP, MODALS & INITIALIZATION
+           ========================================================================== */
         function loadAthleteSettings() {
             try {
                 let raw = localStorage.getItem(STORAGE_KEYS.ATHLETE);
@@ -2176,7 +2388,7 @@
                 await saveWorkoutToIDB(appState.workouts[i]);
             }
             refreshAllViews();
-            showToast('Variables guardadas y actividades recalculadas.', 'success');
+            showToast('Variables fisiológicas guardadas y sesiones recalculadas.', 'success');
         }
 
         function openEditWorkoutDistanceModal(id, event) {
@@ -2205,7 +2417,6 @@
             event.stopPropagation();
             await deleteWorkoutFromIDB(id);
             appState.workouts = appState.workouts.filter(w => w.id !== id);
-            if (appState.selectedWorkoutId === id) appState.selectedWorkoutId = null;
             refreshAllViews();
             showToast('Actividad eliminada.', 'info');
         }
@@ -2217,7 +2428,6 @@
             document.getElementById('modal-confirm-btn').onclick = async () => {
                 await clearAllWorkoutsFromIDB();
                 appState.workouts = [];
-                appState.selectedWorkoutId = null;
                 closeCustomModal();
                 refreshAllViews();
                 showToast('Base de datos vaciada.', 'info');
@@ -2231,7 +2441,7 @@
             const blob = new Blob([JSON.stringify({ version: APP_VERSION, athlete: appState.athlete, weeklyHistory: appState.weeklyHistory, workouts: appState.workouts }, null, 2)], { type: 'application/json' });
             const a = document.createElement('a');
             a.href = URL.createObjectURL(blob);
-            a.download = `runlab_v31_backup_${new Date().toISOString().slice(0, 10)}.json`;
+            a.download = `runlab_v32_backup_${new Date().toISOString().slice(0, 10)}.json`;
             document.body.appendChild(a); a.click(); a.remove();
             showToast('Backup .JSON exportado.', 'success');
         }
@@ -2267,7 +2477,7 @@
         }
 
         async function forceAppUpdateAntiCache() {
-            showToast('Limpiando caché y recargando v3.1...', 'info');
+            showToast('Limpiando caché y recargando v3.2...', 'info');
             try {
                 if ('serviceWorker' in navigator) {
                     for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister();
@@ -2276,7 +2486,7 @@
                     for (const k of await caches.keys()) await caches.delete(k);
                 }
             } catch (e) {}
-            setTimeout(() => { window.location.href = window.location.pathname + '?v=3.1_' + Date.now(); }, 300);
+            setTimeout(() => { window.location.href = window.location.pathname + '?v=3.2_' + Date.now(); }, 300);
         }
 
         function normalizeLegacyWorkout(w) {
@@ -2323,7 +2533,6 @@
             loadWeeklyHistory();
             updateWeekSelectorUI();
             populateManualOverrideFields();
-            initLeafletMap();
 
             try {
                 const all = await getAllWorkoutsFromIDB();
