@@ -7,7 +7,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="RunLab Pro">
     <meta name="theme-color" content="#0b0f17">
-    <title>RunLab Pro v3.2 — Intervals.icu, .FIT & Entrenador IA</title>
+    <title>RunLab Pro v3.3 — Método Luis del Águila, .FIT & Entrenador IA</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,7 +43,6 @@
         .leaflet-tile-pane { filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(90%); }
         .pb-safe { padding-bottom: calc(5.5rem + var(--safe-bottom)); }
         .bottom-nav-safe { padding-bottom: max(0.45rem, var(--safe-bottom)); }
-        /* Solid iOS Notch / Dynamic Island protected 2-row header (no backdrop blur) */
         .app-header {
             position: sticky;
             top: 0;
@@ -56,10 +55,10 @@
 </head>
 <body class="min-h-screen flex flex-col w-full max-w-[100vw] overflow-x-hidden selection:bg-emerald-500 selection:text-slate-950">
 
-    <!-- 2-ROW SOLID HEADER (iPHONE 13 390px OPTIMIZED, NO OVERLAP) -->
+    <!-- 2-ROW SOLID HEADER -->
     <header class="app-header px-3 pb-2.5 w-full">
         <div class="max-w-5xl mx-auto w-full">
-            <!-- ROW 1: BRAND + VERSION BADGE (LEFT) | DYNAMIC KARVONEN Z2 PILL (RIGHT) -->
+            <!-- ROW 1 -->
             <div class="flex items-center justify-between gap-2 w-full">
                 <div class="flex items-center gap-2 min-w-0">
                     <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-emerald-500 to-sky-400 flex items-center justify-center shadow-sm shrink-0">
@@ -67,16 +66,22 @@
                     </div>
                     <div class="flex items-center gap-1.5 min-w-0">
                         <h1 class="font-extrabold text-sm tracking-tight text-white truncate">RunLab <span class="text-emerald-400">Pro</span></h1>
-                        <span class="px-1.5 py-0.5 text-[10px] font-mono font-extrabold rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/50 shrink-0">v3.2</span>
+                        <span class="px-1.5 py-0.5 text-[10px] font-mono font-extrabold rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/50 shrink-0">v3.3</span>
                     </div>
                 </div>
-                <button onclick="switchTab('settings')" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-900 border border-slate-700/90 text-[10px] font-mono font-semibold text-slate-200 hover:border-emerald-500/50 transition shrink-0">
-                    <i class="ph-fill ph-heart text-red-400 text-[10px]"></i>
-                    <span id="header-z2-pill">Z2: 134-147 ppm</span>
-                </button>
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button id="header-lock-pill" onclick="switchTab('settings')" class="hidden inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-amber-950/90 border border-amber-500/50 text-[10px] font-mono font-bold text-amber-300 shrink-0" title="Modo retorno de lesión activo">
+                        <i class="ph-fill ph-lock-simple text-[10px]"></i>
+                        <span>Solo lectura</span>
+                    </button>
+                    <button onclick="switchTab('settings')" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-900 border border-slate-700/90 text-[10px] font-mono font-semibold text-slate-200 hover:border-emerald-500/50 transition shrink-0">
+                        <i class="ph-fill ph-heart text-red-400 text-[10px]"></i>
+                        <span id="header-z2-pill">UA: 134-147 ppm</span>
+                    </button>
+                </div>
             </div>
 
-            <!-- ROW 2: 2 COMPACT ACTION BUTTONS (38px HEIGHT, 8px GAP, FLEX 1.3 / 1) -->
+            <!-- ROW 2 -->
             <div class="flex items-center gap-2 mt-2 w-full">
                 <button onclick="syncIntervalsIcu()" id="header-icu-btn" style="flex: 1.3; height: 38px;" class="inline-flex items-center justify-center gap-1.5 bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] text-slate-950 font-extrabold text-xs px-3 rounded-xl shadow-md transition min-w-0">
                     <i class="ph-bold ph-arrows-clockwise text-sm shrink-0" id="header-icu-icon"></i>
@@ -91,13 +96,27 @@
         </div>
     </header>
 
-    <!-- 42-DAY ROLLING INTENSITY ALERT BANNER -->
-    <div id="vam-expired-banner" class="hidden bg-red-950/95 border-b border-red-500/40 px-3 py-2 w-full">
+    <!-- 180-DAY UAn CALIBRATION NOTICE BANNER (NON-DESTRUCTIVE, NEVER DELETES ZONES) -->
+    <div id="uan-expired-banner" class="hidden bg-amber-950/90 border-b border-amber-500/40 px-3 py-2 w-full">
         <div class="max-w-5xl mx-auto flex items-center gap-2 w-full">
-            <i class="ph-fill ph-warning-octagon text-red-400 text-base shrink-0"></i>
-            <p class="text-[11px] font-semibold text-red-200 leading-tight">
-                Datos de intensidad caducados. Se recomienda test VAM de 5 min. <span class="text-red-300/85 font-normal">Z4 y Z5 anuladas.</span>
+            <i class="ph-fill ph-clock-countdown text-amber-400 text-base shrink-0"></i>
+            <p id="uan-expired-banner-text" class="text-[11px] font-semibold text-amber-200 leading-tight">
+                UAn / FCU marcado como estimado/caducado (>180 días). Las zonas siguen activas; marca un Test de 30 min o Competición cuando estés listo.
             </p>
+        </div>
+    </div>
+
+    <!-- PENDING UAn CANDIDATE CONFIRMATION BANNER -->
+    <div id="uan-proposal-banner" class="hidden bg-sky-950/95 border-b border-sky-500/50 px-3 py-2.5 w-full">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2 w-full">
+            <div class="flex items-start gap-2 min-w-0">
+                <i class="ph-fill ph-sparkle text-sky-400 text-base shrink-0 mt-0.5"></i>
+                <p id="uan-proposal-text" class="text-[11px] text-sky-100 leading-snug"></p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button onclick="confirmUanProposal()" class="px-2.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-[10px] transition">Confirmar UAn</button>
+                <button onclick="dismissUanProposal()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-[10px] transition">Descartar</button>
+            </div>
         </div>
     </div>
 
@@ -111,7 +130,7 @@
             </button>
             <div class="flex flex-col items-center min-w-0 flex-1">
                 <div class="flex items-center gap-1.5">
-                    <span id="global-week-label" class="font-mono text-xs sm:text-sm font-bold text-white">Semana 2026-W48</span>
+                    <span id="global-week-label" class="font-mono text-xs sm:text-sm font-bold text-white">Semana 2026-W52</span>
                     <span id="global-week-current-badge" class="px-1.5 py-0.5 text-[9px] font-mono font-bold rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">ACTUAL</span>
                 </div>
                 <span id="global-week-dates" class="text-[10px] font-mono text-slate-400 truncate">--</span>
@@ -152,10 +171,10 @@
                     </div>
                 </div>
 
-                <!-- KPI 2: EFICIENCIA Z2 KARVONEN -->
+                <!-- KPI 2: UMBRAL AERÓBICO (UA · DERIVA) -->
                 <div class="bg-panel border border-slate-800/90 rounded-xl p-2.5 min-w-0">
                     <div class="flex items-center justify-between text-slate-300 text-[10px] font-semibold uppercase mb-0.5">
-                        <span class="truncate">Eficiencia Z2</span>
+                        <span class="truncate">UA (Deriva ≤5%)</span>
                         <i class="ph-duotone ph-heartbeat text-emerald-400 text-sm shrink-0"></i>
                     </div>
                     <div class="flex items-baseline gap-1">
@@ -164,7 +183,7 @@
                     </div>
                     <div class="mt-1 flex items-center justify-between text-[10px] gap-1">
                         <span id="kpi-z2-range-label" class="font-mono text-emerald-300/90 truncate">134-147 ppm</span>
-                        <span class="text-slate-400 shrink-0">Sin ±10'</span>
+                        <span id="kpi-ua-source-badge" class="text-slate-400 font-mono shrink-0">Base</span>
                     </div>
                 </div>
 
@@ -184,59 +203,61 @@
                     </div>
                 </div>
 
-                <!-- KPI 4: VAM 5-6 MIN & Z4/Z5 -->
+                <!-- KPI 4: UMBRAL ANAERÓBICO (UAn / FCU · 180d) -->
                 <div class="bg-panel border border-sky-500/30 rounded-xl p-2.5 min-w-0">
                     <div class="flex items-center justify-between text-sky-300 text-[10px] font-semibold uppercase mb-0.5">
-                        <span class="truncate">VAM (5-6 min)</span>
+                        <span class="truncate">UAn / FCU (180d)</span>
                         <i class="ph-duotone ph-speedometer text-sky-400 text-sm shrink-0"></i>
                     </div>
                     <div class="flex items-baseline gap-1">
-                        <span id="kpi-vam-val" class="mono-metric text-lg font-bold text-red-400 truncate">CADUC.</span>
-                        <span id="kpi-vam-unit" class="text-[10px] text-slate-400 font-mono shrink-0">>42d</span>
+                        <span id="kpi-uan-val" class="mono-metric text-lg font-bold text-sky-400 truncate">--:--</span>
+                        <span id="kpi-uan-unit" class="text-[10px] text-slate-400 font-mono shrink-0">/km</span>
                     </div>
                     <div class="mt-1 flex items-center justify-between text-[10px] gap-1">
-                        <span id="kpi-z4-sub" class="text-slate-400 font-mono truncate">Z4/Z5 anuladas</span>
+                        <span id="kpi-uan-sub" class="text-slate-400 font-mono truncate">Sin calibrar</span>
                     </div>
                 </div>
             </div>
 
-            <!-- ACTIVE ZONES SUMMARY -->
+            <!-- ACTIVE ZONES SUMMARY (LUIS DEL ÁGUILA: UA + UAn / FCU) -->
             <div class="bg-panel border border-slate-800 rounded-xl p-3 w-full">
                 <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-800">
                     <h3 class="text-xs font-bold text-white flex items-center gap-1.5 truncate">
                         <i class="ph-fill ph-speedometer text-sky-400 text-sm"></i>
-                        Zonas Activas (Basal <span id="zone-header-basal" class="font-mono text-emerald-400">57</span> / Máx <span id="zone-header-max" class="font-mono text-red-400">185</span>)
+                        Umbrales Activos (Basal <span id="zone-header-basal" class="font-mono text-emerald-400">57</span> / Máx <span id="zone-header-max" class="font-mono text-red-400">185</span>)
                     </h3>
-                    <div id="vam-validity-badge" class="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-red-500/15 text-red-300 border border-red-500/30">Caducado</div>
+                    <div id="uan-validity-badge" class="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">Estimado</div>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-2">
-                    <div class="bg-slate-900/90 border border-emerald-500/30 rounded-lg p-2 flex items-center justify-between">
-                        <div>
-                            <span class="text-[10px] font-bold uppercase text-emerald-400 block">Z2 • Karvonen (60-70%)</span>
-                            <span id="card-z2-hr" class="mono-metric text-xs font-bold text-white">134 - 147 ppm</span>
+                    <div class="bg-slate-900/90 border border-emerald-500/30 rounded-lg p-2 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <span class="text-[10px] font-bold uppercase text-emerald-400 block truncate">UA • Umbral Aeróbico</span>
+                            <span id="card-ua-hr" class="mono-metric text-xs font-bold text-white">134 - 147 ppm</span>
+                            <span id="card-ua-meta" class="block text-[9px] text-slate-400 font-mono truncate">Karvonen base</span>
                         </div>
-                        <span id="card-z2-pace" class="mono-metric text-sm font-bold text-emerald-400">--:-- /km</span>
+                        <span id="card-ua-pace" class="mono-metric text-sm font-bold text-emerald-400 shrink-0">--:-- /km</span>
                     </div>
-                    <div class="bg-slate-900/90 border border-amber-500/30 rounded-lg p-2 flex items-center justify-between">
-                        <div>
-                            <span class="text-[10px] font-bold uppercase text-amber-400 block">Z4 • Umbral (80-85% VAM)</span>
-                            <span id="card-z4-hr" class="mono-metric text-xs text-slate-300">159-170 ppm</span>
+                    <div class="bg-slate-900/90 border border-amber-500/30 rounded-lg p-2 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <span class="text-[10px] font-bold uppercase text-amber-400 block truncate">Zona Gris / Tempo</span>
+                            <span id="card-tempo-hr" class="mono-metric text-xs text-slate-300">148 - 164 ppm</span>
+                            <span class="block text-[9px] text-slate-400 font-mono truncate">Entre UA y UAn</span>
                         </div>
-                        <span id="card-z4-pace" class="mono-metric text-sm font-bold text-amber-300">ANULADO</span>
+                        <span id="card-tempo-pace" class="mono-metric text-sm font-bold text-amber-300 shrink-0">--:--</span>
                     </div>
-                    <div class="bg-slate-900/90 border border-red-500/30 rounded-lg p-2 flex items-center justify-between">
-                        <div>
-                            <span class="text-[10px] font-bold uppercase text-red-400 block">Z5 • VO2máx (90-100% VAM)</span>
-                            <span id="card-vam-speed" class="mono-metric text-xs text-sky-300">Test 5m req.</span>
+                    <div class="bg-slate-900/90 border border-red-500/30 rounded-lg p-2 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <span class="text-[10px] font-bold uppercase text-red-400 block truncate">UAn / FCU • Umbral Anaer.</span>
+                            <span id="card-uan-hr" class="mono-metric text-xs font-bold text-white">~165 ppm</span>
+                            <span id="card-uan-meta" class="block text-[9px] text-sky-300 font-mono truncate">Test 30m / Comp.</span>
                         </div>
-                        <span id="card-z5-pace" class="mono-metric text-sm font-bold text-red-300">ANULADO</span>
+                        <span id="card-uan-pace" class="mono-metric text-sm font-bold text-red-300 shrink-0">--:-- /km</span>
                     </div>
                 </div>
             </div>
 
-            <!-- ACTIVITIES CARD WITH SEGMENTED SWITCH: [ SEMANA ACTUAL | HISTÓRICO COMPLETO ] -->
+            <!-- ACTIVITIES CARD WITH SEGMENTED SWITCH -->
             <div class="bg-panel border border-slate-800 rounded-xl p-3 w-full">
-                <!-- SEGMENTED HEADER -->
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-slate-800">
                     <div class="flex items-center justify-between gap-2">
                         <h3 class="text-xs font-bold text-white flex items-center gap-1.5">
@@ -245,7 +266,6 @@
                         </h3>
                         <span id="activities-summary-pill" class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">0 ses. • 0.00 km</span>
                     </div>
-                    <!-- SEGMENTED CONTROL -->
                     <div class="grid grid-cols-2 gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800 w-full sm:w-auto">
                         <button onclick="setActivityViewMode('week')" id="seg-btn-week" class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-emerald-500 text-slate-950 transition">
                             Semana actual
@@ -256,7 +276,7 @@
                     </div>
                 </div>
 
-                <!-- QUICK FILTER CHIPS (SHOWN IN HISTÓRICO COMPLETO) -->
+                <!-- QUICK FILTER CHIPS -->
                 <div id="history-filter-bar" class="hidden flex items-center gap-1.5 pt-2.5 pb-1 overflow-x-auto">
                     <button onclick="setHistoryFilter('all')" id="hfilter-all" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-500 text-slate-950 transition shrink-0">Todas</button>
                     <button onclick="setHistoryFilter('run')" id="hfilter-run" class="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-800 text-slate-300 transition shrink-0">Carrera</button>
@@ -277,7 +297,7 @@
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-slate-800">
                     <div>
                         <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30">Intervals.icu Wellness + Plews/Buchheit</span>
-                        <h2 class="text-sm sm:text-base font-bold text-white mt-1">Wellness Autonómico (<span id="wellness-week-label" class="text-emerald-400 font-mono">2026-W48</span>)</h2>
+                        <h2 class="text-sm sm:text-base font-bold text-white mt-1">Wellness Autonómico (<span id="wellness-week-label" class="text-emerald-400 font-mono">2026-W52</span>)</h2>
                     </div>
                     <div id="autonomic-semaphore-badge" class="self-start sm:self-auto px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 flex items-center gap-1.5 shrink-0">
                         <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
@@ -422,10 +442,10 @@
                 </button>
             </div>
 
-            <!-- 1. Z2 -->
+            <!-- 1. UA / Z2 -->
             <div class="bg-panel border border-slate-800 rounded-xl p-3.5 w-full">
                 <div class="flex items-center justify-between gap-1.5 pb-2 border-b border-slate-800 flex-wrap">
-                    <h3 class="text-xs font-bold text-white flex items-center gap-1.5"><i class="ph-bold ph-chart-line-up text-emerald-400"></i> 1. Evolución Semanal en Z2 (min/km)</h3>
+                    <h3 class="text-xs font-bold text-white flex items-center gap-1.5"><i class="ph-bold ph-chart-line-up text-emerald-400"></i> 1. Evolución Semanal en UA / Z2 (min/km)</h3>
                     <span id="z2-trend-badge" class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">--</span>
                 </div>
                 <div id="svg-chart-z2" class="w-full pt-2"></div>
@@ -458,7 +478,7 @@
                 <div id="svg-chart-pmc" class="w-full pt-2"></div>
             </div>
 
-            <!-- 5. RATIO DE COSTE AUTONÓMICO (TRIMP / VFC) Y ESFUERZO FISIOLÓGICO (1-10) -->
+            <!-- 5. RATIO COSTE -->
             <div class="bg-panel border border-slate-800 rounded-xl p-3.5 w-full">
                 <div class="flex items-center justify-between gap-1.5 pb-2 border-b border-slate-800 flex-wrap">
                     <h3 class="text-xs font-bold text-white flex items-center gap-1.5"><i class="ph-bold ph-fire text-amber-400"></i> 5. Ratio Coste (TRIMP/VFC) y Esfuerzo (1-10)</h3>
@@ -487,15 +507,14 @@
         </section>
 
         <!-- ==================================================================
-             TAB 4: REPORTE IA + PROMPT DE ACTUALIZACIÓN PARA ENTRENADOR IA (v3.2)
+             TAB 4: REPORTE IA + PROMPT DE ACTUALIZACIÓN PARA ENTRENADOR IA (v3.3)
              ================================================================== -->
         <section id="tab-aireport" class="hidden space-y-4 w-full">
-            <!-- BLOCK 1: REPORTE SEMANAL PARA ENTRENADOR IA -->
             <div class="bg-panel border border-slate-800 rounded-xl p-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3 border-b border-slate-800">
                     <div>
                         <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-sky-500/15 text-sky-300">Bloque 1 • Envío Semanal</span>
-                        <h2 class="text-base font-bold text-white mt-1">Reporte Semanal (<span id="report-week-title" class="text-emerald-400 font-mono">2026-W48</span>)</h2>
+                        <h2 class="text-base font-bold text-white mt-1">Reporte Semanal (<span id="report-week-title" class="text-emerald-400 font-mono">2026-W52</span>)</h2>
                     </div>
                     <button onclick="generateAndCopyAIReport(true)" class="w-full sm:w-auto flex items-center justify-center gap-1.5 bg-gradient-to-r from-emerald-500 to-sky-400 text-slate-950 font-extrabold text-xs px-4 py-2.5 rounded-xl shadow-md active:scale-95 transition">
                         <i class="ph-bold ph-copy text-base"></i>
@@ -521,13 +540,12 @@
                 <textarea id="ai-report-textarea" readonly rows="18" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 font-mono text-[11px] text-slate-200 leading-relaxed focus:outline-none"></textarea>
             </div>
 
-            <!-- BLOCK 2 (NEW): PROMPT DE ACTUALIZACIÓN PARA ENTRENADOR IA (v3.2) -->
             <div class="bg-panel border border-emerald-500/40 rounded-xl p-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3 border-b border-slate-800">
                     <div>
                         <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">Bloque 2 • Contexto de Sistema</span>
-                        <h2 class="text-base font-bold text-white mt-1">Prompt de Actualización para tu Entrenador IA (v3.2)</h2>
-                        <p class="text-[11px] text-slate-400 mt-0.5">Pégalo en el chat de tu entrenador IA cuando actualices la app para que entienda las nuevas métricas y reglas.</p>
+                        <h2 class="text-base font-bold text-white mt-1">Prompt de Actualización para tu Entrenador IA (v3.3)</h2>
+                        <p class="text-[11px] text-slate-400 mt-0.5">Pégalo en el chat de tu entrenador IA para sincronizar el método Luis del Águila (UA por deriva y UAn por Test 30 min / Competición).</p>
                     </div>
                     <button onclick="copyAIUpdatePrompt()" id="btn-copy-update-prompt" class="w-full sm:w-auto shrink-0 flex items-center justify-center gap-1.5 bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs px-4 py-2.5 rounded-xl shadow-md active:scale-95 transition">
                         <i class="ph-bold ph-sparkle text-base"></i>
@@ -540,7 +558,7 @@
         </section>
 
         <!-- ==================================================================
-             TAB 5: AJUSTES v3.2
+             TAB 5: AJUSTES v3.3
              ================================================================== -->
         <section id="tab-settings" class="hidden space-y-4 w-full">
             <!-- INTERVALS.ICU API v1 CARD -->
@@ -588,14 +606,14 @@
                 </div>
             </div>
 
-            <!-- ATHLETE PHYSIOLOGY SETTINGS -->
+            <!-- ATHLETE PHYSIOLOGY & THRESHOLD CALIBRATION SETTINGS -->
             <div class="bg-panel border border-slate-800 rounded-xl p-4">
                 <div class="flex items-center justify-between pb-3 border-b border-slate-800">
                     <div>
-                        <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">Fisiología Dinámica</span>
-                        <h2 class="text-base font-bold text-white mt-1">Variables del Atleta</h2>
+                        <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">Método Luis del Águila</span>
+                        <h2 class="text-base font-bold text-white mt-1">Variables y Calibración de Umbrales</h2>
                     </div>
-                    <span class="px-2 py-1 text-xs font-mono font-bold rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">v3.2</span>
+                    <span class="px-2 py-1 text-xs font-mono font-bold rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">v3.3</span>
                 </div>
 
                 <form onsubmit="saveAthleteSettings(event)" class="mt-3.5 space-y-3.5">
@@ -610,9 +628,23 @@
                         </div>
                     </div>
 
+                    <!-- GLOBAL INJURY RETURN / READ-ONLY LOCK -->
+                    <div class="bg-amber-950/30 border border-amber-500/40 rounded-xl p-3 flex items-start justify-between gap-3">
+                        <div>
+                            <label for="setting-recalibration-lock" class="text-xs font-bold text-amber-300 flex items-center gap-1.5 cursor-pointer">
+                                <i class="ph-fill ph-lock-simple"></i>
+                                Bloqueo Retorno de Lesión (Solo lectura / No recalibrar)
+                            </label>
+                            <p class="text-[11px] text-slate-300 mt-0.5 leading-snug">
+                                Actívalo tras lesión o molestias para evitar que el ruido de las primeras semanas modifique tus umbrales UA o UAn automáticamente.
+                            </p>
+                        </div>
+                        <input id="setting-recalibration-lock" type="checkbox" class="mt-1 w-5 h-5 accent-amber-400 shrink-0 cursor-pointer">
+                    </div>
+
                     <div class="bg-slate-950 border border-emerald-500/30 rounded-xl p-3 flex items-center justify-between gap-2">
                         <div>
-                            <span class="text-[10px] font-mono uppercase text-emerald-400">Karvonen Z2 (60-70% FCR)</span>
+                            <span class="text-[10px] font-mono uppercase text-emerald-400">Referencia Base Karvonen Z2 (60-70% FCR)</span>
                             <p id="settings-karvonen-explanation" class="text-[11px] text-slate-300 font-mono">FCR = 128 ppm</p>
                         </div>
                         <p id="settings-karvonen-preview" class="mono-metric text-base font-extrabold text-white">134 - 147 ppm</p>
@@ -630,7 +662,7 @@
                 <div class="bg-panel border border-slate-800 rounded-xl p-4 flex flex-col justify-between">
                     <div>
                         <h3 class="text-sm font-bold text-white">Backup Local (.JSON)</h3>
-                        <p class="text-[11px] text-slate-400 mt-1">Exporta o restaura actividades, ajustes e historial de wellness.</p>
+                        <p class="text-[11px] text-slate-400 mt-1">Exporta o restaura actividades, ajustes, umbrales e historial de wellness.</p>
                     </div>
                     <div class="grid grid-cols-2 gap-2 mt-3">
                         <button onclick="exportDatabaseBackup()" class="flex items-center justify-center gap-1.5 bg-sky-500 hover:bg-sky-400 active:scale-95 text-slate-950 font-bold text-xs py-2.5 px-3 rounded-lg transition">
@@ -671,7 +703,7 @@
             <div class="p-3 border-b border-slate-800 flex items-center justify-between gap-2">
                 <div class="min-w-0">
                     <h3 id="map-modal-title" class="text-sm font-bold text-white truncate">Mapa GPS de Sesión</h3>
-                    <p id="map-modal-subtitle" class="text-[10px] text-slate-400 truncate">Verde: Núcleo Z2 evaluado • Gris punteado: ±10m cal/enf descartados.</p>
+                    <p id="map-modal-subtitle" class="text-[10px] text-slate-400 truncate">Verde: Bloque principal evaluado • Gris punteado: Calentamiento/enfriamiento.</p>
                 </div>
                 <button onclick="closeMapModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center shrink-0" aria-label="Cerrar mapa">
                     <i class="ph-bold ph-x text-base"></i>
@@ -680,9 +712,9 @@
             <div id="map-container" class="w-full h-64 sm:h-80 relative z-10 bg-slate-950"></div>
             <div class="p-3 bg-slate-900/80 border-t border-slate-800 grid grid-cols-2 sm:grid-cols-4 gap-2">
                 <div class="bg-slate-950/80 p-2 rounded-lg border border-slate-800/80 min-w-0">
-                    <p class="text-[9px] text-slate-400 uppercase truncate">Ritmo Z2 (Sin ±10m)</p>
-                    <p id="detail-z2-pace" class="mono-metric text-xs font-bold text-emerald-400 mt-0.5">--:-- /km</p>
-                    <p id="detail-z2-seconds" class="text-[9px] text-slate-400 font-mono truncate">0s en Z2</p>
+                    <p class="text-[9px] text-slate-400 uppercase truncate">Deriva Aeróbica (UA)</p>
+                    <p id="detail-drift-val" class="mono-metric text-xs font-bold text-emerald-400 mt-0.5">--%</p>
+                    <p id="detail-drift-status" class="text-[9px] text-slate-400 font-mono truncate">--</p>
                 </div>
                 <div class="bg-slate-950/80 p-2 rounded-lg border border-slate-800/80 min-w-0">
                     <p class="text-[9px] text-slate-400 uppercase truncate">FC Media / Máx</p>
@@ -690,9 +722,9 @@
                     <p id="detail-trimp" class="text-[9px] text-amber-300 font-mono truncate">TRIMP: -- pts</p>
                 </div>
                 <div class="bg-slate-950/80 p-2 rounded-lg border border-slate-800/80 min-w-0">
-                    <p class="text-[9px] text-slate-400 uppercase truncate">Pico 5 Min (VAM)</p>
-                    <p id="detail-peak5m" class="mono-metric text-xs font-bold text-sky-400 mt-0.5">--:-- /km</p>
-                    <p id="detail-peak5m-sub" class="text-[9px] text-slate-400 font-mono truncate">Ventana 42d</p>
+                    <p class="text-[9px] text-slate-400 uppercase truncate">Etiqueta / UAn</p>
+                    <p id="detail-uan-info" class="mono-metric text-xs font-bold text-sky-400 mt-0.5">Normal</p>
+                    <p id="detail-uan-sub" class="text-[9px] text-slate-400 font-mono truncate">--</p>
                 </div>
                 <div class="bg-slate-950/80 p-2 rounded-lg border border-slate-800/80 min-w-0">
                     <p class="text-[9px] text-slate-400 uppercase truncate">Caída Cadencia</p>
@@ -703,13 +735,30 @@
         </div>
     </div>
 
-    <!-- CUSTOM CONFIRM / EDIT MODAL -->
+    <!-- CUSTOM CONFIRM / EDIT WORKOUT MODAL -->
     <div id="custom-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-panel border border-slate-700 rounded-2xl max-w-sm w-full p-4 shadow-2xl space-y-3">
             <h3 id="modal-title" class="text-sm font-bold text-white">Confirmar</h3>
             <p id="modal-desc" class="text-[11px] text-slate-400">Detalle de la acción.</p>
-            <div id="modal-input-wrapper" class="hidden">
-                <input id="modal-distance-input" type="number" step="0.01" min="0" max="250" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-base font-mono font-bold text-white">
+            <div id="modal-input-wrapper" class="hidden space-y-2.5">
+                <div>
+                    <label for="modal-distance-input" class="block text-[10px] font-bold uppercase text-slate-300 mb-1">Distancia (km)</label>
+                    <input id="modal-distance-input" type="number" step="0.01" min="0" max="250" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-base font-mono font-bold text-white">
+                </div>
+                <div>
+                    <label for="modal-session-tag" class="block text-[10px] font-bold uppercase text-sky-300 mb-1">Tipo de sesión (Calibración Luis del Águila)</label>
+                    <select id="modal-session-tag" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs font-semibold text-white">
+                        <option value="normal">Entrenamiento Normal (evalúa UA por deriva)</option>
+                        <option value="test30">Test de 30 min (calcula UAn últimos 20 min)</option>
+                        <option value="race">Competición (referencia UAn, nunca UA)</option>
+                    </select>
+                </div>
+                <label class="flex items-start gap-2 bg-amber-950/30 border border-amber-500/30 rounded-lg p-2 cursor-pointer">
+                    <input id="modal-no-recalibrate" type="checkbox" class="mt-0.5 accent-amber-400">
+                    <span class="text-[11px] text-amber-200 leading-tight">
+                        <strong>Solo lectura / No recalibrar</strong> (retorno de lesión, molestias o ruido).
+                    </span>
+                </label>
             </div>
             <div class="flex items-center justify-end gap-2 pt-1">
                 <button onclick="closeCustomModal()" class="px-3 py-1.5 rounded-lg bg-slate-800 text-xs font-semibold text-slate-300">Cancelar</button>
@@ -721,7 +770,7 @@
     <!-- TOAST CONTAINER -->
     <div id="toast-container" class="fixed top-20 right-3 left-3 sm:left-auto sm:w-80 z-50 pointer-events-none flex flex-col gap-1.5"></div>
 
-    <!-- BOTTOM NAVIGATION BAR (5 WELL-SPACED 2-LINE TABS FOR 390px) -->
+    <!-- BOTTOM NAVIGATION BAR -->
     <nav class="fixed bottom-0 inset-x-0 z-40 bg-obsidian border-t border-slate-800/90 bottom-nav-safe w-full">
         <div class="max-w-lg mx-auto flex items-stretch gap-0.5 px-1 pt-1.5">
             <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn flex-1 flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-emerald-400 bg-emerald-500/10 font-semibold transition min-w-0">
@@ -742,34 +791,36 @@
             </button>
             <button onclick="switchTab('settings')" id="nav-settings" class="nav-btn flex-1 flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-slate-400 hover:text-slate-200 font-medium transition min-w-0">
                 <i class="ph-bold ph-sliders-horizontal text-base"></i>
-                <span class="text-[10px] leading-[1.15] text-center mt-0.5">Ajustes<br>v3.2</span>
+                <span class="text-[10px] leading-[1.15] text-center mt-0.5">Ajustes<br>v3.3</span>
             </button>
         </div>
     </nav>
 
     <script>
         /* ==========================================================================
-           RUNLAB PRO v3.2 — STATE, STORAGE & ISO CALENDAR WEEK ENGINE
+           RUNLAB PRO v3.3 — MÉTODO LUIS DEL ÁGUILA (UA DERIVA + UAn TEST 30M/COMP)
            ========================================================================== */
-        const APP_VERSION = '3.2';
+        const APP_VERSION = '3.3';
+        const UAN_VALIDITY_DAYS = 180;
         const STORAGE_KEYS = {
-            ATHLETE: 'runlab_athlete_v32',
-            ICU: 'runlab_icu_v32',
-            WEEKLY_HISTORY: 'runlab_weekly_history_v32',
-            LEGACY_ATHLETE: ['runlab_athlete_v31', 'runlab_athlete_v3', 'runlab_settings_v27'],
-            LEGACY_ICU: ['runlab_icu_v31'],
-            LEGACY_WEEKLY: ['runlab_weekly_history_v31']
+            ATHLETE: 'runlab_athlete_v33',
+            ICU: 'runlab_icu_v33',
+            WEEKLY_HISTORY: 'runlab_weekly_history_v33',
+            LEGACY_ATHLETE: ['runlab_athlete_v32', 'runlab_athlete_v31', 'runlab_athlete_v3', 'runlab_settings_v27'],
+            LEGACY_ICU: ['runlab_icu_v32', 'runlab_icu_v31'],
+            LEGACY_WEEKLY: ['runlab_weekly_history_v32', 'runlab_weekly_history_v31']
         };
         const IDB_CONFIG = { NAME: 'RunLabProDB', VERSION: 1, STORE_WORKOUTS: 'workouts' };
 
         let appState = {
-            athlete: { maxHr: 185, restingHr: 57 },
+            athlete: { maxHr: 185, restingHr: 57, recalibrationLock: false },
             icu: { athleteId: '0', apiKey: '', athleteName: '', lastSync: '' },
             weeklyHistory: [],
             workouts: [],
+            pendingUanProposal: null, // { workoutId, suggestedTag, fcuHr, uanPaceSec, reason, name }
             selectedWeekKey: '',
-            activityViewMode: 'week',   // 'week' | 'history'
-            historyFilter: 'all',       // 'all' | 'run' | 'strength' | 'other'
+            activityViewMode: 'week',
+            historyFilter: 'all',
             activeTab: 'dashboard',
             trendsDemoMode: false,
             leafletMap: null,
@@ -779,13 +830,13 @@
         function setupPWA() {
             try {
                 const manifest = {
-                    name: "RunLab Pro v3.2",
-                    short_name: "RunLab v3.2",
+                    name: "RunLab Pro v3.3",
+                    short_name: "RunLab v3.3",
                     start_url: "./index.html",
                     display: "standalone",
                     background_color: "#0b0f17",
                     theme_color: "#0b0f17",
-                    icons: [{ src: "https://placehold.co/192x192/10b981/0b0f17.png?text=RL32", sizes: "192x192", type: "image/png" }]
+                    icons: [{ src: "https://placehold.co/192x192/10b981/0b0f17.png?text=RL33", sizes: "192x192", type: "image/png" }]
                 };
                 const link = document.createElement('link');
                 link.rel = 'manifest';
@@ -906,7 +957,7 @@
         }
 
         /* ==========================================================================
-           SPORTS SCIENCE ENGINE (KARVONEN Z2, BANISTER TRIMP, VAM 42D, CADENCE DROP)
+           SPORTS SCIENCE ENGINE — LUIS DEL ÁGUILA (UA DERIVA + UAn TEST 30M/COMP)
            ========================================================================== */
         function getKarvonenZones(maxHr = appState.athlete.maxHr, restingHr = appState.athlete.restingHr) {
             const hrr = Math.max(20, maxHr - restingHr);
@@ -957,6 +1008,11 @@
             const { z2Min, z2Max } = getKarvonenZones(maxHr, restingHr);
             const recs = workout.records || [];
             const isRun = workout.category === 'run';
+            const sessionTag = workout.sessionTag || 'normal'; // 'normal' | 'test30' | 'race'
+            const noRecalibrate = Boolean(workout.noRecalibrate);
+
+            // Preserve any legacy 6-min VAM data strictly as read-only (never used in calculations)
+            const legacyVamPaceSec = workout.legacyVamPaceSec ?? workout.vamPaceSec ?? null;
 
             let avgHr = workout.avgHr || 0;
             let peakHr = workout.maxHr || 0;
@@ -977,7 +1033,26 @@
             }
 
             const trimp = computeBanisterTrimp(durationSec, avgHr, maxHr, restingHr);
-            let z2PaceSec = null, z2Seconds = 0, vamPaceSec = null, cadenceDropSpm = 0, neuromuscularAlert = false;
+            let z2PaceSec = null, z2Seconds = 0, cadenceDropSpm = 0, neuromuscularAlert = false;
+
+            // UA Aerobic Drift (Pa:Hr) & Eligibility
+            let uaAnalysis = {
+                eligible: false,
+                reason: isRun ? 'Sin telemetría suficiente' : 'No es carrera',
+                driftPct: null,
+                status: 'ineligible', // 'solid' | 'limit' | 'overload' | 'ineligible'
+                candidateHr: null,
+                candidatePaceSec: null
+            };
+
+            // UAn / FCU Metrics (Test 30 min or Race) + Auto-detection candidate
+            let uanMetrics = {
+                fcuHr: null,
+                uanPaceSec: null,
+                source: null, // 'test30' | 'race'
+                confidence: null // 'Alta' | 'Media (estimado)'
+            };
+            let uanAutoCandidate = null;
 
             if (isRun && recs.length > 5) {
                 const startT = recs[0].t, endT = recs[recs.length - 1].t;
@@ -988,9 +1063,15 @@
                 let z2SpeedSum = 0, z2SecAcc = 0;
                 const allCads = [];
 
+                // Core block stats for UA Drift & Eligibility
+                const mainBlockStart = startT + 600; // Exclude 10 min warm-up for drift
+                let mainTotalSec = 0, slowOrPauseSec = 0, elevGainM = 0, prevAlt = null;
+                const mainPoints = [];
+
                 for (let i = 0; i < recs.length; i++) {
                     const r = recs[i];
                     const dt = i > 0 ? Math.max(1, Math.min(30, r.t - recs[i - 1].t)) : 1;
+
                     if (r.t >= coreStart && r.t <= coreEnd) {
                         if (r.hr >= z2Min && r.hr <= z2Max && r.speed > 1.1) {
                             z2SpeedSum += r.speed * dt;
@@ -998,38 +1079,128 @@
                         }
                     }
                     if (r.speed > 1.5 && r.cad > 120) allCads.push(r.cad);
-                }
-                z2Seconds = Math.round(z2SecAcc);
-                if (z2Seconds >= 20) z2PaceSec = Math.round(1000 / (z2SpeedSum / z2SecAcc));
 
-                // 5-6 min VAM Peak Detector (300s rolling window)
-                let best5mSpd = 0, best5mHr = 0, sIdx = 0, wDist = 0, wHr = 0, wTime = 0;
-                for (let eIdx = 0; eIdx < recs.length; eIdx++) {
-                    const dtE = eIdx > 0 ? Math.max(1, Math.min(30, recs[eIdx].t - recs[eIdx - 1].t)) : 1;
-                    wDist += (recs[eIdx].speed || 0) * dtE;
-                    wHr += (recs[eIdx].hr || 0) * dtE;
-                    wTime += dtE;
-                    while (recs[eIdx].t - recs[sIdx].t > 315 && sIdx < eIdx) {
-                        const dtS = sIdx > 0 ? Math.max(1, Math.min(30, recs[sIdx].t - recs[sIdx - 1].t)) : 1;
-                        wDist -= (recs[sIdx].speed || 0) * dtS;
-                        wHr -= (recs[sIdx].hr || 0) * dtS;
-                        wTime -= dtS;
-                        sIdx++;
-                    }
-                    const winSpan = recs[eIdx].t - recs[sIdx].t;
-                    if (winSpan >= 290 && winSpan <= 370 && wTime > 0) {
-                        const candSpd = wDist / wTime, candHr = wHr / wTime;
-                        if (candSpd > best5mSpd) {
-                            best5mSpd = candSpd;
-                            best5mHr = Math.round(candHr);
+                    if (r.t >= mainBlockStart) {
+                        mainTotalSec += dt;
+                        if ((r.speed || 0) < 1.8) slowOrPauseSec += dt; // Walking / CaCo / stops
+                        if (r.alt !== undefined && r.alt !== null && isFinite(r.alt)) {
+                            if (prevAlt !== null && r.alt > prevAlt && (r.alt - prevAlt) < 15) {
+                                elevGainM += (r.alt - prevAlt);
+                            }
+                            prevAlt = r.alt;
+                        }
+                        if (r.hr > 50 && r.speed > 1.5) {
+                            mainPoints.push({ t: r.t, dt, hr: r.hr, speed: r.speed });
                         }
                     }
                 }
-                if (best5mSpd >= 3.3 && best5mHr >= Math.round(maxHr * 0.84)) {
-                    vamPaceSec = Math.round(1000 / best5mSpd);
+
+                z2Seconds = Math.round(z2SecAcc);
+                if (z2Seconds >= 20) z2PaceSec = Math.round(1000 / (z2SpeedSum / z2SecAcc));
+
+                // --- 1. UA (UMBRAL AERÓBICO) BY CARDIAC DRIFT WITH STRICT ELIGIBILITY ---
+                if (noRecalibrate) {
+                    uaAnalysis.reason = 'Bloqueado (Solo lectura / Retorno lesión)';
+                } else if (sessionTag === 'race') {
+                    uaAnalysis.reason = 'No compatible para UA (Competición)';
+                } else if (sessionTag === 'test30') {
+                    uaAnalysis.reason = 'No compatible para UA (Test de 30 min)';
+                } else if (durationSec < 2100 || mainTotalSec < 1500) {
+                    uaAnalysis.reason = 'No compatible para UA (Duración insuficiente <35m)';
+                } else {
+                    const pauseRatio = mainTotalSec > 0 ? (slowOrPauseSec / mainTotalSec) : 1;
+                    const speeds = mainPoints.map(p => p.speed);
+                    const meanSpd = speeds.length ? speeds.reduce((a, b) => a + b, 0) / speeds.length : 0;
+                    const stdSpd = speeds.length ? Math.sqrt(speeds.reduce((a, s) => a + (s - meanSpd) ** 2, 0) / speeds.length) : 0;
+                    const cvSpd = meanSpd > 0 ? (stdSpd / meanSpd) : 1;
+                    const elevPerKm = workout.distanceKm > 0.5 ? (elevGainM / workout.distanceKm) : 0;
+
+                    if (pauseRatio > 0.04 || cvSpd > 0.16) {
+                        uaAnalysis.reason = 'No compatible para UA (CaCo / pausas o cambios bruscos)';
+                    } else if (elevPerKm > 15) {
+                        uaAnalysis.reason = `No compatible para UA (Desnivel no controlado: ${Math.round(elevPerKm)} m/km)`;
+                    } else if (mainPoints.length >= 20) {
+                        const midT = mainBlockStart + (endT - mainBlockStart) / 2;
+                        let s1 = 0, hr1 = 0, t1 = 0, s2 = 0, hr2 = 0, t2 = 0;
+                        for (const p of mainPoints) {
+                            if (p.t <= midT) { s1 += p.speed * p.dt; hr1 += p.hr * p.dt; t1 += p.dt; }
+                            else { s2 += p.speed * p.dt; hr2 += p.hr * p.dt; t2 += p.dt; }
+                        }
+                        if (t1 > 300 && t2 > 300) {
+                            const ef1 = (s1 / t1) / (hr1 / t1);
+                            const ef2 = (s2 / t2) / (hr2 / t2);
+                            const driftPct = Number((((ef1 - ef2) / ef1) * 100).toFixed(1));
+                            const avgMainHr = Math.round((hr1 + hr2) / (t1 + t2));
+                            const avgMainSpd = (s1 + s2) / (t1 + t2);
+
+                            uaAnalysis.eligible = true;
+                            uaAnalysis.driftPct = driftPct;
+                            uaAnalysis.candidateHr = avgMainHr;
+                            uaAnalysis.candidatePaceSec = Math.round(1000 / avgMainSpd);
+
+                            if (driftPct <= 5.0) {
+                                uaAnalysis.status = 'solid';
+                                uaAnalysis.reason = `Compatible / Sólido (Deriva ${driftPct}%)`;
+                            } else if (driftPct <= 8.0) {
+                                uaAnalysis.status = 'limit';
+                                uaAnalysis.reason = `Vigilancia / Límite (Deriva ${driftPct}%)`;
+                            } else {
+                                uaAnalysis.status = 'overload';
+                                uaAnalysis.reason = `Zona gris / Sobrecarga (Deriva ${driftPct}%)`;
+                            }
+                        }
+                    }
                 }
 
-                // Neuromuscular Fatigue Detection (>4 spm cadence drop in final quarter of >45 min runs)
+                // --- 2. UAn / FCU CALCULATION (TEST 30 MIN: LAST 20 MIN | RACE: MAIN EFFORT) ---
+                const calcLast20Min = () => {
+                    const last20Start = Math.max(startT, endT - 1200);
+                    let hrS = 0, spdS = 0, wT = 0;
+                    for (let i = 0; i < recs.length; i++) {
+                        const r = recs[i];
+                        if (r.t >= last20Start && r.hr > 50 && r.speed > 1.5) {
+                            const dt = i > 0 ? Math.max(1, Math.min(30, r.t - recs[i - 1].t)) : 1;
+                            hrS += r.hr * dt; spdS += r.speed * dt; wT += dt;
+                        }
+                    }
+                    if (wT >= 600) return { hr: Math.round(hrS / wT), paceSec: Math.round(1000 / (spdS / wT)) };
+                    return null;
+                };
+
+                if (sessionTag === 'test30') {
+                    const l20 = calcLast20Min();
+                    if (l20) {
+                        uanMetrics = { fcuHr: l20.hr, uanPaceSec: l20.paceSec, source: 'test30', confidence: 'Alta (Test 30m)' };
+                    }
+                } else if (sessionTag === 'race') {
+                    const avgSpd = durationSec > 0 && workout.distanceKm > 0 ? (workout.distanceKm * 1000) / durationSec : 0;
+                    if (avgHr > 0 && avgSpd > 1.5) {
+                        uanMetrics = { fcuHr: avgHr, uanPaceSec: Math.round(1000 / avgSpd), source: 'race', confidence: 'Media (Competición)' };
+                    }
+                } else if (!noRecalibrate && avgHr >= Math.round(restingHr + (maxHr - restingHr) * 0.82)) {
+                    // Auto-detect candidate for Test 30 min or Race
+                    if (durationSec >= 1650 && durationSec <= 2400) {
+                        const l20 = calcLast20Min();
+                        if (l20) {
+                            uanAutoCandidate = {
+                                suggestedTag: 'test30',
+                                fcuHr: l20.hr,
+                                uanPaceSec: l20.paceSec,
+                                reason: `Esfuerzo sostenido de ${formatDurationHMS(durationSec)} a alta FC (${avgHr} ppm): encaja con Test de 30 min.`
+                            };
+                        }
+                    } else if (workout.distanceKm >= 8.5 && workout.distanceKm <= 16 && durationSec >= 1800) {
+                        const avgSpd = (workout.distanceKm * 1000) / durationSec;
+                        uanAutoCandidate = {
+                            suggestedTag: 'race',
+                            fcuHr: avgHr,
+                            uanPaceSec: Math.round(1000 / avgSpd),
+                            reason: `Carrera intensa de ${workout.distanceKm.toFixed(2)} km (${avgHr} ppm): encaja con Competición (referencia UAn).`
+                        };
+                    }
+                }
+
+                // --- 3. NEUROMUSCULAR FATIGUE (>4 spm cadence drop in final quarter of >45 min runs) ---
                 if (durationSec >= 2700 && allCads.length >= 24) {
                     const n = allCads.length;
                     const baseSlice = allCads.slice(Math.floor(n * 0.15), Math.floor(n * 0.75));
@@ -1043,47 +1214,167 @@
 
             return {
                 ...workout,
+                sessionTag,
+                noRecalibrate,
+                legacyVamPaceSec,
                 avgHr,
                 maxHr: peakHr,
                 durationSec: Math.round(durationSec),
                 trimp,
                 z2PaceSec,
                 z2Seconds,
-                vamPaceSec,
+                uaAnalysis,
+                uanMetrics,
+                uanAutoCandidate,
                 cadenceDropSpm,
                 neuromuscularAlert
             };
         }
 
-        function evaluateVamRollingWindow() {
-            const now = Date.now(), windowMs = 42 * 86400000;
-            let bestPaceSec = Infinity, bestDate = null;
-            for (const w of appState.workouts) {
-                if (w.category === 'run' && w.vamPaceSec && w.vamPaceSec > 100) {
-                    const ageMs = now - new Date(w.date).getTime();
-                    if (ageMs <= windowMs && ageMs >= -86400000 && w.vamPaceSec < bestPaceSec) {
-                        bestPaceSec = w.vamPaceSec;
-                        bestDate = w.date;
+        function evaluateThresholdsLuisDelAguila() {
+            const { maxHr, restingHr, recalibrationLock } = appState.athlete;
+            const karv = getKarvonenZones(maxHr, restingHr);
+            const now = Date.now();
+            const sortedRuns = appState.workouts
+                .filter(w => w.category === 'run')
+                .sort((a, b) => new Date(b.date) - new Date(a.date));
+
+            // 1. Evaluate UAn / FCU (180-day orientative validity, never deletes zones if expired)
+            let uanEntry = null;
+            for (const w of sortedRuns) {
+                if (!w.noRecalibrate && (w.sessionTag === 'test30' || w.sessionTag === 'race') && w.uanMetrics?.fcuHr) {
+                    uanEntry = w;
+                    break;
+                }
+            }
+
+            let uan = {
+                hasCalibration: false,
+                isExpired: true,
+                daysAgo: null,
+                fcuHr: Math.round(restingHr + (maxHr - restingHr) * 0.85),
+                paceSec: null,
+                paceStr: '--:--',
+                origin: 'Estimado por Karvonen (sin Test 30m/Comp.)',
+                confidence: 'Estimado'
+            };
+
+            if (uanEntry) {
+                const daysAgo = Math.max(0, Math.floor((now - new Date(uanEntry.date).getTime()) / 86400000));
+                const isExpired = daysAgo > UAN_VALIDITY_DAYS;
+                uan = {
+                    hasCalibration: true,
+                    isExpired,
+                    daysAgo,
+                    fcuHr: uanEntry.uanMetrics.fcuHr,
+                    paceSec: uanEntry.uanMetrics.uanPaceSec,
+                    paceStr: paceSecondsToString(uanEntry.uanMetrics.uanPaceSec),
+                    origin: uanEntry.sessionTag === 'test30'
+                        ? `Test 30 min (últimos 20m, hace ${daysAgo}d)`
+                        : `Competición (hace ${daysAgo}d)`,
+                    confidence: isExpired
+                        ? 'Estimado / Caducado (>180d)'
+                        : uanEntry.uanMetrics.confidence
+                };
+            }
+
+            // 2. Evaluate UA (Umbral Aeróbico) from most recent compatible solid drift session (<=5%)
+            let uaEntry = null;
+            if (!recalibrationLock) {
+                for (const w of sortedRuns) {
+                    if (!w.noRecalibrate && w.uaAnalysis?.eligible && w.uaAnalysis.status === 'solid') {
+                        uaEntry = w;
+                        break;
                     }
                 }
             }
-            if (!isFinite(bestPaceSec)) {
-                return { isValid: false, daysAgo: null, vamSpeedKmh: null, vamPaceStr: '--:--', z4PaceRangeStr: 'ANULADO', z5PaceRangeStr: 'ANULADO' };
-            }
-            const vamSpeedMs = 1000 / bestPaceSec;
-            const daysAgo = Math.max(0, Math.floor((now - new Date(bestDate).getTime()) / 86400000));
-            return {
-                isValid: true,
-                daysAgo,
-                vamSpeedKmh: (vamSpeedMs * 3.6).toFixed(1),
-                vamPaceStr: paceSecondsToString(bestPaceSec),
-                z4PaceRangeStr: `${speedToPaceString(vamSpeedMs * 0.85)} - ${speedToPaceString(vamSpeedMs * 0.80)}`,
-                z5PaceRangeStr: `${speedToPaceString(vamSpeedMs * 1.00)} - ${speedToPaceString(vamSpeedMs * 0.90)}`
+
+            let ua = {
+                hrMin: karv.z2Min,
+                hrMax: karv.z2Max,
+                hrTarget: karv.z2Max,
+                paceSec: null,
+                paceStr: '--:--',
+                driftPct: null,
+                origin: recalibrationLock ? 'Bloqueado (Retorno lesión / Solo lectura)' : 'Base Karvonen (sin rodaje compatible ≤5%)',
+                confidence: recalibrationLock ? 'Solo lectura' : 'Base'
             };
+
+            if (uaEntry) {
+                const daysAgo = Math.max(0, Math.floor((now - new Date(uaEntry.date).getTime()) / 86400000));
+                const cHr = uaEntry.uaAnalysis.candidateHr;
+                ua = {
+                    hrMin: Math.max(karv.z2Min - 4, cHr - 8),
+                    hrMax: Math.min(uan.fcuHr - 6, cHr + 4),
+                    hrTarget: cHr,
+                    paceSec: uaEntry.uaAnalysis.candidatePaceSec,
+                    paceStr: paceSecondsToString(uaEntry.uaAnalysis.candidatePaceSec),
+                    driftPct: uaEntry.uaAnalysis.driftPct,
+                    origin: `Automático por deriva ${uaEntry.uaAnalysis.driftPct}% (hace ${daysAgo}d)`,
+                    confidence: 'Sólido (≤5%)'
+                };
+            }
+
+            return { ua, uan, recalibrationLock };
+        }
+
+        function checkPendingUanProposals() {
+            if (appState.athlete.recalibrationLock) {
+                appState.pendingUanProposal = null;
+                document.getElementById('uan-proposal-banner').classList.add('hidden');
+                return;
+            }
+            const candidate = appState.workouts.find(w =>
+                w.category === 'run' &&
+                w.sessionTag === 'normal' &&
+                !w.noRecalibrate &&
+                !w.uanProposalDismissed &&
+                w.uanAutoCandidate
+            );
+            if (candidate) {
+                appState.pendingUanProposal = {
+                    workoutId: candidate.id,
+                    name: candidate.name,
+                    ...candidate.uanAutoCandidate
+                };
+                const tagLabel = candidate.uanAutoCandidate.suggestedTag === 'test30' ? 'Test de 30 min' : 'Competición';
+                document.getElementById('uan-proposal-text').innerHTML =
+                    `<strong>Candidato UAn detectado (${tagLabel}):</strong> "${candidate.name}" → FCU ${candidate.uanAutoCandidate.fcuHr} ppm | ${paceSecondsToString(candidate.uanAutoCandidate.uanPaceSec)}/km. ${candidate.uanAutoCandidate.reason}`;
+                document.getElementById('uan-proposal-banner').classList.remove('hidden');
+            } else {
+                appState.pendingUanProposal = null;
+                document.getElementById('uan-proposal-banner').classList.add('hidden');
+            }
+        }
+
+        async function confirmUanProposal() {
+            const p = appState.pendingUanProposal;
+            if (!p) return;
+            const idx = appState.workouts.findIndex(w => w.id === p.workoutId);
+            if (idx >= 0) {
+                appState.workouts[idx].sessionTag = p.suggestedTag;
+                appState.workouts[idx] = analyzeWorkoutRecords(appState.workouts[idx]);
+                await saveWorkoutToIDB(appState.workouts[idx]);
+                showToast(`UAn actualizado (${p.fcuHr} ppm · ${paceSecondsToString(p.uanPaceSec)}/km).`, 'success');
+            }
+            appState.pendingUanProposal = null;
+            refreshAllViews();
+        }
+
+        async function dismissUanProposal() {
+            const p = appState.pendingUanProposal;
+            if (!p) return;
+            const idx = appState.workouts.findIndex(w => w.id === p.workoutId);
+            if (idx >= 0) {
+                appState.workouts[idx].uanProposalDismissed = true;
+                await saveWorkoutToIDB(appState.workouts[idx]);
+            }
+            appState.pendingUanProposal = null;
+            document.getElementById('uan-proposal-banner').classList.add('hidden');
         }
 
         /* ==========================================================================
-           INTERVALS.ICU API v1 INTEGRATION (BASIC AUTH + ACTIVITIES + WELLNESS)
+           INTERVALS.ICU API v1 INTEGRATION
            ========================================================================== */
         function loadIcuConfig() {
             try {
@@ -1123,9 +1414,7 @@
             }
         }
 
-        function getIcuHeaders(apiKey) {
-            return { 'Authorization': 'Basic ' + btoa('API_KEY:' + apiKey) };
-        }
+        function getIcuHeaders(apiKey) { return { 'Authorization': 'Basic ' + btoa('API_KEY:' + apiKey) }; }
 
         function readIcuInputs() {
             const athleteId = (document.getElementById('icu-athlete-id').value || '0').trim() || '0';
@@ -1170,7 +1459,7 @@
             const { athleteId, apiKey } = readIcuInputs();
             if (!apiKey) {
                 switchTab('settings');
-                showToast('Introduce tu API Key de Intervals.icu en Ajustes v3.2.', 'info');
+                showToast('Introduce tu API Key de Intervals.icu en Ajustes v3.3.', 'info');
                 return;
             }
             const icon = document.getElementById('header-icu-icon');
@@ -1183,7 +1472,6 @@
                 const fmtYMD = d => d.toISOString().slice(0, 10);
                 const oldest = fmtYMD(oldestDate), newest = fmtYMD(now);
 
-                // 0. Verify athlete info
                 showSyncStatus('Conectando con Intervals.icu...', '1/3');
                 try {
                     const profRes = await fetch(`https://intervals.icu/api/v1/athlete/${encodeURIComponent(athleteId)}`, { headers });
@@ -1199,7 +1487,6 @@
 
                 const resolvedId = appState.icu.athleteId || athleteId || '0';
 
-                // 1. Fetch Activities (45 days)
                 showSyncStatus('Descargando actividades (45 días)...', '2/3');
                 const actRes = await fetch(`https://intervals.icu/api/v1/athlete/${encodeURIComponent(resolvedId)}/activities?oldest=${oldest}&newest=${newest}`, { headers });
                 if (!actRes.ok) throw new Error(`HTTP ${actRes.status} — Verifica tu API Key o Athlete ID.`);
@@ -1220,7 +1507,7 @@
                     if (category === 'run' && records.length < 5) {
                         showSyncStatus(`Streams: ${a.name || sportType}`, `${i + 1}/${activities.length}`);
                         try {
-                            const stRes = await fetch(`https://intervals.icu/api/v1/activity/${encodeURIComponent(a.id)}/streams.json?types=time,heartrate,velocity_smooth,cadence,distance,latlng`, { headers });
+                            const stRes = await fetch(`https://intervals.icu/api/v1/activity/${encodeURIComponent(a.id)}/streams.json?types=time,heartrate,velocity_smooth,cadence,distance,latlng,altitude`, { headers });
                             if (stRes.ok) {
                                 const st = await stRes.json();
                                 const times = extractStreamArray(st, 'time');
@@ -1228,6 +1515,7 @@
                                 const vels = extractStreamArray(st, 'velocity_smooth');
                                 const cads = extractStreamArray(st, 'cadence');
                                 const latlng = extractStreamArray(st, 'latlng');
+                                const alts = extractStreamArray(st, 'altitude');
                                 const step = times.length > 2500 ? Math.ceil(times.length / 2000) : 1;
                                 records = [];
                                 for (let k = 0; k < times.length; k += step) {
@@ -1237,6 +1525,7 @@
                                         t: times[k],
                                         lat: Array.isArray(pt) ? pt[0] : (pt?.lat ?? undefined),
                                         lng: Array.isArray(pt) ? pt[1] : (pt?.lng ?? undefined),
+                                        alt: typeof alts[k] === 'number' ? alts[k] : undefined,
                                         hr: hrs[k] || 0,
                                         speed: vels[k] || 0,
                                         cad: rawCad > 0 && rawCad < 115 ? rawCad * 2 : rawCad
@@ -1255,6 +1544,10 @@
                         name: a.name || sportType,
                         category,
                         sportType,
+                        sessionTag: existing?.sessionTag || (a.race ? 'race' : 'normal'),
+                        noRecalibrate: existing?.noRecalibrate ?? Boolean(appState.athlete.recalibrationLock),
+                        uanProposalDismissed: existing?.uanProposalDismissed || false,
+                        legacyVamPaceSec: existing?.legacyVamPaceSec ?? existing?.vamPaceSec ?? null,
                         distanceKm: Number(((a.distance || 0) / 1000).toFixed(2)),
                         durationSec: Math.round(a.moving_time || a.elapsed_time || 0),
                         avgHr: Math.round(a.average_heartrate || 0),
@@ -1273,7 +1566,6 @@
                     }
                 }
 
-                // 2. Fetch Wellness (45 days)
                 showSyncStatus('Descargando Wellness (VFC, FC, Peso, Sueño, CTL)...', '3/3');
                 const wellRes = await fetch(`https://intervals.icu/api/v1/athlete/${encodeURIComponent(resolvedId)}/wellness?oldest=${oldest}&newest=${newest}`, { headers });
                 if (wellRes.ok) {
@@ -1360,7 +1652,7 @@
         function hideSyncStatus() { document.getElementById('sync-status-bar').classList.add('hidden'); }
 
         /* ==========================================================================
-           BINARY .FIT PARSER (WORKOUTDOORS + SESSION/LAP/RECORD + HAVERSINE FALLBACK)
+           BINARY .FIT PARSER (WITH ALTITUDE FOR ELEVATION ELIGIBILITY CHECK)
            ========================================================================== */
         function haversineMeters(lat1, lon1, lat2, lon2) {
             const R = 6371000;
@@ -1445,6 +1737,7 @@
                         t: rr.ts ? Math.max(0, rr.ts - firstTs) : i,
                         lat: rr.lat,
                         lng: rr.lng,
+                        alt: rr.alt,
                         hr: rr.hr || 0,
                         speed: rr.speed || 0,
                         cad: rr.cad || 0
@@ -1452,7 +1745,6 @@
                 }
             }
 
-            // Priority: session -> lap -> record -> GPS Haversine fallback
             const distM = sessionDistM > 50 ? sessionDistM : (lapDistM > 50 ? lapDistM : (maxRecDist > 50 ? maxRecDist : gpsHaversineM));
             const durSec = sessionDurSec > 10 ? sessionDurSec : (records.length > 1 ? records[records.length - 1].t : 0);
             return { dateISO, distanceKm: Number((distM / 1000).toFixed(2)), durationSec: Math.round(durSec), records };
@@ -1466,6 +1758,8 @@
                 else if (def.gMsg === 20) {
                     if (f.n === 0 && f.s === 4) { const v = view.getInt32(offset, def.le); if (v !== 0x7FFFFFFF) d.lat = Number((v * 180 / 2147483648).toFixed(6)); }
                     else if (f.n === 1 && f.s === 4) { const v = view.getInt32(offset, def.le); if (v !== 0x7FFFFFFF) d.lng = Number((v * 180 / 2147483648).toFixed(6)); }
+                    else if (f.n === 2 && f.s === 2) { const v = view.getUint16(offset, def.le); if (v !== 0xFFFF && d.alt === undefined) d.alt = Number((v / 5 - 500).toFixed(1)); }
+                    else if (f.n === 78 && f.s === 4) { const v = view.getUint32(offset, def.le); if (v !== 0xFFFFFFFF) d.alt = Number((v / 5 - 500).toFixed(1)); }
                     else if (f.n === 3 && f.s === 1) { const v = view.getUint8(offset); if (v !== 0xFF) d.hr = v; }
                     else if (f.n === 4 && f.s === 1) { const v = view.getUint8(offset); if (v !== 0xFF) d.cad = v < 115 ? v * 2 : v; }
                     else if (f.n === 5 && f.s === 4) { const v = view.getUint32(offset, def.le); if (v !== 0xFFFFFFFF) d.dist = v / 100; }
@@ -1503,6 +1797,10 @@
                         name: file.name.replace(/\.fit$/i, ''),
                         category: 'run',
                         sportType: 'Run',
+                        sessionTag: 'normal',
+                        noRecalibrate: Boolean(appState.athlete.recalibrationLock),
+                        uanProposalDismissed: false,
+                        legacyVamPaceSec: null,
                         distanceKm: parsed.distanceKm,
                         durationSec: parsed.durationSec,
                         avgHr: 0,
@@ -1707,12 +2005,12 @@
             if (appState.trendsDemoMode) {
                 const b = appState.athlete.restingHr;
                 return [
-                    { weekKey: '2026-W43', label: 'W43', z2PaceSec: 396, hrvAvg: 51.0, hrvMin: 36, hrvMax: 66, rhr: b + 3, ctl: 28, atl: 34, tsb: -6, weight: 78.1, sleep: 6.9, physioEffort: 6.4, ratio: 3.43 },
-                    { weekKey: '2026-W44', label: 'W44', z2PaceSec: 391, hrvAvg: 53.5, hrvMin: 39, hrvMax: 68, rhr: b + 2, ctl: 31, atl: 36, tsb: -5, weight: 77.9, sleep: 7.2, physioEffort: 6.9, ratio: 3.64 },
-                    { weekKey: '2026-W45', label: 'W45', z2PaceSec: 387, hrvAvg: 55.0, hrvMin: 40, hrvMax: 70, rhr: b + 1, ctl: 34, atl: 38, tsb: -4, weight: 77.6, sleep: 7.5, physioEffort: 7.2, ratio: 3.73 },
-                    { weekKey: '2026-W46', label: 'W46', z2PaceSec: null, hrvAvg: 50.0, hrvMin: 34, hrvMax: 66, rhr: b + 3, ctl: 30, atl: 22, tsb: 8, weight: 77.5, sleep: 7.1, physioEffort: 3.8, ratio: 1.30 },
-                    { weekKey: '2026-W47', label: 'W47', z2PaceSec: 384, hrvAvg: 56.5, hrvMin: 42, hrvMax: 71, rhr: b + 1, ctl: 32, atl: 33, tsb: -1, weight: 77.3, sleep: 7.6, physioEffort: 6.1, ratio: 3.01 },
-                    { weekKey: '2026-W48', label: 'W48', z2PaceSec: 379, hrvAvg: 58.0, hrvMin: 44, hrvMax: 72, rhr: b + 0, ctl: 35, atl: 36, tsb: -1, weight: 77.2, sleep: 7.8, physioEffort: 6.7, ratio: 3.28 }
+                    { weekKey: '2026-W47', label: 'W47', z2PaceSec: 396, hrvAvg: 51.0, hrvMin: 36, hrvMax: 66, rhr: b + 3, ctl: 28, atl: 34, tsb: -6, weight: 78.1, sleep: 6.9, physioEffort: 6.4, ratio: 3.43 },
+                    { weekKey: '2026-W48', label: 'W48', z2PaceSec: 391, hrvAvg: 53.5, hrvMin: 39, hrvMax: 68, rhr: b + 2, ctl: 31, atl: 36, tsb: -5, weight: 77.9, sleep: 7.2, physioEffort: 6.9, ratio: 3.64 },
+                    { weekKey: '2026-W49', label: 'W49', z2PaceSec: 387, hrvAvg: 55.0, hrvMin: 40, hrvMax: 70, rhr: b + 1, ctl: 34, atl: 38, tsb: -4, weight: 77.6, sleep: 7.5, physioEffort: 7.2, ratio: 3.73 },
+                    { weekKey: '2026-W50', label: 'W50', z2PaceSec: null, hrvAvg: 50.0, hrvMin: 34, hrvMax: 66, rhr: b + 3, ctl: 30, atl: 22, tsb: 8, weight: 77.5, sleep: 7.1, physioEffort: 3.8, ratio: 1.30 },
+                    { weekKey: '2026-W51', label: 'W51', z2PaceSec: 384, hrvAvg: 56.5, hrvMin: 42, hrvMax: 71, rhr: b + 1, ctl: 32, atl: 33, tsb: -1, weight: 77.3, sleep: 7.6, physioEffort: 6.1, ratio: 3.01 },
+                    { weekKey: '2026-W52', label: 'W52', z2PaceSec: 379, hrvAvg: 58.0, hrvMin: 44, hrvMax: 72, rhr: b + 0, ctl: 35, atl: 36, tsb: -1, weight: 77.2, sleep: 7.8, physioEffort: 6.7, ratio: 3.28 }
                 ];
             }
             const keys = new Set([...appState.weeklyHistory.map(x => x.weekKey), ...appState.workouts.map(w => w.weekKey)]);
@@ -1803,26 +2101,22 @@
             const data = getLongitudinalDataset();
             document.getElementById('trends-weeks-count-pill').textContent = appState.trendsDemoMode ? '6 sem. (Demo)' : `${data.length} sem.`;
 
-            // 1. Z2
             const z2Vals = data.filter(d => d.z2PaceSec).map(d => d.z2PaceSec);
             const z2Reg = computeLinearRegression(z2Vals);
-            document.getElementById('z2-trend-badge').textContent = z2Reg.hasRegression ? `${z2Reg.slope <= 0 ? '📈' : '📉'} ${z2Reg.slope} s/km/sem` : (z2Vals[0] ? `${paceSecondsToString(z2Vals[0])}/km` : 'Sin Z2');
+            document.getElementById('z2-trend-badge').textContent = z2Reg.hasRegression ? `${z2Reg.slope <= 0 ? '📈' : '📉'} ${z2Reg.slope} s/km/sem` : (z2Vals[0] ? `${paceSecondsToString(z2Vals[0])}/km` : 'Sin UA');
             document.getElementById('svg-chart-z2').innerHTML = buildSvgChart({ items: data, getVal: d => d.z2PaceSec, formatVal: v => paceSecondsToString(Math.round(v)), lineColor: '#10b981', regColor: '#38bdf8', invertY: true });
 
-            // 2. VFC
             const hrvVals = data.filter(d => d.hrvAvg).map(d => d.hrvAvg);
             const hrvReg = computeLinearRegression(hrvVals);
             const hrvMean = hrvVals.length ? hrvVals.reduce((a, b) => a + b, 0) / hrvVals.length : 55;
             document.getElementById('hrv-trend-slope-badge').textContent = hrvReg.hasRegression ? `${hrvReg.slope >= 0 ? '+' : ''}${hrvReg.slope} ms/sem` : (hrvVals[0] ? `${hrvVals[0]} ms` : '--');
             document.getElementById('svg-chart-hrv').innerHTML = buildSvgChart({ items: data, getVal: d => d.hrvAvg, formatVal: v => Number(v).toFixed(1), lineColor: '#38bdf8', regColor: '#10b981', minMaxBars: d => ({ min: d.hrvMin, max: d.hrvMax }), bandRange: { low: hrvMean * 0.95, high: hrvMean * 1.05 } });
 
-            // 3. RHR
             const rhrVals = data.filter(d => d.rhr).map(d => d.rhr);
             const rhrReg = computeLinearRegression(rhrVals);
             document.getElementById('rhr-trend-slope-badge').textContent = rhrReg.hasRegression ? `${rhrReg.slope >= 0 ? '+' : ''}${rhrReg.slope} ppm/sem` : (rhrVals[0] ? `${rhrVals[0]} ppm` : '--');
             document.getElementById('svg-chart-rhr').innerHTML = buildSvgChart({ items: data, getVal: d => d.rhr, formatVal: v => `${Math.round(v)}`, lineColor: '#ef4444', regColor: '#f59e0b', refVal: appState.athlete.restingHr, refLabel: `Basal ${appState.athlete.restingHr}` });
 
-            // 4. CTL / ATL / TSB
             const pmcItems = data.filter(d => d.ctl !== null && d.atl !== null);
             const pmcEl = document.getElementById('svg-chart-pmc');
             const lastPmc = pmcItems[pmcItems.length - 1];
@@ -1854,7 +2148,6 @@
                 pmcEl.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-52 block rounded-xl bg-slate-950/90 border border-slate-800/90 overflow-visible">${svg}</svg>`;
             }
 
-            // 5. Ratio Coste Autonómico (TRIMP / VFC) y Esfuerzo Fisiológico (1-10)
             const ceItems = data.filter(d => d.ratio !== null || d.physioEffort !== null);
             const ceEl = document.getElementById('svg-chart-cost-effort');
             const lastCE = ceItems[ceItems.length - 1];
@@ -1871,7 +2164,6 @@
                 const maxRat = Math.max(4.5, ...ceItems.map(d => (d.ratio || 0) * 1.25));
                 const getX = i => n === 1 ? padL + plotW / 2 : Number((padL + (i / (n - 1)) * plotW).toFixed(1));
                 const getYR = v => Number((padT + ((maxRat - v) / maxRat) * plotH).toFixed(1));
-                const getYE = v => Number((padT + ((maxEff - v) / maxEff) * plotH).toFixed(1));
                 let svg = '';
                 ceItems.forEach((d, i) => {
                     const x = getX(i);
@@ -1897,13 +2189,11 @@
                 ceEl.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-52 block rounded-xl bg-slate-950/90 border border-slate-800/90 overflow-visible">${svg}</svg>`;
             }
 
-            // 6. Sleep
             const sVals = data.filter(d => d.sleep).map(d => d.sleep);
             const sReg = computeLinearRegression(sVals);
             document.getElementById('sleep-trend-slope-badge').textContent = sReg.hasRegression ? `${sReg.slope >= 0 ? '+' : ''}${sReg.slope} h/sem` : (sVals[0] ? `${sVals[0]} h` : '--');
             document.getElementById('svg-chart-sleep').innerHTML = buildSvgChart({ items: data, getVal: d => d.sleep, formatVal: v => `${Number(v).toFixed(1)}h`, lineColor: '#818cf8', regColor: '#38bdf8', refVal: 7.5, refLabel: 'Obj 7.5h' });
 
-            // 7. Weight
             const wVals = data.filter(d => d.weight).map(d => d.weight);
             const wReg = computeLinearRegression(wVals);
             document.getElementById('weight-trend-slope-badge').textContent = wReg.hasRegression ? `${wReg.slope >= 0 ? '+' : ''}${wReg.slope} kg/sem` : (wVals[0] ? `${wVals[0]} kg` : '--');
@@ -1917,15 +2207,14 @@
         }
 
         /* ==========================================================================
-           TAB 4: AI WEEKLY REPORT (6 BLOCKS) + AI COACH UPDATE PROMPT (v3.2)
+           TAB 4: AI WEEKLY REPORT & UPDATE PROMPT (v3.3 LUIS DEL ÁGUILA)
            ========================================================================== */
         function buildAICoachReportText() {
             const wk = appState.selectedWeekKey;
-            const { maxHr, restingHr } = appState.athlete;
-            const { z2Min, z2Max, z4MinHr, z4MaxHr } = getKarvonenZones(maxHr, restingHr);
+            const { maxHr, restingHr, recalibrationLock } = appState.athlete;
             const sum = computeWeekSummary(wk);
             const diag = computeAutonomicDiagnostics(wk);
-            const vam = evaluateVamRollingWindow();
+            const thr = evaluateThresholdsLuisDelAguila();
             const z2Data = getLongitudinalDataset().filter(d => d.z2PaceSec).map(d => d.z2PaceSec);
             const z2Reg = computeLinearRegression(z2Data);
 
@@ -1934,9 +2223,16 @@
             document.getElementById('report-preview-trimp').textContent = `${sum.totalTrimp} | ${diag.log?.tsb ?? '--'}`;
 
             const fmtDate = iso => new Date(iso).toLocaleDateString('es-ES', { weekday: 'short', day: '2-digit', month: 'short' });
+            const tagLabel = t => t === 'test30' ? '[TEST 30 MIN]' : (t === 'race' ? '[COMPETICIÓN]' : '');
 
             const runLines = sum.runs.length
-                ? sum.runs.map(w => `  - [${fmtDate(w.date)}] ${w.name}: ${w.distanceKm.toFixed(2)} km (${formatDurationHMS(w.durationSec)}) | FC: ${w.avgHr || '--'} ppm | Z2: ${w.z2PaceSec ? paceSecondsToString(w.z2PaceSec) + '/km' : '--'} | TRIMP: ${w.trimp} | Cadencia final: ${w.cadenceDropSpm} spm${w.neuromuscularAlert ? ' [ALERTA FATIGA NEUROMECÁNICA]' : ''}`)
+                ? sum.runs.map(w => {
+                    const uaNote = w.uaAnalysis?.eligible
+                        ? `Deriva UA: ${w.uaAnalysis.driftPct}% (${w.uaAnalysis.reason})`
+                        : `UA: ${w.uaAnalysis?.reason || 'No compatible'}`;
+                    const lockNote = w.noRecalibrate ? ' [SOLO LECTURA/NO RECALIBRAR]' : '';
+                    return `  - [${fmtDate(w.date)}] ${w.name} ${tagLabel(w.sessionTag)}${lockNote}: ${w.distanceKm.toFixed(2)} km (${formatDurationHMS(w.durationSec)}) | FC: ${w.avgHr || '--'} ppm | TRIMP: ${w.trimp} | ${uaNote} | Cadencia final: ${w.cadenceDropSpm} spm${w.neuromuscularAlert ? ' [ALERTA FATIGA NEUROMECÁNICA]' : ''}`;
+                })
                 : ['  - 0.00 km (sin carreras / lesión o descanso esta semana).'];
 
             const strengthLines = sum.strengths.length
@@ -1951,13 +2247,13 @@
             const meanStrHr = strHrList.length ? Math.round(strHrList.reduce((a, w) => a + w.avgHr, 0) / strHrList.length) : '--';
 
             return [
-                `=== REPORTE SEMANAL RUNLAB PRO v3.2 (${wk}) ===`,
-                `Atleta: FC Máx ${maxHr} ppm | FC Basal ${restingHr} ppm | Fuente: Intervals.icu / .FIT`,
+                `=== REPORTE SEMANAL RUNLAB PRO v3.3 — MÉTODO LUIS DEL ÁGUILA (${wk}) ===`,
+                `Atleta: FC Máx ${maxHr} ppm | FC Basal ${restingHr} ppm | Bloqueo Retorno Lesión: ${recalibrationLock ? 'ACTIVO (Solo lectura)' : 'Inactivo'}`,
                 ``,
                 `1. ENTRENAMIENTOS DE CARRERA`,
                 `- Volumen: ${sum.runKm.toFixed(2)} km (${sum.runs.length} sesiones)${sum.runs.length === 0 ? ' — sin carreras / lesión o descanso' : ''} | Tiempo: ${formatDurationHMS(sum.runSec)}`,
                 `- TRIMP Carrera: ${sum.runTrimp} pts`,
-                `- Eficiencia Aeróbica Z2 (sin ±10' cal/enf): ${sum.z2PaceSec ? paceSecondsToString(sum.z2PaceSec) + ' min/km' : 'Sin datos Z2 esta semana'} | Regresión Lineal: ${z2Reg.hasRegression ? z2Reg.slope + ' s/km por semana' : 'Sin tendencia aún'}`,
+                `- Eficiencia Aeróbica Semanal (Z2/UA): ${sum.z2PaceSec ? paceSecondsToString(sum.z2PaceSec) + ' min/km' : 'Sin datos Z2 esta semana'} | Regresión Lineal: ${z2Reg.hasRegression ? z2Reg.slope + ' s/km por semana' : 'Sin tendencia aún'}`,
                 ...runLines,
                 ``,
                 `2. ENTRENAMIENTOS DE FUERZA`,
@@ -1983,42 +2279,36 @@
                       ].join('\n')
                     : `- Sin datos de Wellness registrados para la semana ${wk}.`,
                 ``,
-                `6. ZONAS DE INTENSIDAD VAM`,
-                `- Z2 Karvonen (60-70% FCR): ${z2Min}-${z2Max} ppm`,
-                vam.isValid
-                    ? `- VAM (pico 5-6 min hace ${vam.daysAgo}d): ${vam.vamPaceStr}/km (${vam.vamSpeedKmh} km/h) | Z4 (80-85%): ${vam.z4PaceRangeStr}/km (${z4MinHr}-${z4MaxHr} ppm) | Z5 (90-100%): ${vam.z5PaceRangeStr}/km`
-                    : `- VAM (42 días): CADUCADAS (>42 días sin pico VAM de 5-6 min; zonas Z4 y Z5 anuladas).`
+                `6. TRAZABILIDAD DE UMBRALES (MÉTODO LUIS DEL ÁGUILA)`,
+                `- Umbral Aeróbico (UA): ${thr.ua.hrMin}-${thr.ua.hrMax} ppm | Ritmo: ${thr.ua.paceStr}/km | Origen: ${thr.ua.origin} | Confianza: ${thr.ua.confidence}`,
+                `- Umbral Anaeróbico (UAn / FCU): ${thr.uan.fcuHr} ppm | Ritmo: ${thr.uan.paceStr}/km | Origen: ${thr.uan.origin} | Confianza: ${thr.uan.confidence}`
             ].join('\n');
         }
 
         function buildAIUpdatePromptText() {
             const { maxHr, restingHr } = appState.athlete;
-            const { z2Min, z2Max, z4MinHr, z4MaxHr } = getKarvonenZones(maxHr, restingHr);
+            const thr = evaluateThresholdsLuisDelAguila();
             return [
-                `ACTUALIZACIÓN DE CONTEXTO — RUNLAB PRO v3.2 (CIENCIA DE DATOS DEPORTIVOS)`,
+                `ACTUALIZACIÓN DE CONTEXTO — RUNLAB PRO v3.3 (MÉTODO LUIS DEL ÁGUILA)`,
                 ``,
-                `Hola entrenador. He actualizado mi aplicación personal de analítica deportiva a RunLab Pro v3.2. A partir de hoy te enviaré cada semana un reporte automatizado con el encabezado "=== REPORTE SEMANAL RUNLAB PRO v3.2 ===".`,
+                `Hola entrenador. He actualizado mi app a RunLab Pro v3.3 alineando el cálculo de umbrales con el método de Luis del Águila y los archivos .FIT:`,
                 ``,
-                `1. FUENTES DE DATOS Y CONFIGURACIÓN FISIOLÓGICA ACTUAL`,
-                `- Integración principal: API v1 gratuita de Intervals.icu (descarga automática de actividades, telemetría segundo a segundo y métricas diarias de Wellness) + lector binario local de archivos .FIT (WorkOutDoors) como respaldo.`,
-                `- Variables fisiológicas activas: FC Máxima ${maxHr} ppm | FC Basal ${restingHr} ppm | Rango Z2 Karvonen (60-70% FCR): ${z2Min}-${z2Max} ppm | Rango Z4 estimado: ${z4MinHr}-${z4MaxHr} ppm.`,
+                `1. ELIMINACIÓN DEL TEST DE 6 MIN / VAM`,
+                `- Ya no usamos el test de 6 min / VAM como prueba activa ni como fuente de zonas. Cualquier dato antiguo se conserva solo como histórico de lectura.`,
                 ``,
-                `2. MÉTRICAS AUTOMÁTICAS QUE CALCULA RUNLAB PRO v3.2`,
-                `- Semanas Calendario ISO Estrictas: Si una semana no corro (lesión o descanso), el volumen de carrera será explícitamente "0.00 km (sin carreras / lesión o descanso)" y TRIMP Carrera = 0, sin arrastrar kilómetros de semanas anteriores, pero contabilizando igualmente Fuerza y Otros.`,
-                `- Separación por Disciplina: Divide cada semana en 1) Carrera, 2) Fuerza y 3) Otros Entrenamientos con su tiempo, FC media y TRIMP por separado.`,
-                `- Eficiencia Aeróbica Z2 (Karvonen): Recorta los primeros 10 min y últimos 10 min de cada carrera (calentamiento/enfriamiento) y calcula el ritmo medio exacto solo en los segundos dentro de ${z2Min}-${z2Max} ppm, junto con la pendiente de Regresión Lineal semanal (s/km por semana).`,
-                `- Carga Interna y Esfuerzo Objetivo: TRIMP exponencial de Banister (total y desglosado) + Esfuerzo Fisiológico Automático (1-10) basado en densidad TRIMP/min (sin RPE subjetivo manual).`,
-                `- VAM (5-6 min) con Caducidad de 42 Días: Detecta picos sostenidos de 5-6 min para estimar Z4 (80-85% VAM) y Z5 (90-100% VAM). Si pasan >42 días sin pico VAM, las zonas Z4/Z5 figuran como CADUCADAS.`,
-                `- Fatiga Neuromecánica (Caída de Cadencia): Alerta automática si en el tramo final de tiradas largas (>45 min) la cadencia cae >4 spm respecto al bloque central.`,
-                `- Wellness Autonómico (Intervals.icu + Método Plews/Buchheit): VFC media semanal comparada contra la línea base móvil de las 4 semanas previas (banda ±5%), FC en Reposo semanal frente a FC Basal (${restingHr} ppm), Ratio de Coste Autonómico (TRIMP/VFC), Peso medio (kg), Sueño medio (h/noche) y Estado de Forma (CTL Fitness, ATL Fatiga, TSB Forma).`,
+                `2. UMBRAL ANAERÓBICO (UAn / FCU) CON CADUCIDAD ORIENTATIVA DE 180 DÍAS`,
+                `- Se calibra mediante "Test de 30 min" (FC media y ritmo de los últimos 20 min tras calentamiento, Alta confianza) o mediante "Competición" (ej. 10K, referencia/estimación de UAn, nunca válida para UA).`,
+                `- Caducidad orientativa de 180 días (6 meses): si vence, se marca como "Estimado / Caducado" sin borrar las zonas activas.`,
+                `- Estado actual UAn: ${thr.uan.fcuHr} ppm (${thr.uan.paceStr}/km) | Origen: ${thr.uan.origin} | Confianza: ${thr.uan.confidence}.`,
                 ``,
-                `3. QUÉ NECESITO QUE ANALICES CADA VEZ QUE RECIBAS UN REPORTE`,
-                `1) Evalúa la asimilación real cruzando el TRIMP total (Carrera + Fuerza) con el estado autonómico (VFC vs base 4 sem, FC Reposo, Sueño y TSB/CTL/ATL). Si hay alerta Ámbar o Roja, modula volumen o intensidad.`,
-                `2) Analiza la tendencia de Eficiencia Z2 (Regresión Lineal) y la caída de cadencia para valorar mi base aeróbica y fatiga muscular cruzada con la fuerza.`,
-                `3) Respeta si es semana de 0 km por lesión/descarga enfocando el plan en readaptación y fuerza.`,
-                `4) Usa las zonas Z4/Z5 vigentes o propón un test/bloque VAM de 5 min si el reporte indica que están CADUCADAS.`,
+                `3. UMBRAL AERÓBICO (UA) AUTOMÁTICO POR DERIVA CARDÍACA EN .FIT COMPATIBLES`,
+                `- Calcula la deriva cardíaca (desacople Pa:Hr comparando mitades tras excluir calentamiento) solo en rodajes estables en llano y sin cortes.`,
+                `- Filtros estrictos: descarta automáticamente competiciones, tests de 30 min, sesiones <35 min, CaCo/pausas/cambios bruscos o desnivel >15 m/km, informando del motivo exacto.`,
+                `- Referencias de deriva: <=5% Compatible/Sólido, 5-8% Vigilancia/Límite, >8% Zona gris o sobrecarga.`,
+                `- Bloqueo de seguridad "Retorno de lesión (Solo lectura / No recalibrar)" para evitar ruido en umbrales durante readaptación.`,
+                `- Estado actual UA: ${thr.ua.hrMin}-${thr.ua.hrMax} ppm (${thr.ua.paceStr}/km) | Origen: ${thr.ua.origin} | Confianza: ${thr.ua.confidence}.`,
                 ``,
-                `Confírmame que has integrado esta actualización v3.2 y estás listo para analizar el próximo reporte semanal.`
+                `Atleta: FC Máx ${maxHr} ppm | FC Basal ${restingHr} ppm. Confírmame que integras estas reglas v3.3 para analizar los próximos reportes.`
             ].join('\n');
         }
 
@@ -2048,7 +2338,7 @@
         function copyAIUpdatePrompt() {
             const promptText = buildAIUpdatePromptText();
             document.getElementById('ai-update-prompt-textarea').value = promptText;
-            copyTextToClipboard(promptText, 'Prompt de Actualización IA (v3.2) copiado.');
+            copyTextToClipboard(promptText, 'Prompt de Actualización IA (v3.3) copiado.');
             const btn = document.getElementById('btn-copy-update-prompt');
             const orig = btn.innerHTML;
             btn.innerHTML = `<i class="ph-bold ph-check text-base"></i><span>¡Copiado!</span>`;
@@ -2075,11 +2365,17 @@
                 return;
             }
             document.getElementById('map-modal-title').textContent = `${w.name}${w.distanceKm > 0 ? ` (${w.distanceKm.toFixed(2)} km)` : ''}`;
-            document.getElementById('detail-z2-pace').textContent = w.z2PaceSec ? `${paceSecondsToString(w.z2PaceSec)} /km` : '--:-- /km';
-            document.getElementById('detail-z2-seconds').textContent = `${formatDurationHMS(w.z2Seconds || 0)} en Z2`;
+            document.getElementById('detail-drift-val').textContent = w.uaAnalysis?.eligible ? `${w.uaAnalysis.driftPct}%` : 'N/A';
+            document.getElementById('detail-drift-status').textContent = w.uaAnalysis?.reason || '--';
             document.getElementById('detail-hr').textContent = `${w.avgHr || '--'} / ${w.maxHr || '--'} ppm`;
             document.getElementById('detail-trimp').textContent = `TRIMP: ${w.trimp} pts`;
-            document.getElementById('detail-peak5m').textContent = w.vamPaceSec ? `${paceSecondsToString(w.vamPaceSec)} /km` : '--:-- /km';
+
+            const tagMap = { normal: 'Normal', test30: 'Test 30 min', race: 'Competición' };
+            document.getElementById('detail-uan-info').textContent = tagMap[w.sessionTag || 'normal'];
+            document.getElementById('detail-uan-sub').textContent = w.uanMetrics?.fcuHr
+                ? `FCU ${w.uanMetrics.fcuHr} ppm (${paceSecondsToString(w.uanMetrics.uanPaceSec)})`
+                : (w.noRecalibrate ? 'Solo lectura' : (w.legacyVamPaceSec ? `Heredado 6m: ${paceSecondsToString(w.legacyVamPaceSec)}` : 'Estándar'));
+
             document.getElementById('detail-cadence-drift').textContent = `${w.cadenceDropSpm || 0} spm`;
             document.getElementById('detail-cadence-status').textContent = w.neuromuscularAlert ? '⚠️ Fatiga (>4 spm)' : 'Estable';
 
@@ -2108,12 +2404,10 @@
             }, 120);
         }
 
-        function closeMapModal() {
-            document.getElementById('map-modal').classList.add('hidden');
-        }
+        function closeMapModal() { document.getElementById('map-modal').classList.add('hidden'); }
 
         /* ==========================================================================
-           DASHBOARD & ACTIVITIES RENDERING (WEEKLY GROUPED VS FULL HISTORY)
+           DASHBOARD & ACTIVITIES RENDERING
            ========================================================================== */
         function setActivityViewMode(mode) {
             appState.activityViewMode = mode;
@@ -2151,26 +2445,46 @@
                     ? '<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-sky-500/20 text-sky-300">FUERZA</span>'
                     : '<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-amber-500/20 text-amber-300">OTROS</span>');
 
+            const sessionTagBadge = w.sessionTag === 'test30'
+                ? '<span class="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-purple-500/20 text-purple-300 border border-purple-500/40">TEST 30m</span>'
+                : (w.sessionTag === 'race'
+                    ? '<span class="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-red-500/20 text-red-300 border border-red-500/40">COMPETICIÓN</span>'
+                    : '');
+            const lockBadge = w.noRecalibrate
+                ? '<span class="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">🔒 Solo lectura</span>'
+                : '';
+
+            let uaTraceLine = '';
+            if (w.category === 'run' && w.uaAnalysis) {
+                const color = w.uaAnalysis.status === 'solid' ? 'text-emerald-400'
+                    : (w.uaAnalysis.status === 'limit' ? 'text-amber-300'
+                    : (w.uaAnalysis.status === 'overload' ? 'text-red-300' : 'text-slate-400'));
+                uaTraceLine = `<p class="text-[10px] font-mono ${color} mt-1 truncate">${w.uaAnalysis.reason}</p>`;
+            }
+
             return `
                 <div class="rounded-xl p-2.5 border bg-slate-900/80 border-slate-800 hover:border-slate-700 transition">
                     <div class="flex items-start justify-between gap-2">
                         <div class="min-w-0 flex-1">
                             <div class="flex items-center gap-1.5 flex-wrap">
                                 ${catBadge}
+                                ${sessionTagBadge}
+                                ${lockBadge}
                                 ${showWeekBadge ? `<span class="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">${wkShort}</span>` : ''}
                                 ${srcBadge}
                             </div>
                             <p class="text-xs font-bold text-white truncate mt-1">${w.name}</p>
                             <p class="text-[10px] text-slate-400 font-mono mt-0.5">${dStr} • ${w.distanceKm > 0 ? `<strong class="text-emerald-300">${w.distanceKm.toFixed(2)} km</strong> • ` : ''}${formatDurationHMS(w.durationSec)}</p>
+                            ${uaTraceLine}
                         </div>
                         <div class="flex items-center gap-1 shrink-0">
                             ${hasGps ? `<button onclick="openMapModal('${w.id}', event)" class="px-2 py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/30 text-[11px] font-semibold" title="Mapa GPS">🗺️</button>` : ''}
-                            ${w.category === 'run' ? `<button onclick="openEditWorkoutDistanceModal('${w.id}', event)" class="px-2 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 text-[11px] font-semibold" title="Editar km">✏️</button>` : ''}
+                            ${w.category === 'run' ? `<button onclick="openEditWorkoutModal('${w.id}', event)" class="px-2 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 text-[11px] font-semibold" title="Editar sesión y etiquetas">✏️</button>` : ''}
                             <button onclick="deleteSingleWorkout('${w.id}', event)" class="px-2 py-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-300 border border-red-500/25 text-[11px]" title="Borrar">🗑️</button>
                         </div>
                     </div>
                     <div class="grid grid-cols-3 gap-1 mt-2 pt-1.5 border-t border-slate-800/80 text-[10px] font-mono">
-                        <span>Z2: <strong class="text-emerald-400">${w.z2PaceSec ? paceSecondsToString(w.z2PaceSec) : '--'}</strong></span>
+                        <span>Deriva: <strong class="text-emerald-400">${w.uaAnalysis?.eligible ? w.uaAnalysis.driftPct + '%' : '--'}</strong></span>
                         <span>FC: <strong class="text-red-300">${w.avgHr || '--'}</strong></span>
                         <span>TRIMP: <strong class="text-amber-300">${w.trimp}</strong></span>
                     </div>
@@ -2222,52 +2536,64 @@
         }
 
         function refreshDashboardUI() {
-            const { maxHr, restingHr } = appState.athlete;
-            const { z2Min, z2Max, z4MinHr, z4MaxHr } = getKarvonenZones(maxHr, restingHr);
-            document.getElementById('header-z2-pill').textContent = `Z2: ${z2Min}-${z2Max} ppm`;
+            const { maxHr, restingHr, recalibrationLock } = appState.athlete;
+            const thr = evaluateThresholdsLuisDelAguila();
+
+            document.getElementById('header-lock-pill').classList.toggle('hidden', !recalibrationLock);
+            document.getElementById('header-z2-pill').textContent = `UA: ${thr.ua.hrMin}-${thr.ua.hrMax} ppm`;
             document.getElementById('zone-header-basal').textContent = restingHr;
             document.getElementById('zone-header-max').textContent = maxHr;
-            document.getElementById('card-z2-hr').textContent = `${z2Min} - ${z2Max} ppm`;
-            document.getElementById('kpi-z2-range-label').textContent = `${z2Min}-${z2Max} ppm`;
-            document.getElementById('card-z4-hr').textContent = `${z4MinHr}-${z4MaxHr} ppm`;
 
             const sum = computeWeekSummary(appState.selectedWeekKey);
             document.getElementById('kpi-run-km').textContent = sum.runKm.toFixed(2);
             document.getElementById('kpi-run-time').textContent = formatDurationHMS(sum.runSec);
             document.getElementById('kpi-run-sessions').textContent = `${sum.runs.length} ses.`;
 
-            const z2Str = sum.z2PaceSec ? paceSecondsToString(sum.z2PaceSec) : '--:--';
-            document.getElementById('kpi-z2-pace').textContent = z2Str;
-            document.getElementById('card-z2-pace').textContent = `${z2Str} /km`;
+            // KPI 2: UA
+            const uaPaceDisplay = thr.ua.paceSec ? thr.ua.paceStr : (sum.z2PaceSec ? paceSecondsToString(sum.z2PaceSec) : '--:--');
+            document.getElementById('kpi-z2-pace').textContent = uaPaceDisplay;
+            document.getElementById('kpi-z2-range-label').textContent = `${thr.ua.hrMin}-${thr.ua.hrMax} ppm`;
+            document.getElementById('kpi-ua-source-badge').textContent = thr.ua.confidence;
 
+            // KPI 3: TRIMP
             document.getElementById('kpi-trimp-total').textContent = sum.totalTrimp;
             document.getElementById('kpi-trimp-split').textContent = `C:${sum.runTrimp} • F/O:${sum.strengthTrimp + sum.otherTrimp}`;
             document.getElementById('kpi-other-sessions-badge').textContent = `${sum.strengths.length}F·${sum.others.length}O`;
 
-            const vam = evaluateVamRollingWindow();
-            document.getElementById('vam-expired-banner').classList.toggle('hidden', vam.isValid);
-            if (vam.isValid) {
-                document.getElementById('kpi-vam-val').textContent = vam.vamPaceStr;
-                document.getElementById('kpi-vam-val').className = 'mono-metric text-xl font-bold text-sky-400 truncate';
-                document.getElementById('kpi-vam-unit').textContent = '/km';
-                document.getElementById('kpi-z4-sub').textContent = `Z4: ${vam.z4PaceRangeStr}`;
-                document.getElementById('card-z4-pace').textContent = vam.z4PaceRangeStr;
-                document.getElementById('card-z5-pace').textContent = vam.z5PaceRangeStr;
-                document.getElementById('card-vam-speed').textContent = `${vam.vamSpeedKmh} km/h`;
-                document.getElementById('vam-validity-badge').textContent = `Vigente (${42 - vam.daysAgo}d)`;
-                document.getElementById('vam-validity-badge').className = 'shrink-0 px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+            // KPI 4: UAn / FCU (180d)
+            document.getElementById('kpi-uan-val').textContent = thr.uan.paceSec ? thr.uan.paceStr : `${thr.uan.fcuHr}`;
+            document.getElementById('kpi-uan-unit').textContent = thr.uan.paceSec ? '/km' : 'ppm';
+            document.getElementById('kpi-uan-sub').textContent = `${thr.uan.fcuHr} ppm • ${thr.uan.confidence}`;
+
+            // Non-destructive 180-day UAn expiration banner
+            document.getElementById('uan-expired-banner').classList.toggle('hidden', !(thr.uan.hasCalibration && thr.uan.isExpired));
+
+            // Active Thresholds Card
+            document.getElementById('card-ua-hr').textContent = `${thr.ua.hrMin} - ${thr.ua.hrMax} ppm`;
+            document.getElementById('card-ua-meta').textContent = thr.ua.origin;
+            document.getElementById('card-ua-pace').textContent = `${uaPaceDisplay} /km`;
+
+            const tempoLow = thr.ua.hrMax + 1;
+            const tempoHigh = Math.max(tempoLow + 2, thr.uan.fcuHr - 1);
+            document.getElementById('card-tempo-hr').textContent = `${tempoLow} - ${tempoHigh} ppm`;
+            document.getElementById('card-tempo-pace').textContent = (thr.ua.paceSec && thr.uan.paceSec)
+                ? `${paceSecondsToString(Math.round((thr.ua.paceSec + thr.uan.paceSec) / 2))}`
+                : '--:--';
+
+            document.getElementById('card-uan-hr').textContent = `${thr.uan.fcuHr} ppm`;
+            document.getElementById('card-uan-meta').textContent = thr.uan.origin;
+            document.getElementById('card-uan-pace').textContent = `${thr.uan.paceStr} /km`;
+
+            const valBadge = document.getElementById('uan-validity-badge');
+            if (thr.uan.hasCalibration && !thr.uan.isExpired) {
+                valBadge.textContent = `UAn Vigente (${UAN_VALIDITY_DAYS - thr.uan.daysAgo}d)`;
+                valBadge.className = 'shrink-0 px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
             } else {
-                document.getElementById('kpi-vam-val').textContent = 'CADUC.';
-                document.getElementById('kpi-vam-val').className = 'mono-metric text-lg font-bold text-red-400 truncate';
-                document.getElementById('kpi-vam-unit').textContent = '>42d';
-                document.getElementById('kpi-z4-sub').textContent = 'Z4/Z5 anuladas';
-                document.getElementById('card-z4-pace').textContent = 'ANULADO';
-                document.getElementById('card-z5-pace').textContent = 'ANULADO';
-                document.getElementById('card-vam-speed').textContent = 'Test 5m req.';
-                document.getElementById('vam-validity-badge').textContent = 'Caducado (>42d)';
-                document.getElementById('vam-validity-badge').className = 'shrink-0 px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-red-500/15 text-red-300 border border-red-500/30';
+                valBadge.textContent = thr.uan.hasCalibration ? 'UAn Caducado (>180d)' : 'UAn Estimado';
+                valBadge.className = 'shrink-0 px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30';
             }
 
+            checkPendingUanProposals();
             renderActivitiesList();
         }
 
@@ -2353,18 +2679,27 @@
                         const leg = localStorage.getItem(k);
                         if (leg) {
                             const p = JSON.parse(leg);
-                            appState.athlete = { maxHr: Number(p.maxHr || p.fcMax || 185), restingHr: Number(p.restingHr || p.fcBasal || 57) };
+                            appState.athlete = {
+                                maxHr: Number(p.maxHr || p.fcMax || 185),
+                                restingHr: Number(p.restingHr || p.fcBasal || 57),
+                                recalibrationLock: Boolean(p.recalibrationLock)
+                            };
                             localStorage.setItem(STORAGE_KEYS.ATHLETE, JSON.stringify(appState.athlete));
                             break;
                         }
                     }
                 } else {
                     const p = JSON.parse(raw);
-                    appState.athlete = { maxHr: Number(p.maxHr || 185), restingHr: Number(p.restingHr || 57) };
+                    appState.athlete = {
+                        maxHr: Number(p.maxHr || 185),
+                        restingHr: Number(p.restingHr || 57),
+                        recalibrationLock: Boolean(p.recalibrationLock)
+                    };
                 }
             } catch (e) {}
             document.getElementById('setting-fc-max').value = appState.athlete.maxHr;
             document.getElementById('setting-fc-basal').value = appState.athlete.restingHr;
+            document.getElementById('setting-recalibration-lock').checked = Boolean(appState.athlete.recalibrationLock);
             previewKarvonenSettings();
         }
 
@@ -2380,34 +2715,45 @@
             event.preventDefault();
             const mx = Number(document.getElementById('setting-fc-max').value);
             const rs = Number(document.getElementById('setting-fc-basal').value);
+            const lock = Boolean(document.getElementById('setting-recalibration-lock').checked);
             if (rs >= mx - 25) { showToast('La FC Basal debe ser al menos 25 ppm menor que la FC Máxima.', 'error'); return; }
-            appState.athlete = { maxHr: mx, restingHr: rs };
+            appState.athlete = { maxHr: mx, restingHr: rs, recalibrationLock: lock };
             localStorage.setItem(STORAGE_KEYS.ATHLETE, JSON.stringify(appState.athlete));
             for (let i = 0; i < appState.workouts.length; i++) {
                 appState.workouts[i] = analyzeWorkoutRecords(appState.workouts[i]);
                 await saveWorkoutToIDB(appState.workouts[i]);
             }
             refreshAllViews();
-            showToast('Variables fisiológicas guardadas y sesiones recalculadas.', 'success');
+            showToast(lock ? 'Variables guardadas con bloqueo de retorno de lesión activo.' : 'Variables guardadas y sesiones recalculadas.', 'success');
         }
 
-        function openEditWorkoutDistanceModal(id, event) {
+        function openEditWorkoutModal(id, event) {
             event.stopPropagation();
             const w = appState.workouts.find(x => x.id === id);
             if (!w) return;
-            document.getElementById('modal-title').textContent = `Editar km: ${w.name}`;
-            document.getElementById('modal-desc').textContent = 'Introduce la distancia oficial en kilómetros.';
+            document.getElementById('modal-title').textContent = `Editar: ${w.name}`;
+            document.getElementById('modal-desc').textContent = 'Ajusta distancia, etiqueta de calibración (Test 30m / Competición) o bloqueo de solo lectura.';
             document.getElementById('modal-input-wrapper').classList.remove('hidden');
             const inp = document.getElementById('modal-distance-input');
+            const tagSel = document.getElementById('modal-session-tag');
+            const lockChk = document.getElementById('modal-no-recalibrate');
             inp.value = w.distanceKm.toFixed(2);
+            tagSel.value = w.sessionTag || 'normal';
+            lockChk.checked = Boolean(w.noRecalibrate);
+
             document.getElementById('modal-confirm-btn').onclick = async () => {
                 const km = parseFloat(inp.value);
                 if (!isNaN(km) && km >= 0 && km < 300) {
                     w.distanceKm = Number(km.toFixed(2));
-                    await saveWorkoutToIDB(w);
+                    w.sessionTag = tagSel.value;
+                    w.noRecalibrate = Boolean(lockChk.checked);
+                    const updated = analyzeWorkoutRecords(w);
+                    const idx = appState.workouts.findIndex(x => x.id === id);
+                    if (idx >= 0) appState.workouts[idx] = updated;
+                    await saveWorkoutToIDB(updated);
                     closeCustomModal();
                     refreshAllViews();
-                    showToast(`Distancia actualizada a ${w.distanceKm.toFixed(2)} km.`, 'success');
+                    showToast('Sesión y umbrales actualizados.', 'success');
                 }
             };
             document.getElementById('custom-modal').classList.remove('hidden');
@@ -2441,7 +2787,7 @@
             const blob = new Blob([JSON.stringify({ version: APP_VERSION, athlete: appState.athlete, weeklyHistory: appState.weeklyHistory, workouts: appState.workouts }, null, 2)], { type: 'application/json' });
             const a = document.createElement('a');
             a.href = URL.createObjectURL(blob);
-            a.download = `runlab_v32_backup_${new Date().toISOString().slice(0, 10)}.json`;
+            a.download = `runlab_v33_backup_${new Date().toISOString().slice(0, 10)}.json`;
             document.body.appendChild(a); a.click(); a.remove();
             showToast('Backup .JSON exportado.', 'success');
         }
@@ -2452,7 +2798,7 @@
             try {
                 const data = JSON.parse(await file.text());
                 if (data.athlete) {
-                    appState.athlete = data.athlete;
+                    appState.athlete = { maxHr: 185, restingHr: 57, recalibrationLock: false, ...data.athlete };
                     localStorage.setItem(STORAGE_KEYS.ATHLETE, JSON.stringify(appState.athlete));
                 }
                 if (Array.isArray(data.weeklyHistory)) {
@@ -2477,7 +2823,7 @@
         }
 
         async function forceAppUpdateAntiCache() {
-            showToast('Limpiando caché y recargando v3.2...', 'info');
+            showToast('Limpiando caché y recargando v3.3...', 'info');
             try {
                 if ('serviceWorker' in navigator) {
                     for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister();
@@ -2486,26 +2832,29 @@
                     for (const k of await caches.keys()) await caches.delete(k);
                 }
             } catch (e) {}
-            setTimeout(() => { window.location.href = window.location.pathname + '?v=3.2_' + Date.now(); }, 300);
+            setTimeout(() => { window.location.href = window.location.pathname + '?v=3.3_' + Date.now(); }, 300);
         }
 
         function normalizeLegacyWorkout(w) {
-            if (w.weekKey && w.category) return analyzeWorkoutRecords(w);
             const dateISO = w.date || w.startTime || new Date().toISOString();
             return analyzeWorkoutRecords({
                 id: w.id,
                 source: w.source || 'fit',
                 date: dateISO,
-                weekKey: getISOWeekKey(dateISO),
+                weekKey: w.weekKey || getISOWeekKey(dateISO),
                 name: w.name || w.title || 'Entrenamiento',
                 category: w.category || 'run',
                 sportType: w.sportType || 'Run',
+                sessionTag: w.sessionTag || 'normal',
+                noRecalibrate: Boolean(w.noRecalibrate),
+                uanProposalDismissed: Boolean(w.uanProposalDismissed),
+                legacyVamPaceSec: w.legacyVamPaceSec ?? w.vamPaceSec ?? null,
                 distanceKm: w.distanceKm !== undefined ? w.distanceKm : (w.metrics?.totalDistanceKm || 0),
                 durationSec: w.durationSec !== undefined ? w.durationSec : (w.metrics?.totalDurationSec || 0),
                 avgHr: w.avgHr || w.metrics?.avgHr || 0,
                 maxHr: w.maxHr || w.metrics?.maxHrObserved || 0,
                 description: w.description || '',
-                records: (w.records || []).map(r => ({ t: r.t, lat: r.lat, lng: r.lng ?? r.lon, hr: r.hr || 0, speed: r.speed || 0, cad: r.cad || 0 }))
+                records: (w.records || []).map(r => ({ t: r.t, lat: r.lat, lng: r.lng ?? r.lon, alt: r.alt, hr: r.hr || 0, speed: r.speed || 0, cad: r.cad || 0 }))
             });
         }
 
